@@ -112,6 +112,7 @@ transition wait (0.2–10 s, default 3). They are not a global execution deadlin
 - [Validation, containers, and measurements](docs/public/TESTING.md).
 - [Detailed experimental procedure](experiments/README.md).
 - [Research into automatic home detection](docs/research/2026-12-07-dota-home-signal.md).
+- [Local GSI results and experimental Rich Presence access](docs/research/2026-12-07-local-readiness-probes.md).
 - [Steam startup diagnostic, including `-novid`](docs/public/STEAM_LAUNCH.md).
 
 The observed game setup was Fedora, GNOME/Mutter, Wayland, an X11 Dota window,

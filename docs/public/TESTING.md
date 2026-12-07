@@ -4,7 +4,7 @@
 
 | Layer | Result | Scope |
 | --- | --- | --- |
-| Unit tests | 31 passed in the current local suite. | Existing correction guards plus startup arguments, process identity, deadlines, locking, and helper lifecycle; no real desktop/game connection. |
+| Unit tests | 40 passed in the current local suite. | Correction guards, startup lifecycle, and Rich Presence scope/filtering/cleanup; no real desktop/game connection. |
 | Owned window | Five graphical cases passed in the 2026-12-06 record; not rerun in this session. | Normal cycle, failure, SIGINT, suppressed request, and parent change. |
 | Healthy Dota | One control recovered technically and preserved normal image/clicks, confirmed on 2026-12-06. | Local environment; no general stability rate established. |
 | Defective Dota | One pilot recovered technically and restored image/clicks, confirmed on 2026-12-06. | One positive attempt; no internal `Vid:` comparison in that run. |
@@ -12,6 +12,12 @@
 The startup launcher adds process/argument/lifecycle tests. Its dummy-game tests
 do not start Steam or Dota. Live integration, intro completion, and automatic
 home detection remain unvalidated.
+
+The separate Rich Presence probe connected to the local Steam SDK with Dota
+closed, returned three empty samples, and shut down without a remaining probe
+process. This validates SDK access and cleanup only. See the
+[local telemetry findings](../research/2026-12-07-local-readiness-probes.md) for
+the GSI result and the limits of self-query, freshness, and process association.
 
 Full records remain in the local investigation as EV-31–EV-35. Videos and player
 profiles are not exported with public documentation.
@@ -40,7 +46,8 @@ Testing is divided into these layers:
 
 ### Completed container checks
 
-All three disposable containers passed the same 31 unit tests, libX11 lookup
+Before the Rich Presence probe was added, all three disposable containers
+passed the same 31 unit tests, libX11 lookup
 and loading, CLI help, and controlled refusal without an X11 display:
 
 | Base image | Observed distribution | Python | Unit tests |

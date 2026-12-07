@@ -1,5 +1,9 @@
 # Recovery experiments
 
+The separate [Rich Presence probe](../docs/research/2026-12-07-local-readiness-probes.md)
+investigates read access to the current account's Steam state. It performs no
+window correction and has not established an automatic home-screen signal.
+
 Discardable prototype with [documented architecture](../docs/public/ARCHITECTURE.md).
 A healthy control and the first defective-launch pilot passed: the user
 confirmed normal image/clicks without Apply, alongside verified technical
