@@ -1,0 +1,8 @@
+# Raw investigation history and media remain local.
+/docs/*
+!/docs/public/
+!/docs/research/
+/evidence_videos_images/
+
+__pycache__/
+*.py[cod]
