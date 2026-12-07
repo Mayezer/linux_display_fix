@@ -113,29 +113,27 @@ properties. Home eligibility remains `unknown` in every report.
 
 ## Continuous startup observations without `-novid`
 
-The user requested two launches without `-novid`: let the entire intro play,
-then skip the video manually. The second launch developed a black band and
-blocked interaction, so the user force-stopped Dota and requested a repeat of
-the manual-skip condition. All three actual game command lines lacked both
-`-novid` and `-gamestateintegration`. Manually skipping the video is a separate
-condition from passing `-novid`; these runs did not test the latter.
+The qualified comparison contains two launches without `-novid`: the entire
+intro and a manually skipped intro. Both lacked `-gamestateintegration` as well.
+One intermediate failed attempt was discarded at the user's direction and is
+excluded from readiness, causal, and frequency conclusions. The two included
+runs contain 227 samples. Manually skipping the video is a separate condition
+from passing `-novid`; these runs did not test the latter.
 
 A separate throwaway collector reused the public probe's SDK bindings and
 privacy filter. It waited for a new Dota process before initializing Steamworks,
 so it did not register an App ID context while waiting for the user to launch
 the game. It then sampled approximately twice per second and polled callbacks
 between samples. The wait limit was 180 seconds and the capture limit was 150
-seconds. A user home report normally ended collection after five additional
-seconds; the blocked run was stopped immediately after its failure report was
-recorded. The collector did not launch Dota, publish status, or perform window
+seconds. A user home report ended collection after five additional
+seconds. The collector did not launch Dota, publish status, or perform window
 actions. Its source and filtered traces are archived privately as an experiment;
 the public three-sample probe and startup launcher are unchanged.
 
 | Run | User-reported outcome | Samples | First `INIT` after process detection |
 | --- | --- | --- | --- |
 | Entire video, no manual skip | Home without a black band. | 114 | Approximately 8.1 s. |
-| Manual skip | Black band and blocked interaction; user force-stopped the game. | 200 | Approximately 7.6 s. |
-| Manual skip, repeated | Home without a black band or apparent bugs. | 113 | Approximately 7.6 s. |
+| Manual skip, qualified repeat | Home without a black band or apparent bugs. | 113 | Approximately 7.6 s. |
 
 In the full-video run, `INIT` and localized menu text appeared before the user
 reported that the intro was playing and remained present through the later
@@ -144,29 +142,21 @@ after process detection and the home message approximately 52.2 seconds after
 detection. These are message-receipt times, not exact visual transition times;
 they must not be used to infer a precise intro duration or detection latency.
 
-In the blocked run, `INIT` and menu text were also observed. The attached static
-image showed a darkened, partially rendered dashboard; inability to interact
-was a user report, not something the static image alone proves. The user
-reported that input remained blocked after SDK shutdown and returning focus
-with Alt+Tab. A read-only X11 inspection found the same managed fullscreen
-window. It did not establish UI responsiveness. No recovery cycle was performed
-before the user chose to force-stop the game.
-
 **Result:** reject `#DOTA_RP_INIT`, alone or combined with the observed menu
-text, as a positive ready-home gate. These candidate values did not distinguish
-intro playback, a blocked dashboard, and healthy home observations. Successful
+text, as a positive ready-home gate. The valid full-intro run already shows the
+same candidate values during reported intro playback and later home. Successful
 SDK shutdown or the controller's `home_labeled` result is not proof of a ready
 or healthy game UI. Rich Presence remains a candidate source of exclusions for
 known non-home states, with freshness and instance association still unverified.
 
-All three SDK workers shut down and exited with code 0; temporary App ID files
+The included SDK workers shut down and exited with code 0; temporary App ID files
 were removed and no capture process remained at the final check. The collector's
 minimal self-check exercised a fake SDK, cleanup, and no worker initialization
 before game detection. It did not establish the effect of a Steamworks observer
-on Dota itself. The failed and healthy manual-skip runs do not isolate observer
-influence, game/driver behavior, or skip causality, and do not establish a failure
-rate. Raw captures, process identifiers, and the provided screenshot are not
-published. Automatic correction remains disabled.
+on Dota itself. These two observations do not establish observer influence,
+skip causality, or failure rates. The discarded attempt is retained only as an
+exclusion record; its cause is outside this investigation. Raw captures and
+process identifiers are not published. Automatic correction remains disabled.
 
 ## Probe boundaries and reproduction
 

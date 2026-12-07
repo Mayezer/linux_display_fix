@@ -24,13 +24,21 @@ eligibility or startup timing. See the
 the GSI result and the remaining freshness, reconnect, and process-association
 limits. These live observations did not change the code or unit-test count.
 
-Three subsequent continuous-startup experiments, all without `-novid`, collected
-427 samples: one full-video launch, one manual-skip launch with blocked input
-and a black band, and a healthy manual-skip repeat. The observed `INIT` token
-and menu text appeared before the ready-home report and also in the blocked
-run. They are rejected as a sufficient ready-home gate. All collectors shut
-down; the public launcher and three-sample probe remain unchanged. This does
-not determine the cause of the blocked UI or the effect of the SDK observer.
+The qualified continuous-startup comparison contains 227 samples from two
+launches without `-novid`: full video and manual skip. One intermediate failed
+attempt was discarded at the user's direction and is excluded from conclusions.
+The valid full-video run showed `INIT` and menu text before ready home; those
+values are rejected as a sufficient readiness gate. All collectors shut down;
+the public launcher and three-sample probe remain unchanged. These observations
+do not determine observer influence or failure rates.
+
+The independent UI-readiness investigation found no directly PID-matched AT-SPI
+provider in the local query. Small target-window pixel reads succeeded, and one
+usable full-intro visual trial collected 51 foreground frames with navigation
+anchor overlap changing from low/absent to exact reference masks at reported
+home. Two preceding instrument trials are inconclusive. This is a candidate
+feature, not an automatic eligibility gate; no correction was applied. See the
+[UI-readiness investigation](../research/2026-12-07-ui-readiness-signal.md).
 
 Full records remain in the local investigation as EV-31–EV-35. Videos and player
 profiles are not exported with public documentation.
