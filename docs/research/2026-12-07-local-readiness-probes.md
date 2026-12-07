@@ -51,13 +51,65 @@ The first real run had Steam open and Dota closed:
 | Cleanup | Temporary `steam_appid.txt` removed; no probe process remained. |
 | Game | No `dota2` process was present after the proof. |
 
-**Result:** access to the local SDK works. This does not yet demonstrate that
-self-query returns Dota's published presence while the game runs, that the
-values distinguish home from queue/reconnect, or that they are fresh. The
-documented getters describe presence for a specified friend; use with the
-current account remains an experimental premise. Empty values are not a home
-signal. The helper's reported App ID identifies its own context, not the game
-window's PID or execution.
+**Result of the closed-game proof:** access to the local SDK works. That run
+alone did not demonstrate live-game self-query, home/queue distinctions, or
+freshness. The subsequent comparison below tested some of those premises.
+The documented getters describe presence for a specified friend; the observed
+self-query behavior is installation-specific evidence rather than a broader
+API guarantee. Empty values are not a home signal. The helper's reported App ID
+identifies its own context, not the game window's PID or execution.
+
+## Live Rich Presence comparison
+
+The user then opened Dota and reported no black band. The actual game arguments
+included `-novid` and did not include `-gamestateintegration`. Eight separate
+queries collected 24 samples while the user moved through the requested states.
+Each query took three samples over approximately two seconds. The original
+Dota process remained present across the checks; this is an observation about
+process survival, not a proven binding between SDK data and that process.
+
+| User-labeled situation | Observed `status` in all three samples per query |
+| --- | --- |
+| Initial requested home | `#DOTA_RP_INIT` |
+| Searching for a match | `#DOTA_RP_FINDING_MATCH` |
+| Home after cancelling search | `#DOTA_RP_INIT` |
+| Before the explicit loaded-demo confirmation | `#DOTA_RP_INIT` |
+| Loaded local hero demo | `#DOTA_RP_PLAYING_AS` |
+| Home after leaving the demo | `#DOTA_RP_INIT` |
+| Spectating a match | `#DOTA_RP_SPECTATING` |
+| Home after leaving spectator mode | `#DOTA_RP_INIT` |
+
+The first demo-related query preceded the user's later confirmation that the
+map had finished loading. It is labeled as a transition and excluded from the
+loaded-demo result. It does not establish when loading began or ended. In that
+query, `steam_display` was initially empty and then returned the same localized
+menu text observed at home. Consequently, the observed `INIT` value is not, by
+itself, proof of an initialized, ready home screen.
+
+The localized display text at home was `Menu principal`. Unrecognized display
+text in other states was redacted. Spectator-related key names remained present
+after the return to home, while `status` changed back to `INIT`. Their values
+were never requested. Key presence or key count must not be used as an active
+session test.
+
+**Result:** self-query returned distinct status tokens for the user-labeled
+home, search, loaded hero demo, and spectator observations in this run. The
+search/cancellation and session-exit comparisons also observed changes back to
+`INIT`. This supports further investigation of the channel, without validating
+an automatic home gate.
+
+All eight queries reported SDK shutdown and worker exit code 0. Their temporary
+App ID files were removed, and no probe process remained at the completion
+checks. No fullscreen correction, game launch, or status publication was
+performed by these probes. Raw filtered reports and user labels remain local;
+only this technical summary is public.
+
+The comparison did not test active online play, a found-match acceptance screen,
+a reconnectable session, party queue, Steam/coordinator offline behavior, or
+cold-start timing with and without `-novid`. It did not measure callback
+completion, cache age, transition latency, observation overhead, or observer
+influence. Discrete samples after chat messages cannot establish those timing
+properties. Home eligibility remains `unknown` in every report.
 
 ## Probe boundaries and reproduction
 
@@ -97,17 +149,21 @@ repository. Local evidence copies remain excluded from versioning.
 The unit suite covers own-account scope, filtering, empty/invalid data,
 initialization refusal, SDK shutdown, child failure, timeout cleanup, and
 environment isolation using a fake SDK or an invalid library. These tests do
-not connect to Steam. One real closed-game query validates access and cleanup
-only; it is not a gameplay or compatibility test.
+not connect to Steam. The real closed-game and live-state observations above
+exercise the installed SDK separately; they do not establish cross-distribution
+compatibility or automatic eligibility.
 
 ## Next validation gate
 
-If self-query exposes candidate keys with Dota open, compare manually labeled
-home, solo/party queue, cancellation, acceptance, loading, match, spectating,
-and reconnect states. Include startup with and without `-novid`, cold and warm
-client state, offline/reconnect, and repeated launches. Keep observation separate
-from window correction throughout. Check whether initializing the observer's
-App ID context itself changes the data being observed.
+The next step is to observe startup transitions continuously within a bounded
+capture, especially whether `INIT` can precede the ready dashboard. Record user
+labels separately from API samples and measure changes rather than inferring
+readiness from elapsed time. Compare startup with and without `-novid`, cold and
+warm client state, offline/reconnect, and repeated launches. Extend the labeled
+state coverage to acceptance, active online play, a dashboard with a recoverable
+session, and party queue. Keep observation separate from window correction
+throughout. Check whether initializing the observer's App ID context itself
+changes the data being observed.
 
 Reject this candidate as the eligibility gate if prohibited states share the
 same observation, if self-query yields no usable data, or if freshness and

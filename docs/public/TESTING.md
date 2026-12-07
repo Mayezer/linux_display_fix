@@ -13,11 +13,16 @@ The startup launcher adds process/argument/lifecycle tests. Its dummy-game tests
 do not start Steam or Dota. Live integration, intro completion, and automatic
 home detection remain unvalidated.
 
-The separate Rich Presence probe connected to the local Steam SDK with Dota
-closed, returned three empty samples, and shut down without a remaining probe
-process. This validates SDK access and cleanup only. See the
+The separate Rich Presence probe first returned three empty samples with Dota
+closed. Eight subsequent live queries (24 samples) observed distinct status
+tokens for home, search, loaded hero demo, and spectating, including returns
+to the home token after exits. One pre-confirmation demo query is classified as
+a transition rather than a loaded-demo sample. All probes shut down without a
+remaining probe process. These observations do not validate automatic home
+eligibility or startup timing. See the
 [local telemetry findings](../research/2026-12-07-local-readiness-probes.md) for
-the GSI result and the limits of self-query, freshness, and process association.
+the GSI result and the remaining freshness, reconnect, and process-association
+limits. These live observations did not change the code or unit-test count.
 
 Full records remain in the local investigation as EV-31–EV-35. Videos and player
 profiles are not exported with public documentation.
