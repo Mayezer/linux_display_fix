@@ -1,98 +1,128 @@
-# Steam startup integration proposal
+# Steam startup diagnostic
 
-Status: proposed behavior. No launcher has been implemented or installed, and
-Steam launch options have not been changed. The existing correction experiment
-still requires explicit manual declarations.
+Status: a startup launcher is implemented in `ldf_launch.py`. It starts the
+existing script's **read-only inspection**, automatically, alongside the game.
+**It does not perform an automatic fullscreen correction.** Home eligibility
+outside queue/match/reconnect remains unvalidated; the correction modes still
+require their explicit manual declarations.
 
-## Project name and description
+## Configure Steam once
 
-Keep the repository name `linux_display_fix` and display name **Linux Display
-Fix**. The name accommodates the current Dota 2 use case and possible future
-Linux game integrations, provided documentation keeps compatibility explicit.
+In Steam, open **Dota 2 → Properties → General → Launch Options**. Use the
+absolute path to the project, keeping the project files together:
 
-Suggested repository description:
+```text
+python3 "/absolute/path/to/linux_display_fix/ldf_launch.py" -- %command%
+```
 
-> Experimental Linux utility for recovering Dota 2 display issues, with planned automatic Steam launch integration.
+If you use `-novid`, preserve it after the game command:
 
-The utility changes window state; it does not redirect rendered output into
-Steam. The description must not claim completed automatic startup integration.
+```text
+python3 "/absolute/path/to/linux_display_fix/ldf_launch.py" -- %command% -novid
+```
 
-## Run on each launch
+Preserve your other game arguments too. If your existing launch options include
+another wrapper or environment assignments, adapt their placement rather than
+blindly replacing them. The launcher receives an executable and its arguments;
+it does not interpret shell syntax or environment-assignment strings as commands.
 
-The proposed entry point is a launcher configured once in Dota 2's Steam
-properties: **General → Launch Options**. Steam documents the use of a command
-before `%command%` for Linux games, and Valve's runtime guide gives another
-wrapper example. [Steam Support](https://help.steampowered.com/en/faqs/view/145A-FE54-F37B-278A),
+Steam documents a wrapper before `%command%` for Linux games, and Valve's
+runtime guide gives another example. [Steam Support](https://help.steampowered.com/en/faqs/view/145A-FE54-F37B-278A),
 [Valve runtime guide](https://github.com/ValveSoftware/steam-runtime/blob/master/doc/reporting-steamlinuxruntime-bugs.md#advanced-debugging).
 
-Illustrative future configuration; `ldf-launch` does not exist yet:
+Removing this launcher prefix restores your previous launch configuration.
+There is no login service, system-wide installation, or game-file modification.
+
+## What happens on launch
 
 ```text
-"/absolute/path/to/ldf-launch" %command%
+Steam starts ldf_launch.py
+  → one temporary startup diagnostic is started
+  → launcher replaces itself with Steam's original game command
+  → diagnostic looks for the launch's Dota window
+  → existing --inspect-dota records external attributes without changing them
+  → diagnostic writes a private report and exits
+  → Dota continues running
 ```
 
-With the user's optional game argument:
+The game receives its original argument vector unchanged. Paths with spaces and
+literal shell metacharacters remain arguments. Game exit status and the
+launcher's PID are preserved by process replacement. Diagnostic setup failures
+do not prevent the original game command from being attempted.
+
+An intermediate bootstrap is reaped before the game command starts; the bounded
+helper is reparented outside the game, avoiding a child zombie waiting for the
+game to reap it. The inspection subprocess has a timeout and is reaped as well.
+
+The helper exits after the first verified inspection, game-launch process exit,
+refused/ambiguous target, missing display/library, cancellation, or the startup
+deadline. The default deadline is **120 seconds**; it is a maximum wait, not a
+fixed delay before inspecting or correcting:
 
 ```text
-"/absolute/path/to/ldf-launch" %command% -novid
+python3 "/absolute/path/to/linux_display_fix/ldf_launch.py" --startup-timeout 180 -- %command% -novid
 ```
 
-The intended flow is:
+The accepted range is 0.2–300 seconds. A per-user lock prevents simultaneous
+startup helpers. A Dota process already visible at launch skips the diagnostic
+rather than attaching to an existing game. The original Steam command is still
+forwarded. Process visibility remains a limitation under isolation.
 
-```text
-Steam starts launcher
-  → launcher starts one bounded startup helper
-  → launcher replaces itself with the original Steam game command
-  → helper identifies the new Dota process and window
-  → helper waits for validated home eligibility and window readiness
-  → one fullscreen cycle, recovery, final technical verification
-  → helper closes its resources and exits; game keeps running
-```
+## Identity and results
 
-The launcher must preserve command arguments as an argument vector, including
-quoting and paths containing spaces, rather than rebuilding an executable shell
-string. Using process replacement avoids keeping a launcher waiting for the
-whole match. Steam's normal game command/runtime must remain intact.
+Window inspection uses the existing unique-target checks. Before accepting the
+result, the helper checks PID/start ticks and ancestry back to the original
+launcher PID/start ticks. If wrappers detach/reparent the game before that
+association can be established, the diagnostic refuses or expires. It does not
+attach based only on the appearance of a `dota2` process.
 
-The helper must end after success, failure, early game exit, or the startup
-deadline. Unknown eligibility ends without correction. It must reject an
-already-running Dota instance rather than attaching a new startup correction to
-an existing match. One launch must not create duplicate attempts.
+The launch event on stderr includes the report path. Reports use a private
+`/tmp/ldf-startup-*` directory (0700) and `report.json` (0600). No game argument
+list, screenshots, raw game logs, or account data are collected. A report can
+include the existing inspection's technical window/focus metadata.
+
+| Reason | Meaning |
+| --- | --- |
+| `home_signal_unavailable` | A launch-associated window was inspected; automatic correction remains disabled. |
+| `startup_timeout` | No acceptable target was inspected before the deadline. |
+| `launch_process_exited` | Original launch process ended or its identity changed. |
+| `target_not_bound_to_launch` | Observed target could not be associated with this launch. |
+| `display_unavailable` | X11 connection or libX11 unavailable. |
+| `inspection_refused` | Inspection did not provide a single eligible target. |
+| `startup_cancelled` | Helper received a handled termination signal. |
+| `diagnostic_failed` | Unexpected diagnostic error; no correction performed. |
+
+Every report has `correction_performed=false`, `game_correction=not_tested`, and
+`home_eligibility=unknown`. A window snapshot does not prove that the intro has
+finished, the game is on home, or image/clicks are correct.
 
 ## With and without `-novid`
 
-The launcher should forward `-novid` unchanged if supplied and leave it absent
-otherwise. It does not need a separate correction algorithm for the two cases.
-Logging the option can help label tests, but the option is not a readiness signal.
+Both variants use the same launch path. The option is forwarded unchanged and
+recorded only as a boolean. There is no video-duration timer or alternate
+correction branch. Manually skipping an intro or slower loading does not change
+the decision rule. In this implementation the first verified window inspection
+ends the helper; it does not claim home readiness.
 
-| Launch case | Proposed behavior |
-| --- | --- |
-| `-novid` supplied | Forward it and wait for the same validated home/readiness conditions. |
-| `-novid` absent | Preserve the normal startup sequence and wait for the same conditions. |
-| User skips the introduction manually | React to the observed state rather than a predicted video duration. |
-| Slow loading or unavailable eligibility signal | Keep waiting only within the startup deadline, then exit without correcting. |
-| Queue, acceptance, loading a match, reconnect, or active session | Do not run the startup cycle. |
+## Tests and next step
 
-Do not implement different fixed sleeps for video and no-video launches.
-Window creation, fullscreen, and focus can occur before home is ready. The
-current manual experiment's stable-window check does not establish that the
-introduction has finished or that matchmaking is inactive.
+The suite exercises argument preservation with/without `-novid`, literal shell
+metacharacters, PID/exit status, duplicate-helper prevention, private reports,
+identity changes, timeout, failed game execution, and helper completion while an
+owned dummy game remains running. These are automated fixture tests, not a live
+Steam/Dota acceptance run.
 
-## Remaining validation
+The next stage is an observation-only validation of a positive home signal,
+including queue, active match, and reconnect exclusions. See the
+[home-signal research](../research/2026-12-07-dota-home-signal.md). Only then can a
+separate automatic correction scope be integrated. Do not automatically supply
+`--confirm-home` or `--confirm-defect` to the current manual pilot.
 
-A reliable signal for home outside queue/match/reconnect has **not** been
-established. See the [home-signal research](../research/2026-12-07-dota-home-signal.md).
-The launch hook is understood; the automatic eligibility detector is the open
-dependency. GSI remains a research candidate rather than a verified solution.
+## Project description
 
-The requested one-cycle-per-launch behavior includes healthy launches. It must
-use a separate startup scope, not automatically assert the manual pilot's
-`--confirm-defect`. Verify healthy and defective outcomes separately.
+The repository name `linux_display_fix` and display name **Linux Display Fix**
+remain appropriate if compatibility is stated explicitly. The utility changes
+window state; it does not redirect rendered output into Steam. A suitable
+repository description is:
 
-Before enabling the launcher, test both argument variants, manual intro skip,
-slow startup, game exit before readiness, repeated launch requests, uncertain
-telemetry, queue/match/reconnect exclusion, and final helper termination.
-Technical recovery does not by itself prove visual correction or click alignment.
-
-These are proposed acceptance criteria, not claims that the current code has
-already passed them.
+> Experimental Linux utility for recovering Dota 2 display issues, with Steam startup diagnostics and manual fullscreen recovery.

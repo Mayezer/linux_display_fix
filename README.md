@@ -25,7 +25,7 @@ loads `libX11` through `ctypes`. See the validation matrix for tested versions.
 
 ## Getting started
 
-Run these commands from the project root:
+Clone the repository, then run these commands from its root:
 
 ```sh
 git clone https://github.com/Mayezer/linux_display_fix.git
@@ -42,6 +42,22 @@ fullscreen state for that test window:
 ```sh
 python3 experiments/fullscreen_cycle.py --self-test
 ```
+
+## Start the diagnostic with Dota 2
+
+In Steam, open **Dota 2 → Properties → General → Launch Options** and set:
+
+```text
+python3 "/absolute/path/to/linux_display_fix/ldf_launch.py" -- %command% -novid
+```
+
+Replace the path with your project location. Keep `-novid` only if you already
+want it, and preserve your other game arguments. This automatically starts a
+bounded **read-only diagnostic**. It does not perform the fullscreen cycle:
+home eligibility has not yet been validated. The helper ends after inspecting
+the launch's window or reaching its deadline; the game keeps running.
+
+See [Steam startup configuration and reports](docs/public/STEAM_LAUNCH.md).
 
 ## Using the Dota 2 experiment
 
@@ -96,7 +112,7 @@ transition wait (0.2–10 s, default 3). They are not a global execution deadlin
 - [Validation, containers, and measurements](docs/public/TESTING.md).
 - [Detailed experimental procedure](experiments/README.md).
 - [Research into automatic home detection](docs/research/2026-12-07-dota-home-signal.md).
-- [Proposed Steam startup integration, including `-novid`](docs/public/STEAM_LAUNCH.md).
+- [Steam startup diagnostic, including `-novid`](docs/public/STEAM_LAUNCH.md).
 
 The observed game setup was Fedora, GNOME/Mutter, Wayland, an X11 Dota window,
 NVIDIA, and a 3440 × 1440 display. Native Wayland windows, other compositors,

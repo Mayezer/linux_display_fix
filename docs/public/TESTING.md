@@ -4,10 +4,14 @@
 
 | Layer | Result | Scope |
 | --- | --- | --- |
-| Unit tests | 17 passed in 0.364 s in the initial local run. | Guards, identity, scopes, comparisons, errors, and simulated recovery; no desktop connection. |
+| Unit tests | 31 passed in the current local suite. | Existing correction guards plus startup arguments, process identity, deadlines, locking, and helper lifecycle; no real desktop/game connection. |
 | Owned window | Five graphical cases passed in the 2026-12-06 record; not rerun in this session. | Normal cycle, failure, SIGINT, suppressed request, and parent change. |
 | Healthy Dota | One control recovered technically and preserved normal image/clicks, confirmed on 2026-12-06. | Local environment; no general stability rate established. |
 | Defective Dota | One pilot recovered technically and restored image/clicks, confirmed on 2026-12-06. | One positive attempt; no internal `Vid:` comparison in that run. |
+
+The startup launcher adds process/argument/lifecycle tests. Its dummy-game tests
+do not start Steam or Dota. Live integration, intro completion, and automatic
+home detection remain unvalidated.
 
 Full records remain in the local investigation as EV-31–EV-35. Videos and player
 profiles are not exported with public documentation.
@@ -36,14 +40,14 @@ Testing is divided into these layers:
 
 ### Completed container checks
 
-All three disposable containers passed the same 17 unit tests, libX11 lookup
+All three disposable containers passed the same 31 unit tests, libX11 lookup
 and loading, CLI help, and controlled refusal without an X11 display:
 
 | Base image | Observed distribution | Python | Unit tests |
 | --- | --- | --- | --- |
-| `ubuntu:24.04` | Ubuntu 24.04.5 LTS | 3.12.3 | 17/17 passed |
-| `debian:13-slim` | Debian GNU/Linux 13 (trixie) | 3.13.5 | 17/17 passed |
-| `fedora:45` | Fedora Linux 45 (Container Image) | 3.15.2 | 17/17 passed |
+| `ubuntu:24.04` | Ubuntu 24.04.5 LTS | 3.12.3 | 31/31 passed |
+| `debian:13-slim` | Debian GNU/Linux 13 (trixie) | 3.13.5 | 31/31 passed |
+| `fedora:45` | Fedora Linux 45 (Container Image) | 3.15.2 | 31/31 passed |
 
 Run the reproducible check from the project root with a working Docker daemon:
 
@@ -51,6 +55,7 @@ Run the reproducible check from the project root with a working Docker daemon:
 for image in ubuntu:24.04 debian:13-slim fedora:45; do
   docker run --rm -i \
     --mount "type=bind,src=$PWD/experiments,dst=/work/experiments,readonly" \
+    --mount "type=bind,src=$PWD/ldf_launch.py,dst=/work/ldf_launch.py,readonly" \
     --workdir /work --env PYTHONDONTWRITEBYTECODE=1 \
     "$image" sh -s < experiments/check_container.sh || exit "$?"
 done

@@ -39,6 +39,7 @@ ctypes.CDLL(library)
 print(json.dumps({'os': platform.freedesktop_os_release()['PRETTY_NAME'], 'python': platform.python_version(), 'libX11': library, 'host_display': False}), flush=True)
 subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'experiments', '-p', 'test_*.py'], check=True)
 subprocess.run([sys.executable, 'experiments/fullscreen_cycle.py', '--help'], check=True, stdout=subprocess.DEVNULL)
+subprocess.run([sys.executable, 'ldf_launch.py', '--help'], check=True, stdout=subprocess.DEVNULL)
 result = subprocess.run([sys.executable, 'experiments/fullscreen_cycle.py', '--inspect-dota'], text=True, capture_output=True)
 assert result.returncode == 2, (result.returncode, result.stdout, result.stderr)
 assert json.loads(result.stdout)['error'] == 'X11 connection unavailable', result.stdout
