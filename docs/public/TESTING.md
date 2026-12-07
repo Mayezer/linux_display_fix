@@ -40,6 +40,13 @@ home. Two preceding instrument trials are inconclusive. This is a candidate
 feature, not an automatic eligibility gate; no correction was applied. See the
 [UI-readiness investigation](../research/2026-12-07-ui-readiness-signal.md).
 
+A follow-up verified `-novid` in the game process and collected 24 foreground
+frames with healthy image/clicks reported by the user. The fixed reference had
+low overlap alongside differing label geometry, and one crop lacked its expected
+text. This is not a passed detector validation. Offline fits are diagnostic;
+registration and consistent frame acquisition remain unresolved. The collector
+exited without a correction or remaining capture process.
+
 Full records remain in the local investigation as EV-31–EV-35. Videos and player
 profiles are not exported with public documentation.
 

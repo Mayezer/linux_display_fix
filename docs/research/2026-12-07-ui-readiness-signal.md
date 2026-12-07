@@ -192,6 +192,30 @@ source of the throwaway instruments, and metadata remain in private local
 records. The discarded earlier startup run was not used in this analysis.
 The public startup launcher still performs read-only diagnostics only.
 
+### Follow-up with `-novid`
+
+A subsequent startup query verified `-novid` in the actual Dota process and
+collected 24 foreground frames. The user reported no black band and normal
+clicks. One uncalibrated geometry frame was skipped without ending collection,
+and the collector exited with zero window-control messages.
+
+The header labels were visible but shifted relative to the earlier reference;
+one fixed crop clipped a label. Maximum raw mask overlap was approximately
+0.11–0.13 per anchor, with no exact three-anchor match. Consequently, successful
+acquisition does not validate this fixed-coordinate detector with `-novid`.
+The two launches differed in presentation outcome as well as launch options;
+these observations do not attribute the layout variation to either factor.
+
+Offline translation and a common scale/offset fit improved overlap on the same
+frame used for fitting. This is a geometry diagnostic, not held-out validation
+or an accepted threshold. One arcade crop also contained background rather than
+the label while other anchor crops in that iteration had text. Separate
+`XGetImage` calls do not establish atomic, complete-frame acquisition; the cause
+of that observation is not established. Improve acquisition consistency and
+registration using the saved crops before requesting further startup trials.
+Automatic correction remains disabled, and no new source of session exclusions
+has been validated.
+
 ## Proposed bounded observation and acceptance criteria
 
 This is an experiment recommendation, not implemented automation:
