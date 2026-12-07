@@ -24,6 +24,14 @@ eligibility or startup timing. See the
 the GSI result and the remaining freshness, reconnect, and process-association
 limits. These live observations did not change the code or unit-test count.
 
+Three subsequent continuous-startup experiments, all without `-novid`, collected
+427 samples: one full-video launch, one manual-skip launch with blocked input
+and a black band, and a healthy manual-skip repeat. The observed `INIT` token
+and menu text appeared before the ready-home report and also in the blocked
+run. They are rejected as a sufficient ready-home gate. All collectors shut
+down; the public launcher and three-sample probe remain unchanged. This does
+not determine the cause of the blocked UI or the effect of the SDK observer.
+
 Full records remain in the local investigation as EV-31–EV-35. Videos and player
 profiles are not exported with public documentation.
 
