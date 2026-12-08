@@ -29,6 +29,36 @@ To inspect without changing the window, add --diagnose-only before --:
 Removing the launcher prefix restores the previous launch configuration.
 There is no login service, system-wide installation, or game-file modification.
 
+## Visual setup guide
+
+These annotated illustrations are based on a contributed Steam settings
+screenshot. The native UI is in Portuguese; the English equivalents are shown
+in the annotations. The command uses a generic example path. Copy the text
+command above, replacing the path with your own project location.
+
+### 1. Select General
+
+From Dota 2's **Properties**, select **General** (**Geral**).
+
+![Step 1: Select General or Geral in the Dota 2 Properties sidebar](images/01-select-general.png)
+
+### 2. Locate Launch Options
+
+Find **Launch Options** (**Opções de inicialização**) in the General panel.
+The highlighted text input is where Steam accepts the launcher command.
+
+![Step 2: Locate Launch Options or Opções de inicialização and its text field](images/02-find-launch-options.png)
+
+### 3. Paste the launcher command
+
+Insert the command using your own absolute path. Keep the quotes, the separator
+`--`, and `%command%` exactly as shown. Preserve your existing game arguments.
+The screenshot's example does not include the optional `-novid` argument.
+
+![Step 3: Paste the Python launcher command, substituting your project path and keeping the Steam command placeholder](images/03-paste-command.png)
+
+Start the game normally through **Play** after configuring this once.
+
 ## What happens on launch
 
     Steam starts ldf_launch.py

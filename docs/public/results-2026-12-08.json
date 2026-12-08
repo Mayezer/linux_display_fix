@@ -2,7 +2,7 @@
   "date": "2026-12-08",
   "status": "temporary_workaround_experimental_prototype",
   "environment": {
-    "distribution": "Fedora",
+    "distribution": "Fedora Linux 45 (Budgie installation label)",
     "desktop": "GNOME/Mutter",
     "desktop_session": "Wayland",
     "game_window": "X11/XWayland",
@@ -11,7 +11,14 @@
       3440,
       1440
     ],
-    "game": "native Linux Dota 2"
+    "game": "native Linux Dota 2",
+    "active_desktop": "GNOME Shell 51.1 / Mutter 51.1",
+    "xwayland_package": "24.1.15-1.fc45",
+    "kernel": "7.3.4-300.fc45.x86_64",
+    "cpu": "Intel Core i7-9700 @ 3.00 GHz",
+    "gpu_model": "NVIDIA GeForce RTX 5060",
+    "nvidia_driver": "620.73.04",
+    "inventory_checked_on": "2026-12-08"
   },
   "method": "Sequential local startup observations with user image, click, and settings labels; read-only diagnostic launcher retained in the no-cycle condition.",
   "phases": [

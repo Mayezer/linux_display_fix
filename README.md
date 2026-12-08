@@ -71,6 +71,12 @@ windows, other GPUs/compositors, and other resolutions have not been validated.
    Existing environment assignments or other wrappers need their original
    placement; see the [launch guide](docs/public/STEAM_LAUNCH.md).
 
+   **Where to paste the command:** use the highlighted **Launch Options** field
+   below. In the Portuguese Steam UI it is labeled **Opções de inicialização**.
+   See the [three-step visual guide](docs/public/STEAM_LAUNCH.md#visual-setup-guide).
+
+   ![Steam Dota 2 General settings with the Launch Options field highlighted and a generic example command](docs/public/images/03-paste-command.png)
+
 3. Launch Dota normally using **Play**. Keep it in the foreground through startup.
    A brief transition out of fullscreen and back is expected. It may occur during
    the intro. The helper makes one attempt and exits; it does not stay in the

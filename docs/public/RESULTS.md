@@ -70,10 +70,25 @@ distributions.
 
 ## Environment and interpretation
 
-Observed setup: native Linux Dota 2; Fedora; GNOME/Mutter; Wayland desktop;
-an X11/XWayland game window; NVIDIA GPU; 3440 × 1440 display. Exact historical
-version observations and their limits are retained in the earlier investigation.
-This series is not presented as validation for other environments.
+Observed setup: native Linux Dota 2, with an X11/XWayland game window.
+The following system inventory was checked on 2026-12-08:
+
+| Component | Observed setup |
+| --- | --- |
+| Distribution | Fedora Linux 45, identified as Budgie in /etc/os-release |
+| Active desktop | GNOME Shell 51.1 / Mutter 51.1 |
+| Session | Wayland; active gnome-shell process |
+| XWayland package | 24.1.15-1.fc45 |
+| Kernel | 7.3.4-300.fc45.x86_64 |
+| CPU | Intel Core i7-9700 @ 3.00 GHz |
+| GPU | NVIDIA GeForce RTX 5060 |
+| NVIDIA driver | 620.73.04 |
+| Display resolution observed in trials | 3440 × 1440 |
+
+The Fedora installation label is distinguished from the active GNOME session.
+These versions describe the checked system inventory, not an independent
+historical capture of every opening. The series is not presented as validation
+for other environments.
 
 Root cause remains pending. These observations support a preventive startup
 workaround: request fullscreen removal and restoration once, verify external
@@ -89,3 +104,9 @@ not independent validation.
 
 Root-cause investigation, validation in other environments, requirements
 engineering, and MVP development all remain pending. See [ROADMAP.md](ROADMAP.md).
+
+If you encounter similar symptoms, please test the temporary workaround on your
+own distribution, desktop/compositor, GPU, and display setup. Report the versions,
+session type, resolution, use of -novid, and how many openings had the black band
+or misaligned clicks. Community observations can help establish compatibility;
+the current success counts remain limited to the setup documented above.

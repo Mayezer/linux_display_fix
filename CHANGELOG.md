@@ -2,6 +2,10 @@
 
 ## 2026-12-08 — Temporary Dota startup workaround
 
+- Add a three-image Steam setup guide with the exact launch-options field and
+  a generic command path; include a preview in the main README.
+- Record the checked system inventory and invite validation across other
+  distributions, desktop sessions, GPUs, and displays.
 - Publish the fullscreen startup cycle as a temporary workaround and experimental
   prototype, with root cause and the MVP explicitly pending.
 - Run one cycle by default through the Steam launcher, preserving original game
