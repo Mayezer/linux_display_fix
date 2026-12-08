@@ -103,7 +103,7 @@ class ValidationGuards(unittest.TestCase):
             x.verify.assert_not_called()
 
     def test_attempt_reports_keep_human_result_pending_and_scopes_separate(self):
-        for scope in poc.DOTA_SCOPES:
+        for scope in (poc.DOTA_SCOPE, poc.PILOT_SCOPE):
             x = SimpleNamespace(prop=Mock(return_value=None), atom=lambda name: 330, messages=[])
             identity = {"kind": scope, "window": 101, "pid": 200, "start_ticks": 500}
             correction = "pending_human_confirmation" if scope == poc.PILOT_SCOPE else "not_tested"

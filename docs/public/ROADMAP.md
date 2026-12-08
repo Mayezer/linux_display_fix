@@ -1,0 +1,44 @@
+# Temporary workaround status and roadmap
+
+Updated: 2026-12-08.
+
+The current deliverable is a Python startup workaround and an experimental
+prototype. Automatic Steam integration has been exercised locally. It is not
+the completed MVP and does not establish the cause of the display defect.
+
+## Pending workstreams
+
+| Workstream | Status | Expected outcome |
+| --- | --- | --- |
+| Root-cause investigation | **Pending** | Reproducible explanation of the presentation/input mismatch and evidence isolating the responsible behavior/component. |
+| Validation in other environments | **Pending** | Real game trials on documented combinations of distribution, compositor/session, GPU/driver, Steam packaging, and display settings. |
+| Requirements engineering | **Pending** | Agreed scope, functional/nonfunctional requirements, failure/recovery behavior, acceptance criteria, and traceability to evidence and tests. |
+| MVP development | **Pending** | A product implementation based on those requirements and validated behavior, with its supported scope and acceptance evidence. |
+
+Exploratory notes, this script, and the current test suite are inputs to those
+workstreams; they do not mark them complete. Container dependency tests do not
+complete validation in other desktop/game environments.
+
+## What is available now
+
+- A temporary single-cycle workaround at Dota startup.
+- A one-time Steam launch configuration and an explicit diagnostic-only mode.
+- A [41-opening local validation account](RESULTS.md) and 51 passing unit tests.
+- [Architecture](ARCHITECTURE.md), [usage instructions](../../README.md), and
+  the [detailed validation record](TESTING.md).
+
+## Planned submission to Valve
+
+After the pending investigation and development work, assemble an upstream
+package containing:
+
+1. A reproducible problem description and identified cause, separating evidence
+   from any remaining hypotheses.
+2. Exact environment/build details and startup options relevant to reproduction.
+3. Comparative results, methodology, unsuccessful/inconclusive cases, and limits.
+4. The temporary workaround mechanism and the prototype source.
+5. The requirements/acceptance evidence and what an upstream fix should resolve.
+
+The intended handoff is **cause + solution/workaround + prototype**. The specific
+Valve reporting channel and final wording will be selected when that package is
+ready. No report to Valve is claimed by this release of the workaround.

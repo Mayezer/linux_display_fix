@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-08",
+  "status": "temporary_workaround_experimental_prototype",
+  "environment": {
+    "distribution": "Fedora",
+    "desktop": "GNOME/Mutter",
+    "desktop_session": "Wayland",
+    "game_window": "X11/XWayland",
+    "gpu_vendor": "NVIDIA",
+    "resolution": [
+      3440,
+      1440
+    ],
+    "game": "native Linux Dota 2"
+  },
+  "method": "Sequential local startup observations with user image, click, and settings labels; read-only diagnostic launcher retained in the no-cycle condition.",
+  "phases": [
+    {
+      "id": "first_cycle_series",
+      "with_cycle": true,
+      "openings": 10,
+      "healthy_image_and_clicks": 10,
+      "black_band_and_misaligned_clicks": 0
+    },
+    {
+      "id": "no_cycle_comparison",
+      "with_cycle": false,
+      "openings": 10,
+      "healthy_image_and_clicks": 4,
+      "black_band_and_misaligned_clicks": 6
+    },
+    {
+      "id": "second_cycle_series",
+      "with_cycle": true,
+      "openings": 10,
+      "healthy_image_and_clicks": 10,
+      "black_band_and_misaligned_clicks": 0
+    },
+    {
+      "id": "cycle_without_novid",
+      "with_cycle": true,
+      "openings": 10,
+      "healthy_image_and_clicks": 10,
+      "black_band_and_misaligned_clicks": 0,
+      "novid_absence_verified_before_cycle": 10
+    },
+    {
+      "id": "integrated_steam_followup",
+      "with_cycle": true,
+      "openings": 1,
+      "healthy_image_and_clicks": 1,
+      "black_band_and_misaligned_clicks": 0
+    }
+  ],
+  "totals": {
+    "real_game_openings": 41,
+    "comparative_openings": 40,
+    "integrated_followup_openings": 1,
+    "with_cycle": {
+      "openings": 31,
+      "healthy": 31,
+      "defective": 0
+    },
+    "without_cycle": {
+      "openings": 10,
+      "healthy": 4,
+      "defective": 6
+    }
+  },
+  "unit_tests": {
+    "passed": 51,
+    "failed": 0,
+    "real_desktop_access": false
+  },
+  "root_cause": "pending",
+  "other_environment_validation": "pending",
+  "requirements_engineering": "pending",
+  "mvp_development": "pending",
+  "limitations": [
+    "One local desktop/game setup; sequential, non-randomized series.",
+    "Healthy post-cycle outcomes do not prove each opening would otherwise have been defective.",
+    "Image, click alignment, and resolution-option labels were human observations.",
+    "No FPS/latency measurements or universal success-rate claim."
+  ]
+}

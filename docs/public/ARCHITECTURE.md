@@ -1,27 +1,29 @@
 # Experiment architecture
 
-This document describes `experiments/fullscreen_cycle.py` and its read-only
+This document describes `experiments/fullscreen_cycle.py` and its automatic
 Steam startup launcher, `ldf_launch.py`.
 
-## Steam startup diagnostic
+## Steam startup cycle
 
 The launcher starts one detached, bounded helper and replaces itself with the
 original Steam game command. Arguments and exit status are preserved. A reaped
 bootstrap keeps the helper outside the game's child-reaping responsibility.
 A per-user lock prevents duplicate helpers; pre-existing visible Dota processes
-skip startup inspection. Game launch still proceeds if diagnostic setup fails.
+skip startup correction. Game launch still proceeds if helper setup fails.
 
-The helper invokes only `--inspect-dota`, in a subprocess with a timeout so a
-blocked read-only X11 request can be terminated without leaving an inspector.
+The helper first invokes `--inspect-dota` in a timed-out, reaped subprocess.
 Accepted results require the target's PID/start ticks and ancestry to match the
-original launch. Missing/uncertain state produces a private report and exit.
-No automatic correction mode or home detector is enabled by this launcher.
+original launch. The helper then opens its control connection, waits for stable
+active fullscreen using the same predicate as the startup trials, rechecks
+launch binding, and calls the existing recovery attempt once. Its control
+connection and lock close after the report. Explicit `--diagnose-only` retains
+read-only inspection. No home, defect, or game/session detector is implied.
 See [Steam startup details](STEAM_LAUNCH.md).
 
 ## Attempt flow
 
 ```text
-Human declarations → EWMH capability → unique target → wait for focus
+Manual declarations or launch binding → EWMH capability → unique target → wait for focus
   → private snapshot → remove fullscreen → observe transition
   → add fullscreen → recover and verify attributes → report → exit
 ```

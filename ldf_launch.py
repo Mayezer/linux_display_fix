@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Launch a Steam game with a bounded, read-only Dota startup diagnostic."""
+"""Launch Dota through Steam with one bounded startup fullscreen cycle."""
 import argparse
 import fcntl
 import json
@@ -51,7 +51,7 @@ def inspect_dota(timeout):
     return result.returncode, json.loads(result.stdout)
 
 
-def observe(directory, launcher_pid, launcher_start, timeout, lock_fd, novid):
+def observe(directory, launcher_pid, launcher_start, timeout, lock_fd, novid, diagnose_only=False):
     def cancelled(signum, frame):
         raise Cancelled()
 
@@ -59,11 +59,13 @@ def observe(directory, launcher_pid, launcher_start, timeout, lock_fd, novid):
     signal.signal(signal.SIGINT, cancelled)
     started = time.monotonic()
     deadline = started + timeout
+    x = None
     report = {
-        "scope": "startup_read_only", "helper_pid": os.getpid(),
+        "scope": "startup_read_only" if diagnose_only else cycle.STARTUP_SCOPE,
+        "helper_pid": os.getpid(), "correction_enabled": not diagnose_only,
         "novid_requested": novid, "correction_performed": False,
         "game_correction": "not_tested", "home_eligibility": "unknown",
-        "reason": "startup_timeout",
+        "reason": "startup_timeout", "validation_passed": False,
     }
     try:
         while time.monotonic() < deadline:
@@ -84,7 +86,35 @@ def observe(directory, launcher_pid, launcher_start, timeout, lock_fd, novid):
                         or not belongs_to_launch(identity["pid"], launcher_pid, launcher_start)):
                     report["reason"] = "target_not_bound_to_launch"
                     break
-                report.update(reason="home_signal_unavailable", diagnostic=probe)
+                report["diagnostic"] = probe
+                if diagnose_only:
+                    report["reason"] = "diagnostic_completed"
+                    break
+                identity = dict(identity, kind=cycle.STARTUP_SCOPE)
+                x = cycle.X11()
+                cycle.supported(x)
+                allowed = x.prop(identity["window"], "_NET_WM_ALLOWED_ACTIONS")
+                if allowed is not None and x.atom("_NET_WM_ACTION_FULLSCREEN") not in allowed:
+                    raise cycle.Refused("Fullscreen explicitly unavailable for this Dota window")
+
+                def read_target():
+                    current_launcher = process_info(launcher_pid)
+                    if (current_launcher is None or current_launcher[1] != launcher_start
+                            or not belongs_to_launch(identity["pid"], launcher_pid, launcher_start)):
+                        raise cycle.Refused("Target is no longer bound to this launch")
+                    return x.snapshot(identity)
+
+                cycle.wait_stable(read_target,
+                                  lambda state: cycle.active_fullscreen(x, identity, state),
+                                  deadline - time.monotonic(),
+                                  "Dota did not become a stable active fullscreen window")
+                read_target()
+                report.update(identity=identity, cycle_attempted=True)
+                # Do not retry after this call, even if transition or recovery fails.
+                result = cycle.attempt(x, identity, directory, "dota-startup", 3.0)
+                passed = result["transition_observed"] and result["attributes_restored"] and result["primary_error"] is None
+                report.update(attempt=result, validation_passed=passed,
+                              reason="startup_cycle_passed" if passed else "startup_cycle_failed")
                 break
             error = probe.get("error", "")
             if error in ("X11 connection unavailable", "libX11 unavailable"):
@@ -96,18 +126,33 @@ def observe(directory, launcher_pid, launcher_start, timeout, lock_fd, novid):
             time.sleep(max(0, min(0.5, deadline - time.monotonic())))
     except Cancelled:
         report["reason"] = "startup_cancelled"
+    except TimeoutError as error:
+        report.update(reason="startup_timeout", detail=str(error))
+    except cycle.Refused as error:
+        report.update(reason="startup_refused", detail=str(error))
     except Exception as error:
-        report.update(reason="diagnostic_failed", error_type=type(error).__name__)
+        report.update(reason="startup_failed", error_type=type(error).__name__)
     finally:
+        if x:
+            report["messages_sent"] = x.messages
+            report["correction_performed"] = any(
+                message["message"] == "_NET_WM_STATE" and message["values"][0] == 0
+                for message in x.messages)
+            if report["correction_performed"]:
+                report["game_correction"] = "pending_human_confirmation"
         report["elapsed_seconds"] = round(time.monotonic() - started, 3)
         try:
-            cycle.write_private(directory / "report.json", report)
+            if x:
+                x.close()
         finally:
-            os.close(lock_fd)
+            try:
+                cycle.write_private(directory / "report.json", report)
+            finally:
+                os.close(lock_fd)
 
 
 def bootstrap(arguments):
-    launcher_pid, launcher_start, timeout, lock_fd, directory, novid = arguments
+    launcher_pid, launcher_start, timeout, lock_fd, directory, novid, diagnose_only = arguments
     child = os.fork()
     if child:
         print(child, flush=True)
@@ -118,18 +163,18 @@ def bootstrap(arguments):
             for descriptor in (0, 1, 2):
                 os.dup2(null.fileno(), descriptor)
         observe(Path(directory), int(launcher_pid), int(launcher_start),
-                float(timeout), int(lock_fd), novid == "1")
+                float(timeout), int(lock_fd), novid == "1", diagnose_only == "1")
     finally:
         os._exit(0)
 
 
-def startup_helper(timeout, novid):
+def startup_helper(timeout, novid, diagnose_only=False):
     try:
         cycle.require_game_closed()
     except cycle.Refused as error:
-        raise cycle.Refused("Dota 2 already running; no startup diagnostic attached") from error
+        raise cycle.Refused("Dota 2 already running; no startup helper attached") from error
     if not os.environ.get("DISPLAY"):
-        raise cycle.Refused("X11 DISPLAY unavailable; startup diagnostic skipped")
+        raise cycle.Refused("X11 DISPLAY unavailable; startup helper skipped")
     launcher_start = cycle.process_start(os.getpid())
     if launcher_start is None:
         raise cycle.Refused("Launch process identity unavailable")
@@ -143,13 +188,13 @@ def startup_helper(timeout, novid):
         try:
             fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as error:
-            raise cycle.Refused("A startup diagnostic is already running") from error
+            raise cycle.Refused("A startup helper is already running") from error
         directory = Path(tempfile.mkdtemp(prefix="ldf-startup-"))
         # Reap the bootstrap before exec: the helper must not become a game zombie.
         result = subprocess.run(
             [sys.executable, str(Path(__file__).resolve()), "--_startup-helper",
              str(os.getpid()), str(launcher_start), str(timeout), str(lock_fd),
-             str(directory), "1" if novid else "0"],
+             str(directory), "1" if novid else "0", "1" if diagnose_only else "0"],
             stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
             text=True, timeout=3, check=True, pass_fds=(lock_fd,),
         )
@@ -161,12 +206,14 @@ def startup_helper(timeout, novid):
 def main(argv=None):
     arguments = list(sys.argv[1:] if argv is None else argv)
     if arguments[:1] == ["--_startup-helper"]:
-        if len(arguments) != 7:
+        if len(arguments) != 8:
             return 2
         return bootstrap(arguments[1:])
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--startup-timeout", type=float, default=120,
-                        help="Maximum diagnostic startup wait in seconds (0.2 to 300)")
+                        help="Maximum wait for the startup window in seconds (0.2 to 300)")
+    parser.add_argument("--diagnose-only", action="store_true",
+                        help="Inspect the launched window without performing the fullscreen cycle")
     parser.add_argument("command", nargs=argparse.REMAINDER,
                         help="Original Steam command after --, including game arguments")
     args = parser.parse_args(arguments)
@@ -177,11 +224,11 @@ def main(argv=None):
         parser.error("A game command is required after --")
     helper_pid = None
     try:
-        helper_pid, directory = startup_helper(args.startup_timeout, "-novid" in command)
-        event = {"event": "startup_diagnostic_started", "helper_pid": helper_pid,
-                 "report": str(directory / "report.json"), "correction_enabled": False}
+        helper_pid, directory = startup_helper(args.startup_timeout, "-novid" in command, args.diagnose_only)
+        event = {"event": "startup_helper_started", "helper_pid": helper_pid,
+                 "report": str(directory / "report.json"), "correction_enabled": not args.diagnose_only}
     except Exception as error:
-        event = {"event": "startup_diagnostic_skipped", "reason": str(error)}
+        event = {"event": "startup_helper_skipped", "reason": str(error)}
     print(json.dumps(event), file=sys.stderr, flush=True)
     try:
         os.execvpe(command[0], command, os.environ)

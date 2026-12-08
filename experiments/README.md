@@ -1,5 +1,29 @@
 # Recovery experiments
 
+## Single startup-cycle trial
+
+`startup_cycle.py` is a throwaway experiment requested on 2026-12-08. With Dota
+closed, run it in the desktop session, then launch Dota normally from Steam:
+
+```sh
+python3 experiments/startup_cycle.py
+```
+
+It waits up to 90 seconds for a newly started Dota process and its first stable,
+active fullscreen window, then requests one fullscreen cycle, including during
+loading. It uses a separate startup scope and the existing snapshot/recovery
+checks, never declares home or a pre-existing defect, and never retries a cycle.
+For standalone trials, set the Steam wrapper to `--diagnose-only` to avoid
+arming a second correction helper. The normal launcher now performs the same
+startup cycle automatically. Inspect the printed private report
+and manually verify image and clicks at home without Apply. A healthy outcome
+alone cannot establish that the cycle prevented a defect.
+
+For an explicit trial without `-novid`, remove that argument in Steam while
+preserving the other options, then arm with `--require-no-novid`. This checks
+the actual Dota process arguments and refuses before a cycle if `-novid` is
+still present. Its absence does not itself prove that the intro played fully.
+
 The separate [Rich Presence probe](../docs/research/2026-12-07-local-readiness-probes.md)
 investigates read access to the current account's Steam state. It performs no
 window correction and has not established an automatic home-screen signal.

@@ -18,7 +18,8 @@ import time
 CLASS = b"ldf-recovery-poc"
 DOTA_SCOPE = "dota_healthy_validation"
 PILOT_SCOPE = "dota_manual_pilot"
-DOTA_SCOPES = (DOTA_SCOPE, PILOT_SCOPE)
+STARTUP_SCOPE = "dota_startup_experiment"
+DOTA_SCOPES = (DOTA_SCOPE, PILOT_SCOPE, STARTUP_SCOPE)
 FULLSCREEN = "_NET_WM_STATE_FULLSCREEN"
 HEADER = [("type", C.c_int), ("serial", C.c_ulong), ("send_event", C.c_int), ("display", C.c_void_p)]
 
@@ -313,6 +314,15 @@ def managed(state):
             and isinstance(wm, list) and len(wm) == 1 and type(wm[0]) is int and wm[0] > 1)
 
 
+def active_fullscreen(x, identity, state):
+    return (managed(state)
+            and state["focus"]["active_window"] == identity["window"]
+            and x.atom(FULLSCREEN) in state["states"]
+            and x.atom("_NET_WM_STATE_HIDDEN") not in state["states"]
+            and state["frame_extents"] is not None
+            and bool(state["wm_state"]) and state["wm_state"][0] == 1)
+
+
 def unrestored(document, after):
     before = document["attributes"]
     delta = differences(before, after)
@@ -361,7 +371,7 @@ def attempt(x, identity, directory, label, timeout, fault=None):
     document = {"schema": 2, "scope": scope, "identity": identity, "attributes": before}
     path = directory / (label + "-snapshot.json")
     write_private(path, document)
-    result = {"case": label, "schema": 2, "snapshot": str(path), "before": before, "transition_observed": False, "attributes_restored": False, "game_correction": "pending_human_confirmation" if scope == PILOT_SCOPE else "not_tested", "primary_error": None, "recovery_error": None}
+    result = {"case": label, "schema": 2, "snapshot": str(path), "before": before, "transition_observed": False, "attributes_restored": False, "game_correction": "pending_human_confirmation" if scope in (PILOT_SCOPE, STARTUP_SCOPE) else "not_tested", "primary_error": None, "recovery_error": None}
     after = None
     try:
         if fault != "suppress_request":
@@ -447,6 +457,8 @@ def find_dota(x, scope=DOTA_SCOPE):
 
 
 def run_dota_attempt(x, directory, timeout, wait_focus, scope=DOTA_SCOPE):
+    if scope not in (DOTA_SCOPE, PILOT_SCOPE):
+        raise Refused("Manual validation requires a healthy-control or pilot scope")
     supported(x)
     identity = find_dota(x, scope)
     allowed = x.prop(identity["window"], "_NET_WM_ALLOWED_ACTIONS")

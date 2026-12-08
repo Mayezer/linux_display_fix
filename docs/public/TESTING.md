@@ -1,5 +1,45 @@
 # Validation and further testing
 
+The headline count is **41 real Dota openings**: 40 in the comparison below
+plus one direct Steam-integration follow-up. Grouped totals are **31/31 healthy
+with the cycle**, versus **6/10 defective without it**, and **51 passing unit
+tests** counted separately. See [RESULTS.md](RESULTS.md) for the complete count,
+method, environment, limitations, and machine-readable aggregate data.
+
+## Startup comparison on 2026-12-08
+
+The user requested a preventive cycle on the first stable active fullscreen
+window, including during the intro. The existing cycle and recovery checks
+were reused without manufacturing home or defect declarations.
+
+| Condition, in execution order | Openings | Healthy image/clicks | Band and misaligned clicks |
+| --- | --- | --- | --- |
+| First startup-cycle series | 10 | 10 | 0 |
+| No-cycle comparison | 10 | 4 | 6 |
+| Second startup-cycle series | 10 | 10 | 0 |
+| Startup cycle without `-novid` | 10 | 10 | 0 |
+
+All thirty cycle attempts passed external transition/recovery verification.
+Image, clicks, and the resolution option were checked by the user. Every cycle
+opening was reported with the current-monitor resolution option. All six
+no-cycle defects were reported with advanced settings selected. The no-cycle
+series retained the pre-existing read-only diagnostic wrapper. No per-opening
+agent telemetry was collected for that manual comparison series.
+
+Absence of `-novid` was verified in the actual process before each of the last
+ten cycles; this does not independently prove full intro playback. These are
+sequential local observations, not randomized evidence of an internal cause or
+a general effectiveness rate. FPS, latency, other hardware, and other sessions
+were not measured by this comparison.
+
+After the user requested permanent Steam integration, the launcher was changed
+to perform one cycle by default, with `--diagnose-only` retaining inspection.
+The 51-test unit suite passed, including command/exit-status preservation,
+single-attempt behavior on failure, focus timeout, lost launch binding, resource
+cleanup, and the no-novid guard. A subsequent direct Steam opening produced
+`startup_cycle_passed` without an externally armed trial; the user confirmed
+normal image/clicks and the current-monitor option, then closed Dota.
+
 ## Evidence available on 2026-12-07
 
 | Layer | Result | Scope |
@@ -9,9 +49,10 @@
 | Healthy Dota | One control recovered technically and preserved normal image/clicks, confirmed on 2026-12-06. | Local environment; no general stability rate established. |
 | Defective Dota | One pilot recovered technically and restored image/clicks, confirmed on 2026-12-06. | One positive attempt; no internal `Vid:` comparison in that run. |
 
-The startup launcher adds process/argument/lifecycle tests. Its dummy-game tests
-do not start Steam or Dota. Live integration, intro completion, and automatic
-home detection remain unvalidated.
+At that earlier date, the startup launcher added process/argument/lifecycle
+tests, and live integration remained unvalidated. Its dummy-game tests do not
+start Steam or Dota. The later integrated opening is recorded above; automatic
+home detection and exact intro-completion timing remain unvalidated.
 
 The separate Rich Presence probe first returned three empty samples with Dota
 closed. Eight subsequent live queries (24 samples) observed distinct status
@@ -46,6 +87,12 @@ low overlap alongside differing label geometry, and one crop lacked its expected
 text. This is not a passed detector validation. Offline fits are diagnostic;
 registration and consistent frame acquisition remain unresolved. The collector
 exited without a correction or remaining capture process.
+
+The bounded existing-output audit examined four Steam log snapshots and narrow
+game/runtime/userdata/journal locations. Process correlation was observed, but
+no usable positive dashboard-ready marker was established. The game was closed;
+current stream routing and delivery latency remain unverified. See the
+[existing-output audit and logger limits](../research/2026-12-07-existing-output-audit.md).
 
 Full records remain in the local investigation as EV-31–EV-35. Videos and player
 profiles are not exported with public documentation.
@@ -129,25 +176,22 @@ Before claiming support, record the distribution and versions, compositor,
 X11/XWayland/Wayland, GPU/driver, game version, native/Flatpak Steam, resolution,
 scale, and healthy/defective outcomes separately.
 
-## Automation acceptance criteria
+## Startup policy and remaining validation
 
-The user has chosen to investigate a reliable home signal for automatic startup
-without a confirmation on each launch. No such signal has been validated.
-Focus/fullscreen, missing map data, and elapsed time do not establish that the
-game is on home and outside matchmaking or a match.
+After the 2026-12-08 comparison, the user requested a preventive cycle on every
+Steam launch. The implemented gate is the launch-bound, stable active fullscreen
+window, including during the intro. It does not assert that the game is on home
+or outside matchmaking, a match, or reconnect. The earlier home-signal research
+remains relevant to any future policy requiring those distinctions.
 
-A future integration must establish at least:
+The launcher preserves target identity, snapshots before mutation, performs one
+attempt without retry, verifies recovery, closes its resources, and exits while
+the game keeps running. Its bounded window/stage waits do not interrupt blocking
+Xlib calls. Explicit --diagnose-only retains the earlier inspection behavior.
 
-- A positive home signal, excluding matchmaking, matches, reconnect, and spectating.
-- Fresh data associated with the launched game instance, without stale state reuse.
-- One attempt per launch, a global deadline, and exit on uncertain eligibility.
-- Original target identity and a snapshot before the first change.
-- Technical recovery, closed X11/listener resources, and no helper process left
-  after completion while the game remains open.
-
-Home detection does not detect the visual defect. Cycling on every healthy
-launch is a separate behavior decision requiring validation. Technical recovery
-must not be reported as confirmed correction of image/clicks.
+Technical recovery remains separate from human confirmation of image/clicks.
+Testing other environments, a recovered session at startup, game modes beyond
+the observed home openings, FPS, and input latency remains outside these results.
 
 ## Optimization
 

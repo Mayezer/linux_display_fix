@@ -1,128 +1,113 @@
-# Steam startup diagnostic
+# Automatic Steam startup recovery
 
-Status: a startup launcher is implemented in `ldf_launch.py`. It starts the
-existing script's **read-only inspection**, automatically, alongside the game.
-**It does not perform an automatic fullscreen correction.** Home eligibility
-outside queue/match/reconnect remains unvalidated; the correction modes still
-require their explicit manual declarations.
+ldf_launch.py starts one temporary helper alongside each new Dota execution.
+The helper identifies the launch's window, waits for stable active fullscreen,
+performs one fullscreen cycle, verifies recovery, and exits. This preventive
+startup policy was requested after 30 locally successful cycle trials. It may
+act during the intro and does not detect home, the defect, or game/session state.
 
 ## Configure Steam once
 
 In Steam, open **Dota 2 → Properties → General → Launch Options**. Use the
-absolute path to the project, keeping the project files together:
+absolute project path, keeping the project files together:
 
-```text
-python3 "/absolute/path/to/linux_display_fix/ldf_launch.py" -- %command%
-```
+    python3 "/absolute/path/to/linux_display_fix/ldf_launch.py" -- %command%
 
-If you use `-novid`, preserve it after the game command:
+Preserve existing game arguments after %command%, including -novid if wanted:
 
-```text
-python3 "/absolute/path/to/linux_display_fix/ldf_launch.py" -- %command% -novid
-```
+    python3 "/absolute/path/to/linux_display_fix/ldf_launch.py" -- %command% -novid
 
-Preserve your other game arguments too. If your existing launch options include
-another wrapper or environment assignments, adapt their placement rather than
-blindly replacing them. The launcher receives an executable and its arguments;
-it does not interpret shell syntax or environment-assignment strings as commands.
+Another wrapper or environment assignment needs its original placement.
+Arguments are forwarded literally; the launcher does not interpret shell syntax.
+Steam's wrapper convention is described by [Steam Support](https://help.steampowered.com/en/faqs/view/145A-FE54-F37B-278A)
+and [Valve's runtime guide](https://github.com/ValveSoftware/steam-runtime/blob/master/doc/reporting-steamlinuxruntime-bugs.md#advanced-debugging).
 
-Steam documents a wrapper before `%command%` for Linux games, and Valve's
-runtime guide gives another example. [Steam Support](https://help.steampowered.com/en/faqs/view/145A-FE54-F37B-278A),
-[Valve runtime guide](https://github.com/ValveSoftware/steam-runtime/blob/master/doc/reporting-steamlinuxruntime-bugs.md#advanced-debugging).
+To inspect without changing the window, add --diagnose-only before --:
 
-Removing this launcher prefix restores your previous launch configuration.
+    python3 "/absolute/path/to/linux_display_fix/ldf_launch.py" --diagnose-only -- %command%
+
+Removing the launcher prefix restores the previous launch configuration.
 There is no login service, system-wide installation, or game-file modification.
 
 ## What happens on launch
 
-```text
-Steam starts ldf_launch.py
-  → one temporary startup diagnostic is started
-  → launcher replaces itself with Steam's original game command
-  → diagnostic looks for the launch's Dota window
-  → existing --inspect-dota records external attributes without changing them
-  → diagnostic writes a private report and exits
-  → Dota continues running
-```
+    Steam starts ldf_launch.py
+      → one temporary helper starts
+      → launcher replaces itself with Steam's original game command
+      → bounded read-only inspections identify this launch's Dota window
+      → helper waits for a stable, active, visible fullscreen window
+      → helper snapshots, removes fullscreen once, restores and verifies it
+      → helper writes a private report and exits
+      → Dota continues running
 
-The game receives its original argument vector unchanged. Paths with spaces and
-literal shell metacharacters remain arguments. Game exit status and the
-launcher's PID are preserved by process replacement. Diagnostic setup failures
-do not prevent the original game command from being attempted.
+Original arguments, the launcher's PID, and game exit status are preserved.
+Helper setup failure still allows the original game command to be attempted.
+A reaped bootstrap keeps the helper outside the game's child-reaping
+responsibility. The inspection subprocess is timed out and reaped as well.
 
-An intermediate bootstrap is reaped before the game command starts; the bounded
-helper is reparented outside the game, avoiding a child zombie waiting for the
-game to reap it. The inspection subprocess has a timeout and is reaped as well.
+The initial window wait defaults to 120 seconds; --startup-timeout accepts
+0.2–300 seconds. This is a maximum wait, not a sleep before correcting:
 
-The helper exits after the first verified inspection, game-launch process exit,
-refused/ambiguous target, missing display/library, cancellation, or the startup
-deadline. The default deadline is **120 seconds**; it is a maximum wait, not a
-fixed delay before inspecting or correcting:
+    python3 "/absolute/path/to/linux_display_fix/ldf_launch.py" --startup-timeout 180 -- %command%
 
-```text
-python3 "/absolute/path/to/linux_display_fix/ldf_launch.py" --startup-timeout 180 -- %command% -novid
-```
-
-The accepted range is 0.2–300 seconds. A per-user lock prevents simultaneous
-startup helpers. A Dota process already visible at launch skips the diagnostic
-rather than attaching to an existing game. The original Steam command is still
-forwarded. Process visibility remains a limitation under isolation.
+Once an attempt begins, each transition/recovery wait is three seconds.
+These timers do not interrupt a blocking Xlib call. The helper never retries
+the fullscreen removal. Recovery may resend fullscreen addition, as in the
+validated experiment. A per-user lock prevents simultaneous startup helpers.
+An already-running Dota skips the helper while forwarding the original command.
 
 ## Identity and results
 
-Window inspection uses the existing unique-target checks. Before accepting the
-result, the helper checks PID/start ticks and ancestry back to the original
-launcher PID/start ticks. If wrappers detach/reparent the game before that
-association can be established, the diagnostic refuses or expires. It does not
-attach based only on the appearance of a `dota2` process.
+An accepted target must have a unique Dota window, matching process start ticks,
+and ancestry back to the original launcher PID/start ticks. Binding is rechecked
+during the fullscreen wait and immediately before the attempt. Lost identity,
+ambiguous targets, unsupported state, or timeout cause exit without a new attempt.
 
-The launch event on stderr includes the report path. Reports use a private
-`/tmp/ldf-startup-*` directory (0700) and `report.json` (0600). No game argument
-list, screenshots, raw game logs, or account data are collected. A report can
-include the existing inspection's technical window/focus metadata.
+The launch event on stderr names a private /tmp/ldf-startup-* report directory.
+Directories use mode 0700 and JSON files 0600. Reports contain technical target,
+focus, transition, and recovery metadata, without screenshots, raw game logs,
+account data, or the original argument list. -novid is recorded as a boolean.
 
 | Reason | Meaning |
 | --- | --- |
-| `home_signal_unavailable` | A launch-associated window was inspected; automatic correction remains disabled. |
-| `startup_timeout` | No acceptable target was inspected before the deadline. |
-| `launch_process_exited` | Original launch process ended or its identity changed. |
-| `target_not_bound_to_launch` | Observed target could not be associated with this launch. |
-| `display_unavailable` | X11 connection or libX11 unavailable. |
-| `inspection_refused` | Inspection did not provide a single eligible target. |
-| `startup_cancelled` | Helper received a handled termination signal. |
-| `diagnostic_failed` | Unexpected diagnostic error; no correction performed. |
+| startup_cycle_passed | One cycle passed external transition/recovery verification. |
+| startup_cycle_failed | The attempt failed; its recovery and errors remain in the report. |
+| diagnostic_completed | Explicit --diagnose-only inspection finished without a cycle. |
+| startup_timeout | No eligible window was obtained within the initial wait. |
+| launch_process_exited | Original launch process ended or changed identity. |
+| target_not_bound_to_launch | The target could not be associated with this launch. |
+| display_unavailable | X11 or libX11 was unavailable. |
+| inspection_refused | Read-only inspection did not identify a unique target. |
+| startup_refused | A capability or identity check refused the attempt. |
+| startup_cancelled | The helper received a handled termination signal. |
+| startup_failed | An unexpected helper error occurred. |
 
-Every report has `correction_performed=false`, `game_correction=not_tested`, and
-`home_eligibility=unknown`. A window snapshot does not prove that the intro has
-finished, the game is on home, or image/clicks are correct.
+correction_performed records a fullscreen-removal request, not visual efficacy.
+validation_passed covers external transition/recovery only. After a request,
+game_correction remains pending_human_confirmation. home_eligibility remains
+unknown: the helper does not manufacture the manual pilot's declarations.
 
-## With and without `-novid`
+## With and without -novid
 
-Both variants use the same launch path. The option is forwarded unchanged and
-recorded only as a boolean. There is no video-duration timer or alternate
-correction branch. Manually skipping an intro or slower loading does not change
-the decision rule. In this implementation the first verified window inspection
-ends the helper; it does not claim home readiness.
+Both use the same launch path and decision rule. The option is forwarded
+unchanged. There is no intro-duration timer or separate correction branch.
+The tested behavior acts at the first stable active fullscreen window, possibly
+during the intro, rather than waiting for a detected menu.
 
-## Tests and next step
+## Validation and scope
 
-The suite exercises argument preservation with/without `-novid`, literal shell
-metacharacters, PID/exit status, duplicate-helper prevention, private reports,
-identity changes, timeout, failed game execution, and helper completion while an
-owned dummy game remains running. These are automated fixture tests, not a live
-Steam/Dota acceptance run.
+See [quantified results](RESULTS.md) for the 40-opening comparison, one follow-up
+validating automatic Steam integration, and the separate 51-test unit suite.
+The combined observations were 31/31 healthy with the cycle, including ten
+with -novid verified absent, versus six defects in ten no-cycle openings.
+The no-cycle comparison retained the pre-existing read-only diagnostic wrapper.
+These were sequential local trials with human image/click/configuration labels,
+not randomized evidence of a universal success rate.
 
-The next stage is an observation-only validation of a positive home signal,
-including queue, active match, and reconnect exclusions. See the
-[home-signal research](../research/2026-12-07-dota-home-signal.md). Only then can a
-separate automatic correction scope be integrated. Do not automatically supply
-`--confirm-home` or `--confirm-defect` to the current manual pilot.
+The standalone startup_cycle.py experiment can be retained for isolated trials.
+Use a diagnostic-only Steam wrapper when running it; do not arm a second
+correction helper alongside the automatic launcher.
 
-## Project description
-
-The repository name `linux_display_fix` and display name **Linux Display Fix**
-remain appropriate if compatibility is stated explicitly. The utility changes
-window state; it does not redirect rendered output into Steam. A suitable
-repository description is:
-
-> Experimental Linux utility for recovering Dota 2 display issues, with Steam startup diagnostics and manual fullscreen recovery.
+This is a temporary workaround and prototype. Root-cause investigation,
+validation in other environments, requirements engineering, and MVP development
+remain [pending](ROADMAP.md).

@@ -10,38 +10,97 @@ import tempfile
 import time
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import ldf_launch as launch
 
 
 class StartupObservation(unittest.TestCase):
-    def observe(self, directory, inspector, process=(1, 500), related=True):
+    def observe(self, directory, inspector, process=(1, 500), related=True, diagnose_only=True):
         descriptor = os.open(os.devnull, os.O_RDONLY)
         with patch.object(launch, "process_info", return_value=process), \
                 patch.object(launch, "inspect_dota", side_effect=inspector), \
                 patch.object(launch, "belongs_to_launch", return_value=related), \
                 patch.object(launch.cycle, "process_start", return_value=500):
-            launch.observe(Path(directory), 400, 500, 0.2, descriptor, False)
+            launch.observe(Path(directory), 400, 500, 0.2, descriptor, False, diagnose_only)
         with self.assertRaises(OSError):
             os.fstat(descriptor)
         return json.loads((Path(directory) / "report.json").read_text())
 
-    def test_identified_window_does_not_enable_correction(self):
+    def test_diagnose_only_does_not_enable_correction(self):
         probe = {"identity": {"pid": 400, "start_ticks": 500}, "scope": "read_only"}
         with tempfile.TemporaryDirectory() as directory, \
                 patch.object(launch.cycle, "attempt") as attempt:
             report = self.observe(directory, lambda timeout: (0, probe))
-            self.assertEqual(report["reason"], "home_signal_unavailable")
+            self.assertEqual(report["reason"], "diagnostic_completed")
             self.assertFalse(report["correction_performed"])
             self.assertEqual(report["home_eligibility"], "unknown")
             attempt.assert_not_called()
             self.assertEqual((Path(directory) / "report.json").stat().st_mode & 0o777, 0o600)
 
+    def automatic_window(self, active_window=101):
+        state = {"focus": {"active_window": active_window}, "states": [launch.cycle.FULLSCREEN],
+                 "frame_extents": [0, 0, 0, 0], "wm_state": [1, 0],
+                 "management": {"root": 890, "listed_as_managed": True,
+                                "override_redirect": False, "map_state": 2, "wm_check": [777]}}
+        return SimpleNamespace(prop=Mock(return_value=None), atom=lambda name: name,
+                               snapshot=Mock(return_value=state), messages=[], close=Mock())
+
+    def test_automatic_cycle_runs_once_even_when_transition_fails(self):
+        probe = {"identity": {"window": 101, "pid": 400, "start_ticks": 500}}
+        for passed in (True, False):
+            x = self.automatic_window()
+            def perform(*args):
+                x.messages.append({"message": "_NET_WM_STATE", "values": [0]})
+                return {"transition_observed": passed, "attributes_restored": True,
+                        "primary_error": None if passed else {"type": "TimeoutError"}}
+            with self.subTest(passed=passed), tempfile.TemporaryDirectory() as directory, \
+                    patch.object(launch.cycle, "X11", return_value=x), \
+                    patch.object(launch.cycle, "supported"), \
+                    patch.object(launch.cycle, "attempt", side_effect=perform) as attempt:
+                report = self.observe(directory, lambda timeout: (0, probe), diagnose_only=False)
+            attempt.assert_called_once()
+            self.assertEqual(attempt.call_args.args[1]["kind"], launch.cycle.STARTUP_SCOPE)
+            self.assertEqual(report["validation_passed"], passed)
+            self.assertTrue(report["correction_performed"])
+            self.assertEqual(report["game_correction"], "pending_human_confirmation")
+            self.assertEqual(report["home_eligibility"], "unknown")
+            x.close.assert_called_once()
+
+    def test_unfocused_window_times_out_without_a_cycle_and_closes_connection(self):
+        probe = {"identity": {"window": 101, "pid": 400, "start_ticks": 500}}
+        x = self.automatic_window(active_window=999)
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(launch.cycle, "X11", return_value=x), \
+                patch.object(launch.cycle, "supported"), \
+                patch.object(launch.cycle, "attempt") as attempt:
+            report = self.observe(directory, lambda timeout: (0, probe), diagnose_only=False)
+        self.assertEqual(report["reason"], "startup_timeout")
+        self.assertFalse(report["correction_performed"])
+        attempt.assert_not_called()
+        x.close.assert_called_once()
+
+    def test_launch_binding_lost_during_wait_prevents_cycle(self):
+        probe = {"identity": {"window": 101, "pid": 400, "start_ticks": 500}}
+        x = self.automatic_window()
+        def lose_binding(identity):
+            launch.belongs_to_launch.return_value = False
+            return x.snapshot.return_value
+        x.snapshot.side_effect = lose_binding
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(launch.cycle, "X11", return_value=x), \
+                patch.object(launch.cycle, "supported"), \
+                patch.object(launch.cycle, "attempt") as attempt:
+            report = self.observe(directory, lambda timeout: (0, probe), diagnose_only=False)
+        self.assertEqual(report["reason"], "startup_refused")
+        self.assertFalse(report["correction_performed"])
+        attempt.assert_not_called()
+        x.close.assert_called_once()
+
     def test_window_from_another_launch_is_not_attached(self):
         probe = {"identity": {"pid": 400, "start_ticks": 500}}
         with tempfile.TemporaryDirectory() as directory:
-            report = self.observe(directory, lambda timeout: (0, probe), related=False)
+            report = self.observe(directory, lambda timeout: (0, probe), related=False, diagnose_only=False)
         self.assertEqual(report["reason"], "target_not_bound_to_launch")
         self.assertNotIn("diagnostic", report)
 
@@ -80,6 +139,17 @@ class StartupObservation(unittest.TestCase):
                 contextlib.redirect_stderr(io.StringIO()):
             launch.main(["--", "game", "-novid"])
         self.assertEqual(execute.call_args.args[:2], ("game", ["game", "-novid"]))
+
+    def test_automatic_mode_is_default_and_diagnose_only_is_forwarded(self):
+        for flags in ([], ["--diagnose-only"]):
+            with self.subTest(flags=flags), \
+                    patch.object(launch, "startup_helper", return_value=(123, Path('/tmp/unused'))) as helper, \
+                    patch.object(launch.os, "execvpe") as execute, \
+                    contextlib.redirect_stderr(io.StringIO()) as output:
+                launch.main([*flags, "--", "game", "-novid"])
+            helper.assert_called_once_with(120, True, bool(flags))
+            self.assertEqual(json.loads(output.getvalue())["correction_enabled"], not flags)
+            self.assertEqual(execute.call_args.args[:2], ("game", ["game", "-novid"]))
 
     def test_an_existing_helper_lock_prevents_duplicate_startup(self):
         with tempfile.TemporaryDirectory() as directory, \
@@ -136,7 +206,7 @@ class LaunchLifecycle(unittest.TestCase):
                 self.assertEqual(process.returncode, 7, stderr)
                 self.assertEqual(json.loads(stdout), [process.pid, arguments])
                 self.assertFalse(marker.exists())
-                self.assertEqual(json.loads(stderr)["event"], "startup_diagnostic_skipped")
+                self.assertEqual(json.loads(stderr)["event"], "startup_helper_skipped")
 
     def test_missing_game_command_is_reported_without_a_helper(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -159,7 +229,7 @@ class LaunchLifecycle(unittest.TestCase):
                 env=self.environment(directory, display="ldf-invalid-display"), timeout=5)
             self.assertEqual(result.returncode, 127)
             events = [json.loads(line) for line in result.stderr.splitlines()]
-            self.assertEqual(events[0]["event"], "startup_diagnostic_started", events)
+            self.assertEqual(events[0]["event"], "startup_helper_started", events)
             lock = Path(directory) / ("ldf-startup-" + str(os.getuid()) + ".lock")
             descriptor = os.open(lock, os.O_RDWR)
             try:
@@ -183,7 +253,7 @@ class LaunchLifecycle(unittest.TestCase):
                 env=self.environment(directory, display="ldf-invalid-display"))
             try:
                 event = json.loads(game.stderr.readline())
-                self.assertEqual(event["event"], "startup_diagnostic_started", event)
+                self.assertEqual(event["event"], "startup_helper_started", event)
                 report_path = Path(event["report"])
                 deadline = time.monotonic() + 5
                 while not report_path.exists() and time.monotonic() < deadline:
@@ -191,6 +261,8 @@ class LaunchLifecycle(unittest.TestCase):
                 report = json.loads(report_path.read_text())
                 self.assertIn(report["reason"], ("display_unavailable", "startup_timeout"))
                 self.assertFalse(report["correction_performed"])
+                self.assertTrue(report["correction_enabled"])
+                self.assertEqual(report["scope"], launch.cycle.STARTUP_SCOPE)
                 self.assertIsNone(game.poll())
                 # The finite helper is reparented outside the game before exec.
                 helper = launch.process_info(event["helper_pid"])
