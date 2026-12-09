@@ -1,5 +1,40 @@
 # Change log
 
+## 2026-12-09 — Direct Vulkan startup observation
+
+- Add an optional explicit Vulkan diagnostic layer, calibrated against baseline
+  on the host and Steam Linux Runtime using two owned instances/devices.
+- Capture actual 1403 surface-capabilities returns and successful initial
+  swapchain creation in both defective and band-free launches. Only the latter
+  creates a successful 1440 replacement during the recorded interval.
+- Preserve the unresolved recreation trigger and instrumentation limits; no
+  permanent product change, driver attribution, or workaround count change.
+
+## 2026-12-09 — SDL event-delivery investigation
+
+- Attribute returned events to the InputSystem consumer and trace changed
+  app-facing size queries. Compare current requested/effective renderer sizes
+  after the game update: the failing request remains 1440 while the effective
+  descriptor and stored surface extent remain 1403. Preserve chronology limits.
+- Add a temporary, vendor-pinned SDL app-boundary probe with seven owned
+  baseline comparisons and Steam Runtime calibration; the existing 51 tests pass.
+- Record two defective and one band-free valid game traces. Final 1440 resize
+  and pixel-size events reach the app through PeepEvents in all three; the
+  measured render height differs between the queried defective/healthy pair.
+- Preserve the first failed probe activation separately. Root cause remains
+  unresolved; historical workaround counts are unchanged.
+
+## 2026-12-09 — Unattended validation
+
+- Rerun the 51-test suite locally and in disposable Ubuntu, Debian, and Fedora
+  containers; dependency loading, CLI checks, and no-display refusal pass.
+- Record partial Xvfb/Openbox results: four existing scenarios pass, with the
+  WM-specific reframe check failing. Isolate an initial empty-desktop cleanup
+  mismatch; four common scenarios also restore desktop/focus with a baseline
+  window present. Preserve the failed five-case result.
+- Audit all 31 existing startup-cycle reports without adding game openings or
+  claiming a root cause. Product source and real-desktop focus remain unchanged.
+
 ## 2026-12-08 — Temporary Dota startup workaround
 
 - Add a three-image Steam setup guide with the exact launch-options field and

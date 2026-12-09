@@ -2,7 +2,7 @@
 
 A **temporary workaround** for a bottom black band and misaligned mouse clicks
 when native Linux Dota 2 starts. This is an experimental prototype; root-cause
-investigation and the MVP are still pending.
+investigation is in progress and the MVP is still pending.
 
 The launcher asks the window manager to leave and re-enter fullscreen once,
 checks recovery, and exits while Dota keeps running. Configure Steam once to run
@@ -28,6 +28,27 @@ NVIDIA, and a 3440 × 1440 display. They support this local workaround; they do
 not establish the root cause, a universal success rate, or FPS/latency impact.
 The comparison without the cycle retained a read-only diagnostic launcher.
 See the [complete counts and method](docs/public/RESULTS.md).
+
+## Investigation progress — 2026-12-09
+
+A controlled pair of launches, using temporary SDL and Vulkan instrumentation
+without the fullscreen correction, captured the following difference:
+
+| Vulkan observation | Band and misaligned clicks | No band reported |
+| --- | --- | --- |
+| Initial surface extent and successful swapchain creation | 3440 × 1403 | 3440 × 1403 |
+| Later successful replacement at 3440 × 1440 | None within 33.9 seconds | Yes, about 9.1 seconds later |
+
+Final SDL resize and pixel-size events of 3440 × 1440 reached the application
+in both launches. The investigation now focuses on what triggers the Vulkan
+swapchain replacement and why it differs between the two outcomes. The trigger
+and responsible component remain unresolved. Input accuracy in the band-free
+launch was not independently measured.
+
+See the [timeline, method, and limits](docs/research/2026-12-09-vulkan-swapchain-startup.md)
+and [selected measurements](docs/research/2026-12-09-vulkan-swapchain-results.json).
+These instrumented openings are separate from the historical workaround counts
+above and do not establish a reproduction rate or a permanent fix.
 
 ## Requirements
 
@@ -115,7 +136,7 @@ detect home, a match, or the visual defect. See
 
 | Workstream | Status |
 | --- | --- |
-| Root-cause investigation | Pending |
+| Root-cause investigation | In progress |
 | Validation in other environments | Pending |
 | Requirements engineering | Pending |
 | MVP development | Pending |
@@ -130,6 +151,7 @@ and prototype. See the [roadmap and planned Valve submission](docs/public/ROADMA
 - [Detailed tests and historical measurements](docs/public/TESTING.md).
 - [Experimental tools and manual validation](experiments/README.md).
 - [Earlier readiness-signal research](docs/research/).
+- [SDL and Vulkan startup: observed swapchain replacement difference](docs/research/2026-12-09-vulkan-swapchain-startup.md).
 - [Change log](CHANGELOG.md).
 
 Run automated tests from the project root:

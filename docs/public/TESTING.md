@@ -6,6 +6,86 @@ with the cycle**, versus **6/10 defective without it**, and **51 passing unit
 tests** counted separately. See [RESULTS.md](RESULTS.md) for the complete count,
 method, environment, limitations, and machine-readable aggregate data.
 
+## Unattended checks on 2026-12-09
+
+These checks required no user interaction. Steam was running and a read-only
+inspection found no Dota window. No game was launched, no game/Steam settings
+were changed, and the host's windows and focus were left untouched. Graphical
+experiments used a private Xvfb display inside disposable containers, with no
+host display, GPU, Steam files, or published ports.
+
+### Dependencies and CLI
+
+The same existing suite passed in the local environment and all three container
+images. These are repeated executions of **51 distinct tests**, not additional
+game openings or validation of Dota on three distributions.
+
+| Environment | Python | Unit tests | Additional checks |
+| --- | --- | --- | --- |
+| Local Fedora 45 | 3.15.2 | 51/51 | Existing process, recovery, and launcher tests. |
+| Ubuntu 24.04.5 LTS container | 3.12.3 | 51/51 | libX11 loading, CLI help, controlled refusal without a display. |
+| Debian 13 container | 3.13.5 | 51/51 | Same dependency/CLI checks. |
+| Fedora 45 container | 3.15.2 | 51/51 | Same dependency/CLI checks. |
+
+The container command remains the one under [Completed container checks](#completed-container-checks).
+Base-image digests match those recorded there on 2026-12-07; package
+repositories were not frozen. Passing results required both the 51-test output
+and the final check marker, rather than exit status alone.
+
+### Synthetic graphical recovery
+
+Ubuntu 24.04.5, Xvfb `2:21.1.12-1ubuntu1.9`, Openbox
+`3.6.1-12build5`, and libX11 `2:1.8.7-1ubuntu0.1` were tested at
+3440 × 1440 using the unmodified `--self-test`.
+
+| Existing scenario | Result |
+| --- | --- |
+| Normal fullscreen cycle | Passed; external attributes restored. |
+| Controlled failure after fullscreen removal | Passed; external attributes restored. |
+| SIGINT after fullscreen removal | Passed; external attributes restored. |
+| Suppressed fullscreen-removal request | Passed; timeout detected and attributes preserved. |
+| Client reframe to the root | Failed: the expected parent change was not observed before timeout. External attributes still recovered. |
+
+The full self-test returned **exit 1**, with four case checks passed. The fixture
+was destroyed, but the initially empty desktop also failed its final strict
+comparison: `_NET_ACTIVE_WINDOW` retained the destroyed fixture ID, while input
+focus and desktop matched the baseline. This is a partial result, not a passed
+five-case validation or a claim of Openbox/Dota support. Recovery criteria and
+production code were not weakened to turn it into a pass.
+
+A targeted follow-up used another isolated Ubuntu container, based on the
+cached Playwright image `v1.62.1-noble`. Simply creating, activating, and
+destroying an owned window reproduced the empty-desktop property mismatch,
+without fullscreen or decoration changes. With an owned baseline window kept
+open, all four common recovery scenarios and final desktop/focus restoration
+passed. Running the original five-case self-test with that same baseline
+restored the desktop, but still failed the root-reparenting expectation. This
+isolates the empty-desktop issue from the fullscreen cycle; it does not make
+the original five-case self-test pass or identify the Dota defect's cause.
+
+### Existing evidence audit and root-cause limit
+
+All 31 saved cycle reports from 2026-12-08 passed a consistency audit against
+the current recovery comparison: one fullscreen-removal request each, an
+observed transition, restored attributes, and no primary/recovery error. This
+reuses prior evidence; it adds **zero game openings** and does not independently
+revalidate human image/click outcomes.
+
+Every report had external geometry `(0, 0, 3440, 1440)` before and after the
+cycle, with zero frame extents. The intermediate geometry was
+`(0, 69, 3440, 1440)`, with a 37-pixel top frame extent. The external client
+height therefore remained 1440 during these recorded cycles. A frame extent
+or numerical match to the historical 37-pixel band does not measure the game's
+render surface or establish causality.
+
+No unattended command in this run reproduced and classified the exact Dota
+image/input defect. Root-cause investigation and real game validation in other
+environments remain pending. The original 41-opening count is unchanged.
+
+[Machine-readable unattended results](results-2026-12-09-unattended.json)
+contain aggregate outcomes and tested source fingerprints. Raw reports and
+temporary test scripts remain in the ignored local investigation directory.
+
 ## Startup comparison on 2026-12-08
 
 The user requested a preventive cycle on the first stable active fullscreen
@@ -162,8 +242,9 @@ Tags and package repositories can change. The digests identify the observed
 base images; installed package versions would also need freezing for a fully
 reproducible historical environment.
 
-Synthetic graphical testing is still proposed. Passing under a virtual X server
-does not validate Mutter/Wayland, KWin, NVIDIA, Steam Flatpak, or Dota rendering.
+The partial synthetic graphical check above is separate from real game
+validation. Passing under a virtual X server does not validate Mutter/Wayland,
+KWin, NVIDIA, Steam Flatpak, or Dota rendering.
 The `client_reframe` case was designed for the investigated WM; another WM may
 not produce the same parent change. Record that difference and assess the case's
 applicability without weakening invariants to obtain a passing result.

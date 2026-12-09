@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-09",
+  "timezone": "America/Sao_Paulo",
+  "scope": "instrumented_diagnostic_round_not_efficacy_rate",
+  "vendor_sdl_version_disk": "3.5.0",
+  "vendor_sdl_sha256_disk": "089fc104ca00863107be1f97a26781b8d80ec5c64c63aa0772b569b91d29c2fd",
+  "probe_sha256": "dedbed575c5169d88b3a76d52a5b9ca8aaa8c525822b806dc543f2dc8e2af21e",
+  "probe_source_sha256": "7a8b6c677434fe7e6427d815f7099153d15ca1960e1b444f76580738e3e23f72",
+  "reported_game_build": 10996,
+  "reported_game_revision": 11322021,
+  "reported_revision_pids": [
+    55536,
+    57531
+  ],
+  "startup_cycle_enabled": false,
+  "novid_present": true,
+  "insecure_present": true,
+  "valid_traces": [
+    {
+      "trial": "trial-wh0zzvzg",
+      "pid": 55536,
+      "start_ticks": 592381,
+      "band_reported": true,
+      "render_height_reported": 1403,
+      "display_height_reported": 1440,
+      "external_height": 1440,
+      "sdl_window_id": 2,
+      "final_resize_delivered": true,
+      "final_pixel_size_delivered": true,
+      "consumer": "SDL_PeepEvents",
+      "watched_heights": [
+        1403,
+        1440
+      ],
+      "capture_sha256": "8896a41263078cef4e10d8eadf5d0466f6d08ddc7a3566d50b59a2d717c38c7b"
+    },
+    {
+      "trial": "trial-u4l45gjq",
+      "pid": 56804,
+      "start_ticks": 607929,
+      "band_reported": true,
+      "render_height_reported": null,
+      "display_height_reported": null,
+      "external_height": 1440,
+      "sdl_window_id": 2,
+      "final_resize_delivered": true,
+      "final_pixel_size_delivered": true,
+      "consumer": "SDL_PeepEvents",
+      "watched_heights": [
+        1403,
+        1440
+      ],
+      "capture_sha256": "7141e537e9d4ab719dddddecf644523bf2e695cc57560948760d13bdb528e103"
+    },
+    {
+      "trial": "trial-yrbofq05",
+      "pid": 57531,
+      "start_ticks": 614622,
+      "band_reported": false,
+      "render_height_reported": 1440,
+      "display_height_reported": 1440,
+      "external_height": 1440,
+      "sdl_window_id": 2,
+      "final_resize_delivered": true,
+      "final_pixel_size_delivered": true,
+      "consumer": "SDL_PeepEvents",
+      "watched_heights": [
+        1403,
+        1440
+      ],
+      "capture_sha256": "747fd25ed92ad3950404073343e414e8bd2744632aaca0f88e633c829164e55a"
+    }
+  ],
+  "excluded_trace": {
+    "trial": "trial-njpsft40",
+    "pid": 54560,
+    "band_reported": false,
+    "reason": "probe refused vendor entry; no event coverage"
+  },
+  "calibration_cases_passed": 7,
+  "existing_unit_tests_passed": 51,
+  "runtime_calibration_passed": true,
+  "root_cause_confirmed": false,
+  "boundary_finding": "Final 1440 resize and pixel-size events were returned to the app in both defective and healthy launches; subsequent renderer handling remains unmeasured."
+}

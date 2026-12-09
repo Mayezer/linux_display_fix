@@ -1,6 +1,6 @@
 # Temporary workaround status and roadmap
 
-Updated: 2026-12-08.
+Updated: 2026-12-09.
 
 The current deliverable is a Python startup workaround and an experimental
 prototype. Automatic Steam integration has been exercised locally. It is not
@@ -10,7 +10,7 @@ the completed MVP and does not establish the cause of the display defect.
 
 | Workstream | Status | Expected outcome |
 | --- | --- | --- |
-| Root-cause investigation | **Pending** | Reproducible explanation of the presentation/input mismatch and evidence isolating the responsible behavior/component. |
+| Root-cause investigation | **In progress** | Reproducible explanation of the presentation/input mismatch and evidence isolating the responsible behavior/component. |
 | Validation in other environments | **Pending** | Real game trials on documented combinations of distribution, compositor/session, GPU/driver, Steam packaging, and display settings. |
 | Requirements engineering | **Pending** | Agreed scope, functional/nonfunctional requirements, failure/recovery behavior, acceptance criteria, and traceability to evidence and tests. |
 | MVP development | **Pending** | A product implementation based on those requirements and validated behavior, with its supported scope and acceptance evidence. |
@@ -18,6 +18,15 @@ the completed MVP and does not establish the cause of the display defect.
 Exploratory notes, this script, and the current test suite are inputs to those
 workstreams; they do not mark them complete. Container dependency tests do not
 complete validation in other desktop/game environments.
+
+The [SDL event-delivery tests](../research/2026-12-09-sdl-event-delivery.md)
+observed final 1440 resize and pixel-size events returned to the application in
+both defective and healthy launches. A [later comparison](../research/2026-12-09-vulkan-request-effective-size.md)
+measured a current 1440 request alongside an effective 1403 renderer descriptor
+in the defective case. A [direct Vulkan trace](../research/2026-12-09-vulkan-swapchain-startup.md)
+then observed an initial 1403 swapchain in both outcomes, with a successful
+1440 replacement only in the band-free run. The trigger for that replacement
+remains unresolved; root cause is not confirmed.
 
 ## What is available now
 

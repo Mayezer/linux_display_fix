@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-09",
+  "scope": "unattended_checks_without_real_game_launch",
+  "distinct_unit_tests": 51,
+  "unit_runs": [
+    {
+      "environment": "local Fedora 45",
+      "python": "3.15.2",
+      "tests_run": 51,
+      "passed": true
+    },
+    {
+      "environment": "Ubuntu 24.04.5 LTS",
+      "image": "ubuntu:24.04",
+      "python": "3.12.3",
+      "repo_digests": [
+        "ubuntu@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391"
+      ],
+      "tests_run": 51,
+      "passed": true,
+      "libX11": "libX11.so.6",
+      "cli_and_no_display_refusal_passed": true
+    },
+    {
+      "environment": "Debian GNU/Linux 13 (trixie)",
+      "image": "debian:13-slim",
+      "python": "3.13.5",
+      "repo_digests": [
+        "debian@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
+      ],
+      "tests_run": 51,
+      "passed": true,
+      "libX11": "libX11.so.6",
+      "cli_and_no_display_refusal_passed": true
+    },
+    {
+      "environment": "Fedora Linux 45 (Container Image)",
+      "image": "fedora:45",
+      "python": "3.15.2",
+      "repo_digests": [
+        "fedora@sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c"
+      ],
+      "tests_run": 51,
+      "passed": true,
+      "libX11": "libX11.so.6",
+      "cli_and_no_display_refusal_passed": true
+    }
+  ],
+  "synthetic_graphical": {
+    "initial_run": {
+      "environment": "Ubuntu 24.04.5 LTS",
+      "resolution": [
+        3440,
+        1440
+      ],
+      "packages": [
+        "libx11-6=2:1.8.7-1ubuntu0.1",
+        "openbox=3.6.1-12build5",
+        "python3=3.12.3-0ubuntu2.1",
+        "xvfb=2:21.1.12-1ubuntu1.9"
+      ],
+      "self_test_exit_code": 1,
+      "full_validation_passed": false,
+      "fixture_destroyed": true,
+      "desktop_restored": false,
+      "cases": [
+        {
+          "name": "normal_cycle",
+          "passed": true,
+          "attributes_restored": true,
+          "primary_error": null
+        },
+        {
+          "name": "failure_recovery",
+          "passed": true,
+          "attributes_restored": true,
+          "primary_error": {
+            "type": "RuntimeError",
+            "message": "Controlled failure after removing fullscreen"
+          }
+        },
+        {
+          "name": "interrupt_recovery",
+          "passed": true,
+          "attributes_restored": true,
+          "primary_error": {
+            "type": "KeyboardInterrupt",
+            "message": ""
+          }
+        },
+        {
+          "name": "suppressed_request_timeout",
+          "passed": true,
+          "attributes_restored": true,
+          "primary_error": {
+            "type": "TimeoutError",
+            "message": "Fullscreen removal was not observed"
+          }
+        },
+        {
+          "name": "client_reframe",
+          "passed": false,
+          "attributes_restored": true,
+          "primary_error": {
+            "type": "TimeoutError",
+            "message": "Fixture was not reframed to the root"
+          }
+        }
+      ]
+    },
+    "follow_up": {
+      "base_image": "mcr.microsoft.com/playwright:v1.62.1-noble",
+      "resolution": [
+        3440,
+        1440
+      ],
+      "empty_desktop_mismatch_reproduced_without_fullscreen_or_motif_changes": true,
+      "common_cases": [
+        {
+          "name": "normal_cycle",
+          "passed": true
+        },
+        {
+          "name": "failure_recovery",
+          "passed": true
+        },
+        {
+          "name": "interrupt_recovery",
+          "passed": true
+        },
+        {
+          "name": "suppressed_request_timeout",
+          "passed": true
+        }
+      ],
+      "common_cases_desktop_restored_with_baseline_window": true,
+      "original_five_case_validation_passed_with_baseline_window": false,
+      "original_five_case_desktop_restored_with_baseline_window": true,
+      "remaining_five_case_failure": "client_reframe expected root parent change was not observed"
+    },
+    "host_display_exposed": false,
+    "host_gpu_exposed": false,
+    "steam_or_game_launched": false
+  },
+  "existing_evidence_audit": {
+    "source_date": "2026-12-08",
+    "report_count": 31,
+    "technical_passes": 31,
+    "single_removal_request_count": 31,
+    "geometry_shapes": [
+      {
+        "count": 31,
+        "before": {
+          "geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "intermediate": {
+          "geometry": [
+            0,
+            69,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ]
+        },
+        "after": {
+          "geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    ],
+    "new_game_openings": 0,
+    "human_classification_not_revalidated": true,
+    "root_cause_established": false
+  },
+  "new_real_game_openings": 0,
+  "historical_real_game_openings_unchanged": 41,
+  "host_focus_or_windows_changed": false,
+  "product_source_changed": false,
+  "source_sha256": {
+    "ldf_launch.py": "c6584b85d02ece36e89de3231bdd5f758a1a667b46c99706d35b91650f1be7a7",
+    "experiments/check_container.sh": "732e9bd63b05e71f58e9449a777a62deb863d97f64edbe0dce8a98d42046de54",
+    "experiments/fullscreen_cycle.py": "414aff8833a571359b6c53dc60204e781a04993f4aef398f225320de6bab30c6",
+    "experiments/startup_cycle.py": "06f5800b2f19e914679f2790e84238424360c6bcd36e4488915cf115c5ce1e3c",
+    "experiments/steam_rich_presence.py": "452fda50749adc23ec2a6501add94905f961a8f204a73e8b63d661dda6ed94dc",
+    "experiments/test_fullscreen_cycle.py": "03a50dae49ed31c9a6c9701f5776c8a4a88e0c6854653ffc6f804d95cd490e26",
+    "experiments/test_ldf_launch.py": "ea930b9760e4b8466f568cdeabc1bfbe1a8bf5b311d99caee3e4dda4c1697fd3",
+    "experiments/test_startup_cycle.py": "fbd870022b80f40cb934bec56e5ca8d72f7032aee9fdd881221d6dc5abfccc69",
+    "experiments/test_steam_rich_presence.py": "8e080f4e86bf32f20a20578751f094e363bb458344e6278f615306c071e76572"
+  },
+  "source_version_note": "Git metadata was unavailable in the execution checkout; SHA-256 fingerprints identify tested source files.",
+  "pending": [
+    "root_cause",
+    "real_game_validation_in_other_environments",
+    "requirements_engineering",
+    "MVP_development",
+    "FPS_and_input_latency_measurement"
+  ]
+}

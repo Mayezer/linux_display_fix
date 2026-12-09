@@ -1,0 +1,405 @@
+{
+  "date": "2026-12-09",
+  "timezone": "America/Sao_Paulo",
+  "steam_build_id": "27271965",
+  "reported_defective_game_build": 10996,
+  "reported_defective_revision": 11326811,
+  "probe_sha256": "6fe8ab4ee50697d16e3ae09a4b7fba2e8222fa3947e3be9d5276fed2eb193f93",
+  "core_modules_unchanged_after_update": true,
+  "root_cause_confirmed": false,
+  "captures": [
+    {
+      "trial": "trial-71_2heh6",
+      "pid": 175574,
+      "band_reported": false,
+      "render_size_reported": null,
+      "display_size_reported": null,
+      "external_geometry": [
+        0,
+        0,
+        3440,
+        1440,
+        0
+      ],
+      "state": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1440
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1440
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1440
+        ],
+        "render_window_handle": 1,
+        "native_x11_window": 62915175
+      },
+      "state_snapshot_sha256": "0ffd0acbb18381d355e2e6241e07520e7a143c199d67c2868d00a95cac5d9901",
+      "query_capacity_reached": false,
+      "boundary_records": [
+        {
+          "seq": 7,
+          "mono_ns": 19474788199398,
+          "pid": 175574,
+          "tid": 175574,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "librendersystemvulkan.so",
+          "caller_offset": 5899958
+        },
+        {
+          "seq": 8,
+          "mono_ns": 19476040365720,
+          "pid": 175574,
+          "tid": 175574,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libengine2.so",
+          "caller_offset": 3301568
+        },
+        {
+          "seq": 9,
+          "mono_ns": 19480514022715,
+          "pid": 175574,
+          "tid": 175574,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libengine2.so",
+          "caller_offset": 3310969
+        },
+        {
+          "seq": 22,
+          "mono_ns": 19481408906172,
+          "pid": 175574,
+          "tid": 175574,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libtier0.so",
+          "caller_offset": 2365574
+        },
+        {
+          "seq": 24,
+          "mono_ns": 19481408922093,
+          "pid": 175574,
+          "tid": 175574,
+          "stage": "dequeue",
+          "api": "SDL_PeepEvents",
+          "type": 518,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 0,
+          "b": 0,
+          "caller_module": "libinputsystem.so",
+          "caller_offset": 275116
+        },
+        {
+          "seq": 25,
+          "mono_ns": 19481408927186,
+          "pid": 175574,
+          "tid": 175574,
+          "stage": "dequeue",
+          "api": "SDL_PeepEvents",
+          "type": 519,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 0,
+          "b": 0,
+          "caller_module": "libinputsystem.so",
+          "caller_offset": 275116
+        },
+        {
+          "seq": 26,
+          "mono_ns": 19481417921200,
+          "pid": 175574,
+          "tid": 175574,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libtier0.so",
+          "caller_offset": 2365638
+        },
+        {
+          "seq": 30,
+          "mono_ns": 19489900569389,
+          "pid": 175574,
+          "tid": 175574,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libinputsystem.so",
+          "caller_offset": 270439
+        },
+        {
+          "seq": 32,
+          "mono_ns": 19489900580128,
+          "pid": 175574,
+          "tid": 175574,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libinputsystem.so",
+          "caller_offset": 269087
+        }
+      ],
+      "private_capture_sha256": "549cfa62c97e030ba00c8e5d186e08bf1a1b99ee8eb40a5cc1bfc3e3c842dd94"
+    },
+    {
+      "trial": "trial-zaivesbo",
+      "pid": 176302,
+      "band_reported": true,
+      "render_size_reported": [
+        3440,
+        1403
+      ],
+      "display_size_reported": [
+        3440,
+        1440
+      ],
+      "external_geometry": [
+        0,
+        0,
+        3440,
+        1440,
+        0
+      ],
+      "state": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1403
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1403
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1403
+        ],
+        "render_window_handle": 1,
+        "native_x11_window": 62915175
+      },
+      "state_snapshot_sha256": "46ac70bd528fdcca7b296eb58ff0d3abf22ea0ee2b3ee76979820a858dd36451",
+      "query_capacity_reached": false,
+      "boundary_records": [
+        {
+          "seq": 9,
+          "mono_ns": 19527265322245,
+          "pid": 176302,
+          "tid": 176302,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1403,
+          "a": 3,
+          "b": 0,
+          "caller_module": "librendersystemvulkan.so",
+          "caller_offset": 5899958
+        },
+        {
+          "seq": 10,
+          "mono_ns": 19528902948672,
+          "pid": 176302,
+          "tid": 176302,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1403,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libengine2.so",
+          "caller_offset": 3301568
+        },
+        {
+          "seq": 11,
+          "mono_ns": 19533216914583,
+          "pid": 176302,
+          "tid": 176302,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1403,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libengine2.so",
+          "caller_offset": 3310969
+        },
+        {
+          "seq": 16,
+          "mono_ns": 19533236648264,
+          "pid": 176302,
+          "tid": 176302,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libengine2.so",
+          "caller_offset": 3310969
+        },
+        {
+          "seq": 20,
+          "mono_ns": 19534076674466,
+          "pid": 176302,
+          "tid": 176302,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libtier0.so",
+          "caller_offset": 2365574
+        },
+        {
+          "seq": 22,
+          "mono_ns": 19534076704841,
+          "pid": 176302,
+          "tid": 176302,
+          "stage": "dequeue",
+          "api": "SDL_PeepEvents",
+          "type": 518,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 0,
+          "b": 0,
+          "caller_module": "libinputsystem.so",
+          "caller_offset": 275116
+        },
+        {
+          "seq": 23,
+          "mono_ns": 19534076709869,
+          "pid": 176302,
+          "tid": 176302,
+          "stage": "dequeue",
+          "api": "SDL_PeepEvents",
+          "type": 519,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 0,
+          "b": 0,
+          "caller_module": "libinputsystem.so",
+          "caller_offset": 275116
+        },
+        {
+          "seq": 24,
+          "mono_ns": 19534091535488,
+          "pid": 176302,
+          "tid": 176302,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libtier0.so",
+          "caller_offset": 2365638
+        },
+        {
+          "seq": 25,
+          "mono_ns": 19535391762518,
+          "pid": 176302,
+          "tid": 176302,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "librendersystemvulkan.so",
+          "caller_offset": 5899958
+        }
+      ],
+      "private_capture_sha256": "726e39a189fff7bf7de517e86fb2abe5127a29dae040a97733808737309bcf43"
+    }
+  ],
+  "finding": "The current requested size is 3440x1440 in both cases; defective effective descriptor, stored surface extent, and engine selected coordinate size remain 3440x1403 while native/event size is 3440x1440.",
+  "limits": [
+    "Stored surface extent is a cached value, not a fresh Vulkan query.",
+    "No actual surface-capabilities call return, initial descriptor request, or vkCreateSwapchainKHR call was traced.",
+    "Size selection globals are not independently identified as swapchain image dimensions.",
+    "Only the defective post-update case supplied a new sys_info report."
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "date": "2026-12-09",
+  "status": "healthy_reference_captured_before_game_update",
+  "pid": 170268,
+  "start_ticks": 1880747,
+  "band_reported": false,
+  "probe_sha256": "6fe8ab4ee50697d16e3ae09a4b7fba2e8222fa3947e3be9d5276fed2eb193f93",
+  "render_state": {
+    "engine_event_size_pair": [
+      3440,
+      1440
+    ],
+    "engine_selected_size_pair": [
+      3440,
+      1440
+    ],
+    "requested_size": [
+      3440,
+      1440
+    ],
+    "requested_flag_byte": 2,
+    "effective_descriptor_size": [
+      3440,
+      1440
+    ],
+    "effective_flag_byte": 2,
+    "swapchain_member_present": true,
+    "stored_surface_extent": [
+      3440,
+      1440
+    ],
+    "render_window_handle": 1,
+    "native_x11_window": 62915175
+  },
+  "size_queries": [
+    {
+      "seq": 7,
+      "mono_ns": 18809311473166,
+      "pid": 170268,
+      "tid": 170268,
+      "stage": "size_query",
+      "api": "SDL_GetWindowSize",
+      "type": 0,
+      "window": 2,
+      "data1": 3440,
+      "data2": 1440,
+      "a": 3,
+      "b": 0,
+      "caller_module": "librendersystemvulkan.so",
+      "caller_offset": 5899958
+    },
+    {
+      "seq": 8,
+      "mono_ns": 18811060720280,
+      "pid": 170268,
+      "tid": 170268,
+      "stage": "size_query",
+      "api": "SDL_GetWindowSize",
+      "type": 0,
+      "window": 2,
+      "data1": 3440,
+      "data2": 1440,
+      "a": 3,
+      "b": 0,
+      "caller_module": "libengine2.so",
+      "caller_offset": 3301568
+    },
+    {
+      "seq": 9,
+      "mono_ns": 18815408530147,
+      "pid": 170268,
+      "tid": 170268,
+      "stage": "size_query",
+      "api": "SDL_GetWindowSize",
+      "type": 0,
+      "window": 2,
+      "data1": 3440,
+      "data2": 1440,
+      "a": 3,
+      "b": 0,
+      "caller_module": "libengine2.so",
+      "caller_offset": 3310969
+    },
+    {
+      "seq": 25,
+      "mono_ns": 18816342412190,
+      "pid": 170268,
+      "tid": 170268,
+      "stage": "size_query",
+      "api": "SDL_GetWindowSize",
+      "type": 0,
+      "window": 2,
+      "data1": 3440,
+      "data2": 1440,
+      "a": 3,
+      "b": 0,
+      "caller_module": "libtier0.so",
+      "caller_offset": 2365574
+    },
+    {
+      "seq": 26,
+      "mono_ns": 18816357751320,
+      "pid": 170268,
+      "tid": 170268,
+      "stage": "size_query",
+      "api": "SDL_GetWindowSize",
+      "type": 0,
+      "window": 2,
+      "data1": 3440,
+      "data2": 1440,
+      "a": 3,
+      "b": 0,
+      "caller_module": "libtier0.so",
+      "caller_offset": 2365638
+    }
+  ],
+  "final_size_returns": [
+    {
+      "seq": 23,
+      "mono_ns": 18816342371991,
+      "pid": 170268,
+      "tid": 170268,
+      "stage": "dequeue",
+      "api": "SDL_PeepEvents",
+      "type": 518,
+      "window": 2,
+      "data1": 3440,
+      "data2": 1440,
+      "a": 0,
+      "b": 0,
+      "caller_module": "libinputsystem.so",
+      "caller_offset": 275116
+    },
+    {
+      "seq": 24,
+      "mono_ns": 18816342376617,
+      "pid": 170268,
+      "tid": 170268,
+      "stage": "dequeue",
+      "api": "SDL_PeepEvents",
+      "type": 519,
+      "window": 2,
+      "data1": 3440,
+      "data2": 1440,
+      "a": 0,
+      "b": 0,
+      "caller_module": "libinputsystem.so",
+      "caller_offset": 275116
+    }
+  ],
+  "requested_vs_effective_defective_measurement": "not yet obtained; first attempt interrupted by approval-service usage limit, later comparison waiting for game update",
+  "next_step": "revalidate module fingerprints after update, then capture requested/effective/surface extent in a defective launch"
+}

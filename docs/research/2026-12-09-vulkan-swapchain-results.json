@@ -1,0 +1,515 @@
+{
+  "date": "2026-12-09",
+  "timezone": "America/Sao_Paulo",
+  "scope": "explicit_vulkan_layer_and_sdl_boundary",
+  "root_cause_confirmed": false,
+  "vulkan_probe_sha256": "c0a32f6e61cff8b55be5b8c9846447ef610d73afca8dda40b2f044ffb28dda81",
+  "sdl_probe_sha256": "6fe8ab4ee50697d16e3ae09a4b7fba2e8222fa3947e3be9d5276fed2eb193f93",
+  "captures": [
+    {
+      "trial": "trial-2rvepia1",
+      "pid": 183512,
+      "start_ticks": 2049147,
+      "band_reported_by_user": true,
+      "misaligned_clicks_inferred_from_user_rule": true,
+      "input_accuracy_independently_measured": false,
+      "cutoff_ns": 20526658168740,
+      "external_geometry": [
+        0,
+        0,
+        3440,
+        1440,
+        0
+      ],
+      "state": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1403
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1403
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1403
+        ]
+      },
+      "state_bytes_read": 574,
+      "state_memory_writes": 0,
+      "state_game_calls": 0,
+      "installed_module_sha256": {
+        "libengine2.so": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+        "librendersystemvulkan.so": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+        "libSDL3.so.0": "089fc104ca00863107be1f97a26781b8d80ec5c64c63aa0772b569b91d29c2fd"
+      },
+      "state_snapshot_sha256": "0248fe7839d02c3723d3fd4e53d0574c268009b23380bbb83c1b5928b22f292b",
+      "private_capture_sha256": "3cade08c4ba78409995a1c2ab1ddcbd41aa1f4c6ebeb75fcc3156b6a32e17f8f",
+      "vulkan_observations": [
+        {
+          "seq": 3,
+          "begin_ns": 20492752580442,
+          "mono_ns": 20492754764018,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 4,
+          "begin_ns": 20492754807809,
+          "mono_ns": 20492754979266,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 5,
+          "begin_ns": 20492755049962,
+          "mono_ns": 20492802278127,
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1403
+          ]
+        }
+      ],
+      "same_surface_for_all_measurements": true,
+      "swapchain_count_at_cutoff": 1,
+      "replacement_links_to_first_swapchain": null,
+      "seconds_after_first_swapchain_until_cutoff": 33.855890613,
+      "second_swapchain_begin_seconds_after_first_completed": null,
+      "sdl_ready": true,
+      "sdl_watch_installed": true,
+      "sdl_query_capacity_reached": false,
+      "sdl_boundary_records": [
+        {
+          "seq": 7,
+          "mono_ns": 20493147246308,
+          "pid": 183512,
+          "tid": 183512,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "librendersystemvulkan.so",
+          "caller_offset": 5899958
+        },
+        {
+          "seq": 8,
+          "mono_ns": 20494275301394,
+          "pid": 183512,
+          "tid": 183512,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libengine2.so",
+          "caller_offset": 3301568
+        },
+        {
+          "seq": 9,
+          "mono_ns": 20498586914803,
+          "pid": 183512,
+          "tid": 183512,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libengine2.so",
+          "caller_offset": 3310969
+        },
+        {
+          "seq": 22,
+          "mono_ns": 20499451106214,
+          "pid": 183512,
+          "tid": 183512,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libtier0.so",
+          "caller_offset": 2365574
+        },
+        {
+          "seq": 24,
+          "mono_ns": 20499451120363,
+          "pid": 183512,
+          "tid": 183512,
+          "stage": "dequeue",
+          "api": "SDL_PeepEvents",
+          "type": 518,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 0,
+          "b": 0,
+          "caller_module": "libinputsystem.so",
+          "caller_offset": 275116
+        },
+        {
+          "seq": 25,
+          "mono_ns": 20499451125376,
+          "pid": 183512,
+          "tid": 183512,
+          "stage": "dequeue",
+          "api": "SDL_PeepEvents",
+          "type": 519,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 0,
+          "b": 0,
+          "caller_module": "libinputsystem.so",
+          "caller_offset": 275116
+        },
+        {
+          "seq": 26,
+          "mono_ns": 20499466182565,
+          "pid": 183512,
+          "tid": 183512,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libtier0.so",
+          "caller_offset": 2365638
+        }
+      ]
+    },
+    {
+      "trial": "trial-5sgdq4il",
+      "pid": 184349,
+      "start_ticks": 2058120,
+      "band_reported_by_user": false,
+      "misaligned_clicks_inferred_from_user_rule": false,
+      "input_accuracy_independently_measured": false,
+      "cutoff_ns": 20605011581512,
+      "external_geometry": [
+        0,
+        0,
+        3440,
+        1440,
+        0
+      ],
+      "state": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1440
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1440
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1440
+        ]
+      },
+      "state_bytes_read": 574,
+      "state_memory_writes": 0,
+      "state_game_calls": 0,
+      "installed_module_sha256": {
+        "libengine2.so": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+        "librendersystemvulkan.so": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+        "libSDL3.so.0": "089fc104ca00863107be1f97a26781b8d80ec5c64c63aa0772b569b91d29c2fd"
+      },
+      "state_snapshot_sha256": "339d867b0cf86bed1560b0d210708e1cad6916c3e4ecf6cb32fec66af1fcd23b",
+      "private_capture_sha256": "eab5275b46c3ee1026b6b0d0e00dd8abd9c0d2cf79c9490443cbb6bd32a3bfd3",
+      "vulkan_observations": [
+        {
+          "seq": 3,
+          "begin_ns": 20582528278999,
+          "mono_ns": 20582528875925,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 4,
+          "begin_ns": 20582528902396,
+          "mono_ns": 20582529045889,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 5,
+          "begin_ns": 20582529172884,
+          "mono_ns": 20582575735750,
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 6,
+          "begin_ns": 20591705456978,
+          "mono_ns": 20591705661551,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "min": [
+            3440,
+            1440
+          ],
+          "max": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "seq": 7,
+          "begin_ns": 20591705693594,
+          "mono_ns": 20591705795662,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "min": [
+            3440,
+            1440
+          ],
+          "max": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "seq": 8,
+          "begin_ns": 20591705829944,
+          "mono_ns": 20591726987727,
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1440
+          ]
+        }
+      ],
+      "same_surface_for_all_measurements": true,
+      "swapchain_count_at_cutoff": 2,
+      "replacement_links_to_first_swapchain": true,
+      "seconds_after_first_swapchain_until_cutoff": 22.435845762,
+      "second_swapchain_begin_seconds_after_first_completed": 9.130094194,
+      "sdl_ready": true,
+      "sdl_watch_installed": true,
+      "sdl_query_capacity_reached": false,
+      "sdl_boundary_records": [
+        {
+          "seq": 7,
+          "mono_ns": 20582954440301,
+          "pid": 184349,
+          "tid": 184349,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "librendersystemvulkan.so",
+          "caller_offset": 5899958
+        },
+        {
+          "seq": 8,
+          "mono_ns": 20584789346009,
+          "pid": 184349,
+          "tid": 184349,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libengine2.so",
+          "caller_offset": 3301568
+        },
+        {
+          "seq": 9,
+          "mono_ns": 20589438612348,
+          "pid": 184349,
+          "tid": 184349,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libengine2.so",
+          "caller_offset": 3310969
+        },
+        {
+          "seq": 22,
+          "mono_ns": 20590361310428,
+          "pid": 184349,
+          "tid": 184349,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libtier0.so",
+          "caller_offset": 2365574
+        },
+        {
+          "seq": 24,
+          "mono_ns": 20590361325086,
+          "pid": 184349,
+          "tid": 184349,
+          "stage": "dequeue",
+          "api": "SDL_PeepEvents",
+          "type": 518,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 0,
+          "b": 0,
+          "caller_module": "libinputsystem.so",
+          "caller_offset": 275116
+        },
+        {
+          "seq": 25,
+          "mono_ns": 20590361329861,
+          "pid": 184349,
+          "tid": 184349,
+          "stage": "dequeue",
+          "api": "SDL_PeepEvents",
+          "type": 519,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 0,
+          "b": 0,
+          "caller_module": "libinputsystem.so",
+          "caller_offset": 275116
+        },
+        {
+          "seq": 26,
+          "mono_ns": 20590369802380,
+          "pid": 184349,
+          "tid": 184349,
+          "stage": "size_query",
+          "api": "SDL_GetWindowSize",
+          "type": 0,
+          "window": 2,
+          "data1": 3440,
+          "data2": 1440,
+          "a": 3,
+          "b": 0,
+          "caller_module": "libtier0.so",
+          "caller_offset": 2365638
+        }
+      ]
+    }
+  ],
+  "finding": "Both launches initially queried and created 3440x1403. Only the band-free launch queried 3440x1440 and successfully created a replacement swapchain within the observed interval.",
+  "limits": [
+    "No new sys_info query was requested for this pair; visible outcome is user-reported and dimensions combine actual Vulkan calls with guarded renderer-state reads.",
+    "No synchronous X11 geometry was sampled at the initial surface-capabilities return.",
+    "The first internal renderer descriptor request and clamp execution were not directly traced.",
+    "Acquire/present results, the recreation trigger, and the exact skipped update branch were not captured.",
+    "Instrumented startup timing can differ; one pair is not a frequency estimate."
+  ]
+}

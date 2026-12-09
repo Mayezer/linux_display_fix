@@ -1,0 +1,142 @@
+# Temporary SDL and Vulkan startup probes
+
+Investigation spike, not the startup workaround. It uses SDL's documented
+`SDL3_DYNAMIC_API` mechanism to delegate the complete API table to the game's
+already loaded vendor SDL, then wraps selected app-facing event functions.
+The installed library is not overwritten. The runner accepts only the SHA-256
+calibrated on 2026-12-09 and refuses an existing dynamic-API override.
+
+The probe records selected window events at an added event watch and on return
+from `SDL_PollEvent`, `SDL_PeepEvents(GETEVENT)`, `SDL_WaitEvent`, or
+`SDL_WaitEventTimeout`. It also records filter installation, event enable
+changes, and explicit flush calls. Original calls, arguments, results, and
+application filter callbacks are forwarded. Watch callbacks consume no events.
+Keyboard, text, mouse-button, and motion payloads are not recorded.
+
+The caller-attribution extension records the immediate return location as a
+module basename and relative offset, using a non-inlined wrapper. It also
+records successful app-facing `SDL_GetWindowSize` / `SDL_GetWindowSizeInPixels`
+queries when their results change for a caller/window/API combination. The
+cache is bounded to 32 combinations per thread and emits a capacity marker
+if exceeded. Missing query records therefore require checking coverage first.
+Return values, output arguments and errno are preserved. This is not a full
+stack trace or a trace of internal SDL calls compiled directly to `_REAL`.
+
+## Calibration
+
+```sh
+python3 experiments/sdl_trace/check.py
+```
+
+Seven owned dummy-backend cases compare baseline and instrumented results:
+four consuming APIs, peek without consumption, deliberate flush, and rejecting
+application filter. Tests verify final-size delivery versus deliberate loss,
+private trace permissions, and exclusion of non-window data. The real resize
+from 1403 to 1440 is also exercised. This does not reproduce Dota's defect.
+Vendor SDL is loaded with `RTLD_GLOBAL` to cover the game's loader behavior.
+Checks additionally verify that caller attribution identifies `libffi` in
+the Python fixture and that both size getters expose the 1403 and 1440 states.
+
+The `peep` fixture was additionally run inside the installed Steam Linux
+Runtime sniper. The probe's required glibc symbol versions are at most 2.17;
+no package installation or SDK download is required.
+
+## One controlled game launch
+
+With Dota closed, replace its Steam launch prefix temporarily with:
+
+```text
+python3 "/absolute/path/to/linux_display_fix/experiments/sdl_trace/run.py" -- %command% -novid -insecure
+```
+
+Use the real project path. Preserve other existing game arguments. Stay on
+home outside matchmaking/matches and report band present or absent before
+Apply. The `-insecure` argument is for the diagnostic session. This runner
+contains no fullscreen cycle; do not arm a second correction helper.
+
+The runner builds with the installed GCC, prints the private trace path,
+sets the override only for the launched process tree, and uses `exec`.
+Compiled probes are archived by SHA-256; the runner reports that fingerprint
+so later source edits do not erase the binary used by an earlier capture.
+Files are under ignored `.local/trial-*/` directories, mode 0700, with mode
+0600 event logs. No game stdout/stderr stream or broad console log is archived.
+Restore the normal Steam launch options after the controlled session.
+
+## Interpretation limits
+
+An event watch is not proof of queue insertion or application delivery.
+Application filters can receive and reject an event before the watch; direct
+Peep additions can bypass it. A `dequeue` entry records a successful return to
+the application with a non-null output; peek is never classified as delivery.
+It does not establish that the game's subsequent handler used those values.
+Application event-watch/filter callbacks can be an additional handling path.
+
+These are instrumented runs: an extra observer, wrappers and writes can change
+startup timing. A healthy run alone cannot establish that the original fault
+is fixed. Compare the same build/settings and retain failed or inconclusive
+runs. A log must have both `ready` and successful `watch_installed` records
+before claiming coverage; an override failure falls back to vendor SDL and is
+not a successful trace. Logs identify PIDs in the game's process namespace.
+
+The snapshot sampler from the earlier investigation and the SDL app-boundary
+probe have different observation points. Neither alone measures a Vulkan
+swapchain directly. The optional explicit layer below observes creation calls.
+No permanent product or SDL patch is supplied by this experiment.
+
+The [2026-12-09 comparison](../../docs/research/2026-12-09-sdl-event-delivery.md)
+records two valid defective launches, one valid launch without the band, and
+the separately retained first activation failure.
+
+The [caller and render-descriptor follow-up](../../docs/research/2026-12-09-source2-live-dispatch.md)
+records subsequent runtime and offline findings. After a game update, verify
+binary fingerprints again before reusing private structure offsets. The SDL
+runner's vendor hash guard and the separate render-state sampler's guards
+have different scopes.
+
+## Optional Vulkan extent layer
+
+Add `--vulkan` before `--` in the launch command to enable an explicit Vulkan
+layer for that process tree. It forwards instance/device lifecycle, associates
+physical devices from enumeration, and records successful surface-capability
+results (`KHR` and `2KHR`) and all swapchain-creation requests/results. Every
+logical device keeps its own downstream dispatch. Unknown physical-extension
+lookups use downstream GPDPA, not a general GIPA fallback. No extra Vulkan
+queries, changed extents, or fullscreen transitions are inserted.
+
+The layer needs official [Vulkan-Headers v1.4.303](https://github.com/KhronosGroup/Vulkan-Headers/releases/tag/v1.4.303)
+under `.local/headers/Vulkan-Headers-1.4.303/include`. The investigation used
+the official tag archive with SHA-256
+`fdf0e2e05356b455137ff97f837c9689ba253ec7d20f87ad81575b9bdbe7fdd4`.
+Headers and their license stay in the ignored private build directory; no
+system package or game file is replaced. `run.py --vulkan --build-only`
+builds and fingerprints both probes without launching a command.
+
+The manifest and binary are archived by the layer's SHA-256. The runner
+prepends its manifest directory to an existing `VK_LAYER_PATH`, or otherwise
+to `VK_ADD_LAYER_PATH`, and prepends its name to `VK_INSTANCE_LAYERS`, preserving
+existing entries. The Vulkan JSONL file is private, mode 0600, in the same
+trial as the SDL log. It contains monotonic begin/end times, result codes,
+extents, and local Vulkan object identities, without broad console output.
+
+Calibration uses two simultaneously live instances/devices and unmapped X11
+windows of known sizes. New surfaces avoid depending on whether an unmapped
+window's resize has updated the driver's existing surface cache. It checks
+both capability entrypoints, four successful swapchain creations, distinct
+dispatch records, destruction, unknown-command NULL forwarding, and environment
+preservation. Original and instrumented fixture outputs must match:
+
+```sh
+python3 experiments/sdl_trace/vulkan_check.py
+python3 experiments/sdl_trace/vulkan_check.py --runtime
+```
+
+Both passed on 2026-12-09, including the installed sniper runtime. The layer
+requires at most glibc 2.17. These are forwarding calibrations, not a Dota
+reproduction or a guarantee of unchanged startup timing. Check that the actual
+game log has successful instance, device, and swapchain records before claiming
+coverage. The layer's log failure reports an incomplete capture; it does not
+replace Vulkan results. A successful swapchain creation establishes the
+requested allocation extent, not the engine's later viewport or input mapping.
+
+The [protocol note](../../docs/research/2026-12-09-vulkan-layer-protocol.md)
+links the Khronos loader and API contracts used by this implementation.

@@ -6,3 +6,8 @@
 
 __pycache__/
 *.py[cod]
+
+AGENTS.md
+
+# Private SDL traces and locally compiled diagnostic probe.
+/experiments/sdl_trace/.local/
