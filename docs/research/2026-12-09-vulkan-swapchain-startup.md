@@ -4,6 +4,10 @@ Date: 2026-12-09, America/Sao_Paulo. Status: controlled pair completed;
 the differing recreation behavior is observed, but its trigger is unresolved.
 [Selected machine-readable evidence](2026-12-09-vulkan-swapchain-results.json).
 
+Follow-up: [selective frame results and one controlled recovery](2026-12-09-vulkan-frame-outcomes.md)
+record acquisition/presentation returns in four later openings. That later
+round did not recapture this pair's natural recreation with frame-result tracing.
+
 ## Result
 
 An explicit Vulkan layer recorded the actual downstream surface-capabilities

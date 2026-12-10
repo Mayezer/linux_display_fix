@@ -1,5 +1,19 @@
 # Change log
 
+## 2026-12-09 — Vulkan frame-result and recovery trace
+
+- Extend the temporary layer with selective acquire/present result changes and
+  per-swapchain counters; validate controlled returns on host/sniper and eight
+  real GPU frames on the host. Surface/lifecycle calibration still passes.
+- Retain four openings, including a band-free control that started at 1440.
+  Two closed defective sessions kept returning SUBOPTIMAL without replacement.
+- Observe one controlled fullscreen cycle in the third defective session:
+  OUT_OF_DATE, fresh 1440 queries, successful replacement, corrected renderer
+  state, and user-confirmed image/input recovery. Preserve the unresolved
+  natural-recreation trigger and component attribution.
+- Add a portable session checkpoint, header reconstruction instructions, and
+  the pinned read-only renderer-state sampler for resuming from a fresh clone.
+
 ## 2026-12-09 — Direct Vulkan startup observation
 
 - Add an optional explicit Vulkan diagnostic layer, calibrated against baseline

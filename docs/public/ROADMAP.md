@@ -26,7 +26,10 @@ measured a current 1440 request alongside an effective 1403 renderer descriptor
 in the defective case. A [direct Vulkan trace](../research/2026-12-09-vulkan-swapchain-startup.md)
 then observed an initial 1403 swapchain in both outcomes, with a successful
 1440 replacement only in the band-free run. The trigger for that replacement
-remains unresolved; root cause is not confirmed.
+remains unresolved; root cause is not confirmed. A [frame-result follow-up](../research/2026-12-09-vulkan-frame-outcomes.md)
+observed persistent SUBOPTIMAL presentation in defective sessions and, during
+one controlled fullscreen cycle, OUT_OF_DATE followed by 1440 replacement and
+confirmed recovery. The renderer's recreation condition is the next target.
 
 ## What is available now
 

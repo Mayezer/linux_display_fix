@@ -6,7 +6,6 @@
 #include <inttypes.h>
 #include <pthread.h>
 #include <stdarg.h>
-#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -34,11 +33,26 @@ typedef struct Device {
     PFN_vkGetDeviceProcAddr gdpa;
     struct Device *next;
 } Device;
+enum { ACQUIRE, ACQUIRE2, PRESENT, FRAME_APIS };
+static const char *frame_names[FRAME_APIS] = {
+    "vkAcquireNextImageKHR", "vkAcquireNextImage2KHR", "vkQueuePresentKHR"
+};
+typedef struct FrameCounters {
+    uint64_t calls, non_success, out_of_date, suboptimal;
+    VkResult last;
+} FrameCounters;
+typedef struct Swapchain {
+    VkSwapchainKHR handle;
+    VkDevice device;
+    FrameCounters frames[FRAME_APIS];
+    struct Swapchain *next;
+} Swapchain;
 static pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 static pthread_mutex_t log_lock = PTHREAD_MUTEX_INITIALIZER;
 static Instance *instances;
 static Physical *physicals;
 static Device *devices;
+static Swapchain *swapchains;
 static int trace_fd = -1;
 static int log_initialized;
 static int log_failed;
@@ -112,6 +126,63 @@ static Device device_info(VkDevice handle)
     pthread_mutex_unlock(&lock);
     return copy;
 }
+static VkDevice swapchain_device(VkSwapchainKHR handle)
+{
+    VkDevice device = VK_NULL_HANDLE;
+    pthread_mutex_lock(&lock);
+    for (Swapchain *s = swapchains; s; s = s->next)
+        if (s->handle == handle) { device = s->device; break; }
+    pthread_mutex_unlock(&lock);
+    return device;
+}
+static void frame_result(unsigned api, VkSwapchainKHR handle, uint64_t begin,
+                         VkResult result, uint32_t present_count)
+{
+    FrameCounters copy = {0};
+    int changed = 0;
+    pthread_mutex_lock(&lock);
+    for (Swapchain *s = swapchains; s; s = s->next) {
+        if (s->handle != handle) continue;
+        FrameCounters *c = &s->frames[api];
+        changed = !c->calls || c->last != result;
+        c->calls++;
+        c->non_success += result != VK_SUCCESS;
+        c->out_of_date += result == VK_ERROR_OUT_OF_DATE_KHR;
+        c->suboptimal += result == VK_SUBOPTIMAL_KHR;
+        c->last = result;
+        copy = *c;
+        break;
+    }
+    pthread_mutex_unlock(&lock);
+    if (!copy.calls) record("frame_tracking_missing", begin, "\"coverage\":false");
+    else if (changed) record(frame_names[api], begin,
+        "\"swapchain\":\"0x%" PRIx64 "\",\"result\":%d,\"call\":%" PRIu64
+        ",\"scope\":\"%s\",\"present_count\":%u",
+        (uint64_t)handle, result, copy.calls,
+        api == PRESENT ? "queue_aggregate" : "acquire", present_count);
+}
+static void swapchain_stats(VkSwapchainKHR handle, const char *reason)
+{
+    FrameCounters counters[FRAME_APIS];
+    int found = 0;
+    pthread_mutex_lock(&lock);
+    for (Swapchain *s = swapchains; s; s = s->next) {
+        if (s->handle != handle) continue;
+        memcpy(counters, s->frames, sizeof(counters)); found = 1; break;
+    }
+    pthread_mutex_unlock(&lock);
+    if (!found) return;
+    for (unsigned api = 0; api < FRAME_APIS; api++) {
+        FrameCounters c = counters[api];
+        record("swapchain_stats", monotonic_ns(),
+            "\"swapchain\":\"0x%" PRIx64 "\",\"command\":\"%s\",\"reason\":\"%s\","
+            "\"calls\":%" PRIu64 ",\"non_success\":%" PRIu64 ",\"out_of_date\":%" PRIu64
+            ",\"suboptimal\":%" PRIu64 ",\"last_result\":%d,\"observed\":%s,\"scope\":\"%s\"",
+            (uint64_t)handle, frame_names[api], reason, c.calls, c.non_success,
+            c.out_of_date, c.suboptimal, c.last, c.calls ? "true" : "false",
+            api == PRESENT ? "queue_aggregate" : "acquire");
+    }
+}
 static void associate(VkInstance instance, VkPhysicalDevice physical)
 {
     pthread_mutex_lock(&lock);
@@ -152,7 +223,7 @@ static VkResult VKAPI_CALL create_instance(const VkInstanceCreateInfo *info,
         i->handle = *output;
         pthread_mutex_lock(&lock); i->next = instances; instances = i; pthread_mutex_unlock(&lock);
     } else free(i);
-    record("vkCreateInstance", begin, "\"result\":%d,\"ready\":%s", result,
+    record("vkCreateInstance", begin, "\"frame_results\":\"changes_and_counts_v1\",\"result\":%d,\"ready\":%s", result,
            result == VK_SUCCESS ? "true" : "false");
     return result;
 }
@@ -280,14 +351,78 @@ static VkResult VKAPI_CALL create_swapchain(VkDevice device, const VkSwapchainCr
 {
     Device d = device_info(device);
     PFN_vkCreateSwapchainKHR call = (PFN_vkCreateSwapchainKHR)d.gdpa(device, "vkCreateSwapchainKHR");
+    Swapchain *s = calloc(1, sizeof(*s));
+    if (!s) {
+        record("tracking_allocation_failed", monotonic_ns(), "\"coverage\":false");
+        return VK_ERROR_OUT_OF_HOST_MEMORY;
+    }
     uint64_t begin = monotonic_ns();
     VkResult result = call(device, info, allocator, output);
+    if (result == VK_SUCCESS) {
+        s->handle = *output; s->device = device;
+        pthread_mutex_lock(&lock); s->next = swapchains; swapchains = s; pthread_mutex_unlock(&lock);
+    } else free(s);
     record("vkCreateSwapchainKHR", begin,
            "\"device\":\"%p\",\"surface\":\"0x%" PRIx64 "\",\"extent\":[%u,%u],"
            "\"result\":%d,\"swapchain\":\"0x%" PRIx64 "\",\"old_swapchain\":\"0x%" PRIx64 "\"",
            (void *)device, (uint64_t)info->surface, info->imageExtent.width,
            info->imageExtent.height, result, result == VK_SUCCESS ? (uint64_t)*output : 0,
            (uint64_t)info->oldSwapchain);
+    if (result == VK_SUCCESS && info->oldSwapchain)
+        swapchain_stats(info->oldSwapchain, "replacement_created");
+    return result;
+}
+
+static void VKAPI_CALL destroy_swapchain(VkDevice device, VkSwapchainKHR handle,
+                                         const VkAllocationCallbacks *allocator)
+{
+    Device d = device_info(device);
+    PFN_vkDestroySwapchainKHR call = (PFN_vkDestroySwapchainKHR)d.gdpa(device, "vkDestroySwapchainKHR");
+    uint64_t begin = monotonic_ns();
+    call(device, handle, allocator);
+    swapchain_stats(handle, "destroyed");
+    pthread_mutex_lock(&lock);
+    Swapchain **link = &swapchains;
+    while (*link && (*link)->handle != handle) link = &(*link)->next;
+    if (*link) { Swapchain *old = *link; *link = old->next; free(old); }
+    pthread_mutex_unlock(&lock);
+    record("vkDestroySwapchainKHR", begin, "\"swapchain\":\"0x%" PRIx64 "\"", (uint64_t)handle);
+}
+static VkResult VKAPI_CALL acquire_image(VkDevice device, VkSwapchainKHR swapchain,
+    uint64_t timeout, VkSemaphore semaphore, VkFence fence, uint32_t *index)
+{
+    Device d = device_info(device);
+    PFN_vkAcquireNextImageKHR call = (PFN_vkAcquireNextImageKHR)d.gdpa(device, "vkAcquireNextImageKHR");
+    uint64_t begin = monotonic_ns();
+    VkResult result = call(device, swapchain, timeout, semaphore, fence, index);
+    frame_result(ACQUIRE, swapchain, begin, result, 0);
+    return result;
+}
+static VkResult VKAPI_CALL acquire_image2(VkDevice device, const VkAcquireNextImageInfoKHR *info,
+                                         uint32_t *index)
+{
+    Device d = device_info(device);
+    PFN_vkAcquireNextImage2KHR call = (PFN_vkAcquireNextImage2KHR)d.gdpa(device, "vkAcquireNextImage2KHR");
+    uint64_t begin = monotonic_ns();
+    VkResult result = call(device, info, index);
+    frame_result(ACQUIRE2, info->swapchain, begin, result, 0);
+    return result;
+}
+static VkResult VKAPI_CALL queue_present(VkQueue queue, const VkPresentInfoKHR *info)
+{
+    /* Valid present calls have at least one swapchain, all from the queue's device. */
+    VkDevice device = info->swapchainCount ? swapchain_device(info->pSwapchains[0]) : VK_NULL_HANDLE;
+    Device d = device_info(device);
+    if (!d.gdpa) {
+        record("present_dispatch_missing", monotonic_ns(), "\"coverage\":false");
+        return VK_ERROR_INITIALIZATION_FAILED;
+    }
+    PFN_vkQueuePresentKHR call = (PFN_vkQueuePresentKHR)d.gdpa(device, "vkQueuePresentKHR");
+    uint64_t begin = monotonic_ns();
+    VkResult result = call(queue, info);
+    /* Record the aggregate return only; pResults and image indices are untouched. */
+    for (uint32_t n = 0; n < info->swapchainCount; n++)
+        frame_result(PRESENT, info->pSwapchains[n], begin, result, info->swapchainCount);
     return result;
 }
 
@@ -304,6 +439,10 @@ static PFN_vkVoidFunction intercept(const char *name, PFN_vkVoidFunction downstr
     HOOK("vkGetPhysicalDeviceSurfaceCapabilitiesKHR", surface_caps);
     HOOK("vkGetPhysicalDeviceSurfaceCapabilities2KHR", surface_caps2);
     HOOK("vkCreateSwapchainKHR", create_swapchain);
+    HOOK("vkDestroySwapchainKHR", destroy_swapchain);
+    HOOK("vkAcquireNextImageKHR", acquire_image);
+    HOOK("vkAcquireNextImage2KHR", acquire_image2);
+    HOOK("vkQueuePresentKHR", queue_present);
 #undef HOOK
     return downstream;
 }
@@ -325,6 +464,10 @@ static PFN_vkVoidFunction VKAPI_CALL layer_gdpa(VkDevice device, const char *nam
     if (!next) return NULL;
     if (!strcmp(name, "vkDestroyDevice")) return (PFN_vkVoidFunction)destroy_device;
     if (!strcmp(name, "vkCreateSwapchainKHR")) return (PFN_vkVoidFunction)create_swapchain;
+    if (!strcmp(name, "vkDestroySwapchainKHR")) return (PFN_vkVoidFunction)destroy_swapchain;
+    if (!strcmp(name, "vkAcquireNextImageKHR")) return (PFN_vkVoidFunction)acquire_image;
+    if (!strcmp(name, "vkAcquireNextImage2KHR")) return (PFN_vkVoidFunction)acquire_image2;
+    if (!strcmp(name, "vkQueuePresentKHR")) return (PFN_vkVoidFunction)queue_present;
     return next;
 }
 static PFN_vkVoidFunction VKAPI_CALL layer_gpdpa(VkInstance instance, const char *name)

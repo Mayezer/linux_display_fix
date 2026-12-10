@@ -49,7 +49,10 @@ def main():
                       'vkGetPhysicalDeviceSurfaceCapabilitiesKHR': 4,
                       'vkGetPhysicalDeviceSurfaceCapabilities2KHR': 4,
                       'vkCreateSwapchainKHR': 4, 'vkDestroyDevice': 2,
-                      'vkDestroyInstance': 2}, counts
+                      'vkDestroyInstance': 2, 'vkDestroySwapchainKHR': 4,
+                      'swapchain_stats': 12}, counts
+    assert all(not r['observed'] and r['calls'] == 0 for r in records
+               if r['api'] == 'swapchain_stats')
     expected = [(640, 360), (640, 397), (640, 397), (640, 360)]
     for api, field in [('vkGetPhysicalDeviceSurfaceCapabilitiesKHR', 'current'),
                        ('vkGetPhysicalDeviceSurfaceCapabilities2KHR', 'current'),

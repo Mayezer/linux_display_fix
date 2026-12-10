@@ -1,0 +1,1211 @@
+{
+  "date": "2026-12-09",
+  "timezone": "America/Sao_Paulo",
+  "scope": "selective_frame_results_and_one_controlled_fullscreen_cycle",
+  "vulkan_probe_sha256": "eaae3ea32c5c628ff70cadd77dbc345080604429065399fe1eb51ca6764a7170",
+  "frame_results": "changes_and_counts_v1",
+  "root_cause_confirmed": false,
+  "natural_1403_to_1440_recreation_trigger_captured": false,
+  "captures": [
+    {
+      "trial": "trial-c2ucuykm",
+      "pid": 191970,
+      "start_ticks": 2163112,
+      "classification": "defective_initial_1403",
+      "band_reported": true,
+      "input_accuracy_independently_measured": false,
+      "state_cutoff_ns": 21663705303106,
+      "external_geometry": [
+        0,
+        0,
+        3440,
+        1440,
+        0
+      ],
+      "state": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1403
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1403
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1403
+        ]
+      },
+      "state_bytes_read": 574,
+      "state_memory_writes": 0,
+      "state_game_calls": 0,
+      "mapped_probe_verified": true,
+      "startup_evidence_sha256": "4c67e6e1c56bb55f748326c831bac09bdde153b7b1f1f0fc6908aba9c9f6d70e",
+      "state_snapshot_sha256": "dfcef9393e8d7c0c6ccab718e20dfbabc8809708a21d08b40f096eb9d0b6ee52",
+      "lifetime_evidence_sha256": "1f3776a305e8500b932cbfff88097a4fd2f743aa312240e803ddfd9b38bce0bb",
+      "vulkan_at_snapshot": [
+        {
+          "seq": 1,
+          "mono_ns": 21631984639662,
+          "begin_ns": 21631946427453,
+          "api": "vkCreateInstance",
+          "result": 0,
+          "frame_results": "changes_and_counts_v1",
+          "ready": true
+        },
+        {
+          "seq": 2,
+          "mono_ns": 21632115643249,
+          "begin_ns": 21631989368963,
+          "api": "vkCreateDevice",
+          "result": 0
+        },
+        {
+          "seq": 3,
+          "mono_ns": 21632418394317,
+          "begin_ns": 21632418267018,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 4,
+          "mono_ns": 21632418539350,
+          "begin_ns": 21632418415812,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 5,
+          "mono_ns": 21632464689987,
+          "begin_ns": 21632418608308,
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1403
+          ],
+          "swapchain": "swapchain-1",
+          "old_swapchain": null
+        },
+        {
+          "seq": 6,
+          "mono_ns": 21632466577110,
+          "begin_ns": 21632466574804,
+          "api": "vkAcquireNextImageKHR",
+          "result": 0,
+          "call": 1,
+          "scope": "acquire",
+          "present_count": 0,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 7,
+          "mono_ns": 21632828877549,
+          "begin_ns": 21632828691084,
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 1,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 8,
+          "mono_ns": 21641686733301,
+          "begin_ns": 21641686584598,
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 2,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        }
+      ],
+      "complete_session_summaries": [
+        {
+          "seq": 9,
+          "mono_ns": 21722424645662,
+          "begin_ns": 21722424644797,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImageKHR",
+          "reason": "destroyed",
+          "calls": 2915,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 10,
+          "mono_ns": 21722424667369,
+          "begin_ns": 21722424667094,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImage2KHR",
+          "reason": "destroyed",
+          "calls": 0,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "observed": false,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 11,
+          "mono_ns": 21722424671947,
+          "begin_ns": 21722424671736,
+          "api": "swapchain_stats",
+          "scope": "queue_aggregate",
+          "command": "vkQueuePresentKHR",
+          "reason": "destroyed",
+          "calls": 2914,
+          "non_success": 2913,
+          "out_of_date": 0,
+          "suboptimal": 2913,
+          "last_result": 1000001003,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        }
+      ],
+      "summary_scope": "through_shutdown_including_time_after_state_sample",
+      "final_sdl_resize_and_pixel_events_delivered": [
+        3440,
+        1440
+      ]
+    },
+    {
+      "trial": "trial-4aqqfuc8",
+      "pid": 192839,
+      "start_ticks": 2172926,
+      "classification": "healthy_initial_1440",
+      "band_reported": false,
+      "input_accuracy_independently_measured": false,
+      "state_cutoff_ns": 21756344545984,
+      "external_geometry": [
+        0,
+        0,
+        3440,
+        1440,
+        0
+      ],
+      "state": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1440
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1440
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1440
+        ]
+      },
+      "state_bytes_read": 574,
+      "state_memory_writes": 0,
+      "state_game_calls": 0,
+      "mapped_probe_verified": true,
+      "startup_evidence_sha256": "6698597d71f03e3fb50781e370302655d4dae06c392622708384b34b4825895b",
+      "state_snapshot_sha256": "d2df0107bcdeec13d48d514d4f4adfa04fcf4209be76fcfd2d9f3d8271974830",
+      "lifetime_evidence_sha256": "0fee0ff0c9f512dcd62877665aabd697481c22e89ed48678bd4b189170e06e32",
+      "vulkan_at_snapshot": [
+        {
+          "seq": 1,
+          "mono_ns": 21730124393781,
+          "begin_ns": 21730075875853,
+          "api": "vkCreateInstance",
+          "result": 0,
+          "frame_results": "changes_and_counts_v1",
+          "ready": true
+        },
+        {
+          "seq": 2,
+          "mono_ns": 21730274995747,
+          "begin_ns": 21730129401640,
+          "api": "vkCreateDevice",
+          "result": 0
+        },
+        {
+          "seq": 3,
+          "mono_ns": 21730573387659,
+          "begin_ns": 21730559693758,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "min": [
+            3440,
+            1440
+          ],
+          "max": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "seq": 4,
+          "mono_ns": 21730573762806,
+          "begin_ns": 21730573418167,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 5,
+          "mono_ns": 21730617205566,
+          "begin_ns": 21730574131319,
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1440
+          ],
+          "swapchain": "swapchain-1",
+          "old_swapchain": null
+        },
+        {
+          "seq": 6,
+          "mono_ns": 21730618988181,
+          "begin_ns": 21730618983677,
+          "api": "vkAcquireNextImageKHR",
+          "result": 0,
+          "call": 1,
+          "scope": "acquire",
+          "present_count": 0,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 7,
+          "mono_ns": 21730941769785,
+          "begin_ns": 21730941539905,
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 1,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 8,
+          "mono_ns": 21739584648890,
+          "begin_ns": 21739580425819,
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 2,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 9,
+          "mono_ns": 21739724192187,
+          "begin_ns": 21739724120630,
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 4,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 10,
+          "mono_ns": 21742090961887,
+          "begin_ns": 21742090881480,
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 187,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 11,
+          "mono_ns": 21742099061013,
+          "begin_ns": 21742099006557,
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 188,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 12,
+          "mono_ns": 21746081181795,
+          "begin_ns": 21746081058846,
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 401,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 13,
+          "mono_ns": 21746091507743,
+          "begin_ns": 21746091421281,
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 402,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        }
+      ],
+      "complete_session_summaries": [
+        {
+          "seq": 18,
+          "mono_ns": 21824228312678,
+          "begin_ns": 21824228311930,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImageKHR",
+          "reason": "destroyed",
+          "calls": 8137,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 19,
+          "mono_ns": 21824228324275,
+          "begin_ns": 21824228324014,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImage2KHR",
+          "reason": "destroyed",
+          "calls": 0,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "observed": false,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 20,
+          "mono_ns": 21824228332778,
+          "begin_ns": 21824228332539,
+          "api": "swapchain_stats",
+          "scope": "queue_aggregate",
+          "command": "vkQueuePresentKHR",
+          "reason": "destroyed",
+          "calls": 8136,
+          "non_success": 6,
+          "out_of_date": 0,
+          "suboptimal": 6,
+          "last_result": 0,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        }
+      ],
+      "summary_scope": "through_shutdown_including_time_after_state_sample",
+      "final_sdl_resize_and_pixel_events_delivered": [
+        3440,
+        1440
+      ]
+    },
+    {
+      "trial": "trial-a2fpis8p",
+      "pid": 193728,
+      "start_ticks": 2183189,
+      "classification": "defective_initial_1403",
+      "band_reported": true,
+      "input_accuracy_independently_measured": false,
+      "state_cutoff_ns": 21883356314001,
+      "external_geometry": [
+        0,
+        0,
+        3440,
+        1440,
+        0
+      ],
+      "state": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1403
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1403
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1403
+        ]
+      },
+      "state_bytes_read": 574,
+      "state_memory_writes": 0,
+      "state_game_calls": 0,
+      "mapped_probe_verified": true,
+      "startup_evidence_sha256": "301441874f1bb55ff03d67a85042bad14bc1e8315df8efedb26cfdc10338098d",
+      "state_snapshot_sha256": "b6278b2469ab866c50ca260be314599d62d9f0f3b2aa44a9ac22bd2d6a4dc675",
+      "lifetime_evidence_sha256": "4d5a873d8ae8aac8a5a67a03100e88d83d25e0a36934b3f8afbe3b6c0b37546c",
+      "vulkan_at_snapshot": [
+        {
+          "seq": 1,
+          "mono_ns": 21832770691193,
+          "begin_ns": 21832725228983,
+          "api": "vkCreateInstance",
+          "result": 0,
+          "frame_results": "changes_and_counts_v1",
+          "ready": true
+        },
+        {
+          "seq": 2,
+          "mono_ns": 21832908379625,
+          "begin_ns": 21832776163143,
+          "api": "vkCreateDevice",
+          "result": 0
+        },
+        {
+          "seq": 3,
+          "mono_ns": 21833208380944,
+          "begin_ns": 21833208243328,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 4,
+          "mono_ns": 21833208477398,
+          "begin_ns": 21833208399950,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 5,
+          "mono_ns": 21833250216282,
+          "begin_ns": 21833208519782,
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1403
+          ],
+          "swapchain": "swapchain-1",
+          "old_swapchain": null
+        },
+        {
+          "seq": 6,
+          "mono_ns": 21833251898686,
+          "begin_ns": 21833251895420,
+          "api": "vkAcquireNextImageKHR",
+          "result": 0,
+          "call": 1,
+          "scope": "acquire",
+          "present_count": 0,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 7,
+          "mono_ns": 21833621554861,
+          "begin_ns": 21833621415920,
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 1,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 8,
+          "mono_ns": 21842080262976,
+          "begin_ns": 21842080170989,
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 2,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        }
+      ],
+      "complete_session_summaries": [
+        {
+          "seq": 9,
+          "mono_ns": 21920722492086,
+          "begin_ns": 21920722491209,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImageKHR",
+          "reason": "destroyed",
+          "calls": 7843,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 10,
+          "mono_ns": 21920722512813,
+          "begin_ns": 21920722512554,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImage2KHR",
+          "reason": "destroyed",
+          "calls": 0,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "observed": false,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 11,
+          "mono_ns": 21920722516777,
+          "begin_ns": 21920722516556,
+          "api": "swapchain_stats",
+          "scope": "queue_aggregate",
+          "command": "vkQueuePresentKHR",
+          "reason": "destroyed",
+          "calls": 7842,
+          "non_success": 7841,
+          "out_of_date": 0,
+          "suboptimal": 7841,
+          "last_result": 1000001003,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        }
+      ],
+      "summary_scope": "through_shutdown_including_time_after_state_sample",
+      "final_sdl_resize_and_pixel_events_delivered": [
+        3440,
+        1440
+      ]
+    },
+    {
+      "trial": "trial-xrrqd8_p",
+      "pid": 195064,
+      "start_ticks": 2196476,
+      "classification": "defective_initial_1403_recovered_after_controlled_cycle",
+      "band_reported_before": true,
+      "band_reported_after": false,
+      "aligned_clicks_reported_after": true,
+      "before_state_cutoff_ns": 22030075343539,
+      "after_state_cutoff_ns": 22096251771770,
+      "external_geometry_before": [
+        0,
+        0,
+        3440,
+        1440,
+        0
+      ],
+      "external_geometry_after": [
+        0,
+        0,
+        3440,
+        1440,
+        0
+      ],
+      "state_before": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1403
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1403
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1403
+        ]
+      },
+      "state_after": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1440
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1440
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1440
+        ]
+      },
+      "state_bytes_read_per_sample": 574,
+      "state_memory_writes": 0,
+      "state_game_calls": 0,
+      "mapped_probe_verified": true,
+      "before_snapshot_sha256": "5edc10c710ee5d120411bc8d9005884d9fc627ab823a970277cf88c98ec5de3e",
+      "after_snapshot_sha256": "38bf15d76fb1fef1fb5e5be91c4dd336afa54f22918313df14d64f24706cb87c",
+      "intervention_evidence_sha256": "86dc4ec501fbcacc46656aa7c8fa296eb4214a940f115f09f0767ed6ed64b09d",
+      "cycle": {
+        "armed_ns": 22065264446594,
+        "finished_ns": 22065805529610,
+        "helper_validation_passed": true,
+        "attributes_restored": true,
+        "message_count": 3,
+        "fullscreen_actions": [
+          0,
+          1,
+          1
+        ],
+        "intermediate_geometry": [
+          0,
+          32,
+          3440,
+          1440,
+          0
+        ],
+        "seconds_first_swapchain_existed_before_arming": 99.15847538,
+        "out_of_date_present_ms_after_arming": 216.531572,
+        "replacement_begin_ms_after_arming": 241.721801
+      },
+      "vulkan_through_after_snapshot": [
+        {
+          "seq": 1,
+          "mono_ns": 21965615275770,
+          "begin_ns": 21965576015657,
+          "api": "vkCreateInstance",
+          "result": 0,
+          "frame_results": "changes_and_counts_v1",
+          "ready": true
+        },
+        {
+          "seq": 2,
+          "mono_ns": 21965742798601,
+          "begin_ns": 21965620073489,
+          "api": "vkCreateDevice",
+          "result": 0
+        },
+        {
+          "seq": 3,
+          "mono_ns": 21966062502744,
+          "begin_ns": 21966062375031,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 4,
+          "mono_ns": 21966062720138,
+          "begin_ns": 21966062524457,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 5,
+          "mono_ns": 21966105971214,
+          "begin_ns": 21966062761763,
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1403
+          ],
+          "swapchain": "swapchain-1",
+          "old_swapchain": null
+        },
+        {
+          "seq": 6,
+          "mono_ns": 21966107907761,
+          "begin_ns": 21966107904541,
+          "api": "vkAcquireNextImageKHR",
+          "result": 0,
+          "call": 1,
+          "scope": "acquire",
+          "present_count": 0,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 7,
+          "mono_ns": 21966414371992,
+          "begin_ns": 21966414233522,
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 1,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 8,
+          "mono_ns": 21974161065780,
+          "begin_ns": 21974160914698,
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 2,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 9,
+          "mono_ns": 22065481049018,
+          "begin_ns": 22065480978166,
+          "api": "vkQueuePresentKHR",
+          "result": -1000001004,
+          "call": 9385,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 10,
+          "mono_ns": 22065485823484,
+          "begin_ns": 22065485820437,
+          "api": "vkAcquireNextImageKHR",
+          "result": -1000001004,
+          "call": 9387,
+          "scope": "acquire",
+          "present_count": 0,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 11,
+          "mono_ns": 22065503600020,
+          "begin_ns": 22065503389710,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "min": [
+            3440,
+            1440
+          ],
+          "max": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "seq": 12,
+          "mono_ns": 22065503844802,
+          "begin_ns": 22065503627366,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "min": [
+            3440,
+            1440
+          ],
+          "max": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "seq": 13,
+          "mono_ns": 22065511151911,
+          "begin_ns": 22065506168395,
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1440
+          ],
+          "swapchain": "swapchain-2",
+          "old_swapchain": "swapchain-1"
+        },
+        {
+          "seq": 14,
+          "mono_ns": 22065511169926,
+          "begin_ns": 22065511169541,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImageKHR",
+          "reason": "replacement_created",
+          "calls": 9387,
+          "non_success": 1,
+          "out_of_date": 1,
+          "suboptimal": 0,
+          "last_result": -1000001004,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 15,
+          "mono_ns": 22065511174353,
+          "begin_ns": 22065511174115,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImage2KHR",
+          "reason": "replacement_created",
+          "calls": 0,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "observed": false,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 16,
+          "mono_ns": 22065511177025,
+          "begin_ns": 22065511176734,
+          "api": "swapchain_stats",
+          "scope": "queue_aggregate",
+          "command": "vkQueuePresentKHR",
+          "reason": "replacement_created",
+          "calls": 9385,
+          "non_success": 9384,
+          "out_of_date": 1,
+          "suboptimal": 9383,
+          "last_result": -1000001004,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 17,
+          "mono_ns": 22065515033647,
+          "begin_ns": 22065515032573,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImageKHR",
+          "reason": "destroyed",
+          "calls": 9387,
+          "non_success": 1,
+          "out_of_date": 1,
+          "suboptimal": 0,
+          "last_result": -1000001004,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 18,
+          "mono_ns": 22065515067714,
+          "begin_ns": 22065515067215,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImage2KHR",
+          "reason": "destroyed",
+          "calls": 0,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "observed": false,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 19,
+          "mono_ns": 22065515082430,
+          "begin_ns": 22065515082157,
+          "api": "swapchain_stats",
+          "scope": "queue_aggregate",
+          "command": "vkQueuePresentKHR",
+          "reason": "destroyed",
+          "calls": 9385,
+          "non_success": 9384,
+          "out_of_date": 1,
+          "suboptimal": 9383,
+          "last_result": -1000001004,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 20,
+          "mono_ns": 22065515085427,
+          "begin_ns": 22065511415416,
+          "api": "vkDestroySwapchainKHR",
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 21,
+          "mono_ns": 22065515454342,
+          "begin_ns": 22065515448232,
+          "api": "vkAcquireNextImageKHR",
+          "result": 0,
+          "call": 1,
+          "scope": "acquire",
+          "present_count": 0,
+          "swapchain": "swapchain-2"
+        },
+        {
+          "seq": 22,
+          "mono_ns": 22065636970782,
+          "begin_ns": 22065636873023,
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 1,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-2"
+        },
+        {
+          "seq": 23,
+          "mono_ns": 22065647747657,
+          "begin_ns": 22065647607791,
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 2,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-2"
+        },
+        {
+          "seq": 24,
+          "mono_ns": 22065650964084,
+          "begin_ns": 22065650909812,
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 3,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-2"
+        },
+        {
+          "seq": 25,
+          "mono_ns": 22065907632987,
+          "begin_ns": 22065907572827,
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 28,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-2"
+        },
+        {
+          "seq": 26,
+          "mono_ns": 22065913818901,
+          "begin_ns": 22065913770747,
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 29,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-2"
+        },
+        {
+          "seq": 27,
+          "mono_ns": 22079060483228,
+          "begin_ns": 22079060409499,
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 1452,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-2"
+        },
+        {
+          "seq": 28,
+          "mono_ns": 22079070336391,
+          "begin_ns": 22079070262152,
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 1453,
+          "scope": "queue_aggregate",
+          "present_count": 1,
+          "swapchain": "swapchain-2"
+        }
+      ],
+      "old_swapchain_statistics": [
+        {
+          "seq": 14,
+          "mono_ns": 22065511169926,
+          "begin_ns": 22065511169541,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImageKHR",
+          "reason": "replacement_created",
+          "calls": 9387,
+          "non_success": 1,
+          "out_of_date": 1,
+          "suboptimal": 0,
+          "last_result": -1000001004,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 15,
+          "mono_ns": 22065511174353,
+          "begin_ns": 22065511174115,
+          "api": "swapchain_stats",
+          "scope": "acquire",
+          "command": "vkAcquireNextImage2KHR",
+          "reason": "replacement_created",
+          "calls": 0,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "observed": false,
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 16,
+          "mono_ns": 22065511177025,
+          "begin_ns": 22065511176734,
+          "api": "swapchain_stats",
+          "scope": "queue_aggregate",
+          "command": "vkQueuePresentKHR",
+          "reason": "replacement_created",
+          "calls": 9385,
+          "non_success": 9384,
+          "out_of_date": 1,
+          "suboptimal": 9383,
+          "last_result": -1000001004,
+          "observed": true,
+          "swapchain": "swapchain-1"
+        }
+      ]
+    }
+  ],
+  "finding": "Defective sessions kept presenting with SUBOPTIMAL while acquire returned SUCCESS. One controlled fullscreen cycle was followed by OUT_OF_DATE on present and acquire, fresh 1440 queries, a successful replacement, 1440 renderer/input-selection state, and user-confirmed visual/input recovery.",
+  "limits": [
+    "The band-free unmodified control started with a 1440 swapchain; it did not reproduce the prior natural 1403-to-1440 replacement.",
+    "Presentation results are queue aggregates; all measured game present records have present_count=1.",
+    "One cycle changes window-manager state and position and can affect more than Vulkan; sequence alone does not prove a unique engine branch or responsible component.",
+    "SUBOPTIMAL can occur without the defect; its presence alone is not a defect detector or mandatory-rebuild proof.",
+    "Frozen baseline state cutoffs and through-shutdown statistics have different time windows.",
+    "No synchronous X11 geometry was collected at the initial Vulkan capability calls; differing legacy/2KHR results in the control can reflect a transition between calls.",
+    "Instrumented startup timing can differ; these four launches and one intervention are not a frequency estimate."
+  ]
+}

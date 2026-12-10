@@ -100,8 +100,27 @@ layer for that process tree. It forwards instance/device lifecycle, associates
 physical devices from enumeration, and records successful surface-capability
 results (`KHR` and `2KHR`) and all swapchain-creation requests/results. Every
 logical device keeps its own downstream dispatch. Unknown physical-extension
-lookups use downstream GPDPA, not a general GIPA fallback. No extra Vulkan
-queries, changed extents, or fullscreen transitions are inserted.
+lookups use downstream GPDPA, not a general GIPA fallback. No additional
+surface-capability calls, changed extents, or fullscreen transitions are inserted.
+
+The result-tracing extension also wraps `vkAcquireNextImageKHR`,
+`vkAcquireNextImage2KHR`, and `vkQueuePresentKHR`. For each swapchain/API it
+records the first completed call and subsequent result changes, while counting
+all calls, non-`VK_SUCCESS` results, `VK_SUBOPTIMAL_KHR`, and
+`VK_ERROR_OUT_OF_DATE_KHR`. Summaries are emitted when a replacement is created
+and when the old swapchain is destroyed. Repeated identical results increment
+counters without a per-frame write. A zero-call summary means no coverage for
+that API, not proof that all its results were successful.
+
+Presentation records describe the command's **aggregate queue result**. With
+multiple swapchains that result does not identify which one caused the error;
+`present_count` records that distinction. Per-swapchain `pResults`, image-index
+outputs, synchronization objects, and input chains are passed through untouched
+and are not logged. Present dispatch uses the recorded device of the first
+swapchain: valid present calls have at least one, and all belong to the queue's
+device. Missing tracking/dispatch or allocation failures mark invalid coverage.
+The instance-ready record identifies this extension as
+`frame_results: "changes_and_counts_v1"`.
 
 The layer needs official [Vulkan-Headers v1.4.303](https://github.com/KhronosGroup/Vulkan-Headers/releases/tag/v1.4.303)
 under `.local/headers/Vulkan-Headers-1.4.303/include`. The investigation used
@@ -110,6 +129,22 @@ the official tag archive with SHA-256
 Headers and their license stay in the ignored private build directory; no
 system package or game file is replaced. `run.py --vulkan --build-only`
 builds and fingerprints both probes without launching a command.
+
+From the repository root, reconstruct the local headers with the following
+commands. Check that the archive reports `OK` before extraction:
+
+```sh
+install -d -m 700 experiments/sdl_trace/.local experiments/sdl_trace/.local/headers
+curl --fail --location --max-time 60 \
+  https://github.com/KhronosGroup/Vulkan-Headers/archive/refs/tags/v1.4.303.tar.gz \
+  -o experiments/sdl_trace/.local/headers/v1.4.303.tar.gz
+sha256sum --check <<'SHA256'
+fdf0e2e05356b455137ff97f837c9689ba253ec7d20f87ad81575b9bdbe7fdd4  experiments/sdl_trace/.local/headers/v1.4.303.tar.gz
+SHA256
+tar -xzf experiments/sdl_trace/.local/headers/v1.4.303.tar.gz \
+  -C experiments/sdl_trace/.local/headers \
+  Vulkan-Headers-1.4.303/include Vulkan-Headers-1.4.303/LICENSE.md
+```
 
 The manifest and binary are archived by the layer's SHA-256. The runner
 prepends its manifest directory to an existing `VK_LAYER_PATH`, or otherwise
@@ -138,5 +173,43 @@ coverage. The layer's log failure reports an incomplete capture; it does not
 replace Vulkan results. A successful swapchain creation establishes the
 requested allocation extent, not the engine's later viewport or input mapping.
 
+The additional result checks exercise unchanged forwarding, failure outputs,
+two devices, multi-swapchain aggregate results, repeated-result suppression,
+replacement summaries, and exact counters using a controlled downstream stub:
+
+```sh
+python3 experiments/sdl_trace/vulkan_frame_check.py
+python3 experiments/sdl_trace/vulkan_frame_check.py --runtime
+```
+
+The default check also runs eight real acquire/present frames with `vkcube`
+before and after layer activation. This briefly opens a separate test window.
+The runtime variant tests controlled returns inside sniper; the existing
+`vulkan_check.py --runtime` separately validates real surface/swapchain dispatch.
+These checks calibrate observation, not Dota's recreation trigger.
+
 The [protocol note](../../docs/research/2026-12-09-vulkan-layer-protocol.md)
 links the Khronos loader and API contracts used by this implementation.
+
+## Pinned read-only renderer sampler
+
+`read_render_state.py` archives the sampler used by the reports, previously
+kept in `/tmp`. On an already running diagnostic game session:
+
+```sh
+python3 experiments/sdl_trace/read_render_state.py
+```
+
+It locates the unique Dota window, verifies process/start identity, installed
+module hashes and selected mapped code, checks the native-window association,
+and reads 574 bytes of pinned state with no memory writes or game calls. It
+requires permission to read the target's `/proc/PID/mem`. It refuses a missing
+target or changed guarded layouts. A game update requires recalibration;
+these are private offsets for the recorded binary set, not a stable API.
+
+When launched by this collector, a successful sample is stored mode 0600 beside
+the trace. The script preserves the original sampler's guards/measurements,
+with repository/home paths derived from its new location. Its archival change
+was checked offline against the used script; it did not add another game test.
+The [session checkpoint](../../docs/research/2026-12-09-session-checkpoint.md)
+lists the next investigation target and restoration boundaries.

@@ -50,6 +50,12 @@ and [selected measurements](docs/research/2026-12-09-vulkan-swapchain-results.js
 These instrumented openings are separate from the historical workaround counts
 above and do not establish a reproduction rate or a permanent fix.
 
+A [follow-up result trace](docs/research/2026-12-09-vulkan-frame-outcomes.md)
+observed persistent `SUBOPTIMAL` presentation results in defective sessions.
+One controlled fullscreen cycle was followed by `OUT_OF_DATE`, a successful
+1440 swapchain replacement, and user-confirmed image/input recovery in the same
+process. The engine's recreation condition remains under investigation.
+
 ## Requirements
 
 - Native Linux Dota 2 and Steam, running as the same desktop user.
@@ -151,7 +157,8 @@ and prototype. See the [roadmap and planned Valve submission](docs/public/ROADMA
 - [Detailed tests and historical measurements](docs/public/TESTING.md).
 - [Experimental tools and manual validation](experiments/README.md).
 - [Earlier readiness-signal research](docs/research/).
-- [SDL and Vulkan startup: observed swapchain replacement difference](docs/research/2026-12-09-vulkan-swapchain-startup.md).
+- [SDL and Vulkan: frame results and same-process recovery](docs/research/2026-12-09-vulkan-frame-outcomes.md).
+- [Session checkpoint: resume the investigation after a fresh clone](docs/research/2026-12-09-session-checkpoint.md).
 - [Change log](CHANGELOG.md).
 
 Run automated tests from the project root:
