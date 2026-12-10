@@ -1,10 +1,13 @@
 /* Temporary explicit Vulkan layer: observe WSI extents, forward calls unchanged. */
 #define _GNU_SOURCE
 #include <vulkan/vk_layer.h>
+#include <dlfcn.h>
 #include <errno.h>
+#include <execinfo.h>
 #include <fcntl.h>
 #include <inttypes.h>
 #include <pthread.h>
+#include <signal.h>
 #include <stdarg.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -16,6 +19,8 @@
 /* Match the older glibc in Steam Linux Runtime sniper. */
 __asm__(".symver pthread_mutex_lock,pthread_mutex_lock@GLIBC_2.2.5");
 __asm__(".symver pthread_mutex_unlock,pthread_mutex_unlock@GLIBC_2.2.5");
+__asm__(".symver dladdr,dladdr@GLIBC_2.2.5");
+__asm__(".symver backtrace,backtrace@GLIBC_2.2.5");
 
 typedef struct Instance {
     VkInstance handle;
@@ -76,7 +81,7 @@ static void record(const char *api, uint64_t begin, const char *format, ...)
         if (trace_fd < 0) fprintf(stderr, "LDF Vulkan probe: cannot open private log\n");
     }
     if (trace_fd >= 0 && !log_failed) {
-        char line[1024];
+        char line[4096];
         int n = snprintf(line, sizeof(line),
             "{\"seq\":%lu,\"mono_ns\":%" PRIu64 ",\"begin_ns\":%" PRIu64
             ",\"pid\":%ld,\"tid\":%ld,\"api\":\"%s\",",
@@ -96,6 +101,50 @@ static void record(const char *api, uint64_t begin, const char *format, ...)
         if (log_failed) fprintf(stderr, "LDF Vulkan probe: log failed; capture incomplete\n");
     }
     pthread_mutex_unlock(&log_lock);
+    errno = saved_errno;
+}
+
+static __attribute__((noinline)) void call_path(const char *api, uint64_t begin,
+                                               VkResult result, void *caller)
+{
+    int saved_errno = errno;
+    const char *enabled = getenv("LDF_VULKAN_TRACE_PATHS");
+    if (enabled && !strcmp(enabled, "1")) {
+        void *frames[16];
+        int count = backtrace(frames, 16), first = -1;
+        for (int n = 0; n < count; n++)
+            if (frames[n] == caller) { first = n; break; }
+        char json[2304] = "";
+        size_t used = 0;
+        int emitted = 0;
+        if (first >= 0) for (int n = first; n < count; n++) {
+            Dl_info info;
+            char module[64] = "";
+            uintptr_t offset = 0;
+            if (dladdr(frames[n], &info) && info.dli_fname && info.dli_fbase) {
+                const char *name = strrchr(info.dli_fname, '/');
+                name = name ? name + 1 : info.dli_fname;
+                size_t k = 0;
+                for (; name[k] && k + 1 < sizeof(module); k++) {
+                    unsigned char c = (unsigned char)name[k];
+                    module[k] = ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+                                 (c >= '0' && c <= '9') || c == '.' || c == '_' || c == '-') ? c : '?';
+                }
+                module[k] = 0;
+                offset = (uintptr_t)frames[n] - (uintptr_t)info.dli_fbase;
+            }
+            int length = snprintf(json + used, sizeof(json) - used,
+                "%s{\"module\":\"%s\",\"offset\":%" PRIuPTR "}",
+                emitted ? "," : "", module, offset);
+            if (length < 0 || (size_t)length >= sizeof(json) - used) break;
+            used += (size_t)length;
+            emitted++;
+        }
+        record("call_path", begin,
+            "\"command\":\"%s\",\"result\":%d,\"caller_found\":%s,"
+            "\"unwind_limit_reached\":%s,\"frames\":[%s]",
+            api, result, first >= 0 ? "true" : "false", count == 16 ? "true" : "false", json);
+    }
     errno = saved_errno;
 }
 
@@ -135,7 +184,7 @@ static VkDevice swapchain_device(VkSwapchainKHR handle)
     pthread_mutex_unlock(&lock);
     return device;
 }
-static void frame_result(unsigned api, VkSwapchainKHR handle, uint64_t begin,
+static int frame_result(unsigned api, VkSwapchainKHR handle, uint64_t begin,
                          VkResult result, uint32_t present_count)
 {
     FrameCounters copy = {0};
@@ -160,6 +209,7 @@ static void frame_result(unsigned api, VkSwapchainKHR handle, uint64_t begin,
         ",\"scope\":\"%s\",\"present_count\":%u",
         (uint64_t)handle, result, copy.calls,
         api == PRESENT ? "queue_aggregate" : "acquire", present_count);
+    return changed;
 }
 static void swapchain_stats(VkSwapchainKHR handle, const char *reason)
 {
@@ -223,7 +273,7 @@ static VkResult VKAPI_CALL create_instance(const VkInstanceCreateInfo *info,
         i->handle = *output;
         pthread_mutex_lock(&lock); i->next = instances; instances = i; pthread_mutex_unlock(&lock);
     } else free(i);
-    record("vkCreateInstance", begin, "\"frame_results\":\"changes_and_counts_v1\",\"result\":%d,\"ready\":%s", result,
+    record("vkCreateInstance", begin, "\"frame_results\":\"changes_and_counts_v1\",\"call_paths\":\"bounded_unwind_v1\",\"result\":%d,\"ready\":%s", result,
            result == VK_SUCCESS ? "true" : "false");
     return result;
 }
@@ -296,6 +346,13 @@ static VkResult VKAPI_CALL create_device(VkPhysicalDevice physical, const VkDevi
         pthread_mutex_lock(&lock); d->next = devices; devices = d; pthread_mutex_unlock(&lock);
     } else free(d);
     record("vkCreateDevice", begin, "\"result\":%d", result);
+    const char *gate = getenv("LDF_VULKAN_INTERNAL_GATE");
+    static int gate_used;
+    if (result == VK_SUCCESS && gate && !strcmp(gate, "1") &&
+        !__atomic_exchange_n(&gate_used, 1, __ATOMIC_SEQ_CST)) {
+        record("internal_gate", begin, "\"ready\":true");
+        raise(SIGSTOP);
+    }
     return result;
 }
 static void VKAPI_CALL destroy_device(VkDevice handle, const VkAllocationCallbacks *allocator)
@@ -332,6 +389,8 @@ static VkResult VKAPI_CALL surface_caps(VkPhysicalDevice physical, VkSurfaceKHR 
     uint64_t begin = monotonic_ns();
     VkResult result = call(physical, surface, output);
     record_caps("vkGetPhysicalDeviceSurfaceCapabilitiesKHR", begin, physical, surface, result, output);
+    call_path("vkGetPhysicalDeviceSurfaceCapabilitiesKHR", begin, result,
+              __builtin_extract_return_addr(__builtin_return_address(0)));
     return result;
 }
 static VkResult VKAPI_CALL surface_caps2(VkPhysicalDevice physical,
@@ -344,6 +403,8 @@ static VkResult VKAPI_CALL surface_caps2(VkPhysicalDevice physical,
     VkResult result = call(physical, info, output);
     record_caps("vkGetPhysicalDeviceSurfaceCapabilities2KHR", begin, physical, info->surface,
                 result, &output->surfaceCapabilities);
+    call_path("vkGetPhysicalDeviceSurfaceCapabilities2KHR", begin, result,
+              __builtin_extract_return_addr(__builtin_return_address(0)));
     return result;
 }
 static VkResult VKAPI_CALL create_swapchain(VkDevice device, const VkSwapchainCreateInfoKHR *info,
@@ -370,6 +431,8 @@ static VkResult VKAPI_CALL create_swapchain(VkDevice device, const VkSwapchainCr
            (uint64_t)info->oldSwapchain);
     if (result == VK_SUCCESS && info->oldSwapchain)
         swapchain_stats(info->oldSwapchain, "replacement_created");
+    call_path("vkCreateSwapchainKHR", begin, result,
+              __builtin_extract_return_addr(__builtin_return_address(0)));
     return result;
 }
 
@@ -395,7 +458,9 @@ static VkResult VKAPI_CALL acquire_image(VkDevice device, VkSwapchainKHR swapcha
     PFN_vkAcquireNextImageKHR call = (PFN_vkAcquireNextImageKHR)d.gdpa(device, "vkAcquireNextImageKHR");
     uint64_t begin = monotonic_ns();
     VkResult result = call(device, swapchain, timeout, semaphore, fence, index);
-    frame_result(ACQUIRE, swapchain, begin, result, 0);
+    if (frame_result(ACQUIRE, swapchain, begin, result, 0))
+        call_path("vkAcquireNextImageKHR", begin, result,
+                  __builtin_extract_return_addr(__builtin_return_address(0)));
     return result;
 }
 static VkResult VKAPI_CALL acquire_image2(VkDevice device, const VkAcquireNextImageInfoKHR *info,
@@ -405,7 +470,9 @@ static VkResult VKAPI_CALL acquire_image2(VkDevice device, const VkAcquireNextIm
     PFN_vkAcquireNextImage2KHR call = (PFN_vkAcquireNextImage2KHR)d.gdpa(device, "vkAcquireNextImage2KHR");
     uint64_t begin = monotonic_ns();
     VkResult result = call(device, info, index);
-    frame_result(ACQUIRE2, info->swapchain, begin, result, 0);
+    if (frame_result(ACQUIRE2, info->swapchain, begin, result, 0))
+        call_path("vkAcquireNextImage2KHR", begin, result,
+                  __builtin_extract_return_addr(__builtin_return_address(0)));
     return result;
 }
 static VkResult VKAPI_CALL queue_present(VkQueue queue, const VkPresentInfoKHR *info)
@@ -421,8 +488,11 @@ static VkResult VKAPI_CALL queue_present(VkQueue queue, const VkPresentInfoKHR *
     uint64_t begin = monotonic_ns();
     VkResult result = call(queue, info);
     /* Record the aggregate return only; pResults and image indices are untouched. */
+    int changed = 0;
     for (uint32_t n = 0; n < info->swapchainCount; n++)
-        frame_result(PRESENT, info->pSwapchains[n], begin, result, info->swapchainCount);
+        changed |= frame_result(PRESENT, info->pSwapchains[n], begin, result, info->swapchainCount);
+    if (changed) call_path("vkQueuePresentKHR", begin, result,
+                          __builtin_extract_return_addr(__builtin_return_address(0)));
     return result;
 }
 

@@ -1,0 +1,2376 @@
+{
+  "date": "2026-12-10",
+  "timezone": "America/Sao_Paulo",
+  "scope": "executed_controlled_handoff_and_three_startups_without_display_intervention",
+  "root_cause_confirmed": false,
+  "controlled_handoff_directly_observed": true,
+  "natural_startup_recreation_observed": false,
+  "steam_build_id": "27279890",
+  "renderer_sha256": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+  "renderer_build_id": "8047008f6f9f6fd5d971bdd758d1b06d9fd75bfe",
+  "vulkan_layer_sha256": "ae615544da3eaa19c7c1edffae2306bef47bce14e5755b28b062660185aa8916",
+  "executed_gdb_observer_sha256": "90690a34d9d8e537a4a549a613aff7a58a6ceb5aeb468cc9358d5bb8ec9e0080",
+  "executed_watcher_sha256": "b88056080d56ff17b080ea987c2adac4e7fae3103c2d06b57dbc33fe6bec1de2",
+  "current_source_sha256": {
+    "internal_trace.gdb.py": "90690a34d9d8e537a4a549a613aff7a58a6ceb5aeb468cc9358d5bb8ec9e0080",
+    "internal_watch.py": "23c2ca4828dd4f6906678891493606b48439f1f9f8abb893c940b4ac937664f4",
+    "internal_fixture.c": "dbcdcee987c0d2131bb1c9c820dc116610340e5b5e75d168a0f163d210ce032e",
+    "internal_check.py": "f7dc9e33b864ab81f0bf20a1721ba6d0823e573d3db8b344364a9c578169187a",
+    "vulkan_layer.c": "788165035b4d6c1042f9db4968c0a63397e08ba592ce7e49d45f0faa613c2bcd",
+    "run.py": "294462f1c5a1837ea719fb2e6eb709e1f282fe85fbc556b6c9fa1a88c7f9df93"
+  },
+  "calibration_evidence_sha256": {
+    "internal-check-x5uvtiw3/normal.jsonl": "2677c9abd3fbb0ead68688768cc4372afe5e342a931fa5752a054c9ea85de9dc",
+    "internal-check-x5uvtiw3/deadline.jsonl": "707fdcf90c1dbf24eef312a83cf2831a3f72e1afa0657608bdb69f1381da102f",
+    "internal-gate-check-vy169yig/vulkan.jsonl": "6840a29027f6aaf018c732e3bd62053021b511ddc6f15392824f31e83e00ac18",
+    "frame-check-bafoqzcq/controlled.jsonl": "088eb06a0e557a7391867f862808f7e5259acd4e93e0412028e4f49ca884cc27",
+    "frame-check-bafoqzcq/gpu.jsonl": "4e9cfe23cf5b4bcd35ba5d4e299c7e3a50d6d7b4e8ae9565c19afeda99726331",
+    "frame-check-ebn6c3tr/controlled.jsonl": "2d7adb839b90647c21b88ca16170d95104dec0f4ff0ec57f54d5aca7f55bd06d"
+  },
+  "captures": [
+    {
+      "trial": "trial-gyvo6gnf",
+      "pid": 25553,
+      "start_ticks": 145438,
+      "scope": "controlled_external_cycle",
+      "internal_observation_seconds": 120.085532,
+      "cutoff_ns": 1592652895907,
+      "initial_extent": [
+        3440,
+        1403
+      ],
+      "swapchain_creations_by_frozen_sample": 2,
+      "snapshots": [
+        {
+          "monotonic_ns": 1491127752179,
+          "external_geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "state": {
+            "engine_event_size_pair": [
+              3440,
+              1440
+            ],
+            "engine_selected_size_pair": [
+              3440,
+              1403
+            ],
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "requested_flag_byte": 2,
+            "effective_descriptor_size": [
+              3440,
+              1403
+            ],
+            "effective_flag_byte": 2,
+            "swapchain_member_present": true,
+            "stored_surface_extent": [
+              3440,
+              1403
+            ],
+            "render_window_handle": 1
+          },
+          "memory_bytes_read": 574,
+          "memory_writes": 0,
+          "game_calls": 0
+        },
+        {
+          "monotonic_ns": 1578624148186,
+          "external_geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "state": {
+            "engine_event_size_pair": [
+              3440,
+              1440
+            ],
+            "engine_selected_size_pair": [
+              3440,
+              1440
+            ],
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "requested_flag_byte": 2,
+            "effective_descriptor_size": [
+              3440,
+              1440
+            ],
+            "effective_flag_byte": 2,
+            "swapchain_member_present": true,
+            "stored_surface_extent": [
+              3440,
+              1440
+            ],
+            "render_window_handle": 1
+          },
+          "memory_bytes_read": 574,
+          "memory_writes": 0,
+          "game_calls": 0
+        }
+      ],
+      "gdb_read_bytes": 279,
+      "user_band_present_before_intervention": true,
+      "internal_records": [
+        {
+          "seq": 1,
+          "mono_ns": 1455866887023,
+          "event": "identity_verified",
+          "pid": 25553,
+          "tid": 25553,
+          "start_ticks": 145438,
+          "renderer_sha256": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+          "guarded_code_bytes": 96,
+          "software_breakpoints": true,
+          "inferior_data_writes": 0,
+          "inferior_calls": 0
+        },
+        {
+          "seq": 2,
+          "mono_ns": 1455867206480,
+          "event": "ready",
+          "pid": 25553,
+          "tid": 25553,
+          "mode": "source2",
+          "sites": {
+            "acquire_handler": 5888496,
+            "recreate": 5899216,
+            "update": 5898048,
+            "initialize": 5890160
+          },
+          "timeout_seconds": 180
+        },
+        {
+          "seq": 3,
+          "mono_ns": 1456157691093,
+          "event": "initialize",
+          "pid": 25553,
+          "tid": 25553,
+          "pc_offset": "0x59e070",
+          "caller_offset": "0x5a092a",
+          "window": "render-window-1",
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "effective_size": [
+            3440,
+            1440
+          ],
+          "requested_flags": 2,
+          "active_swapchain": null,
+          "handoff": 0
+        },
+        {
+          "seq": 4,
+          "mono_ns": 1516811508383,
+          "event": "acquire_handler",
+          "pid": 25553,
+          "tid": 25558,
+          "pc_offset": "0x59d9f0",
+          "result": -1000001004,
+          "parent_offset": "0x549253",
+          "job": "acquisition-job-1",
+          "window": "render-window-1",
+          "success_address": "success-byte-1"
+        },
+        {
+          "seq": 5,
+          "mono_ns": 1516811767078,
+          "event": "watch_armed",
+          "pid": 25553,
+          "tid": 25558,
+          "handoff": 1,
+          "success_address": "success-byte-1",
+          "initial_value": 0,
+          "watch_type": 9
+        },
+        {
+          "seq": 6,
+          "mono_ns": 1516821311576,
+          "event": "worker_store",
+          "pid": 25553,
+          "tid": 25558,
+          "pc_offset": "0x549259",
+          "handoff": 1,
+          "success_address": "success-byte-1",
+          "value": 0,
+          "al": 0,
+          "consumer_local_matches": false
+        },
+        {
+          "seq": 7,
+          "mono_ns": 1516825772580,
+          "event": "consumer_read",
+          "pid": 25553,
+          "tid": 25553,
+          "pc_offset": "0x55dc09",
+          "handoff": 1,
+          "success_address": "success-byte-1",
+          "value": 0,
+          "al": 0,
+          "consumer_local_matches": true
+        },
+        {
+          "seq": 8,
+          "mono_ns": 1516828312206,
+          "event": "recreate",
+          "pid": 25553,
+          "tid": 25553,
+          "pc_offset": "0x5a03d0",
+          "caller_offset": "0x55dc29",
+          "window": "render-window-1",
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "effective_size": [
+            3440,
+            1403
+          ],
+          "requested_flags": 2,
+          "active_swapchain": null,
+          "handoff": 1
+        },
+        {
+          "seq": 9,
+          "mono_ns": 1516830785180,
+          "event": "update",
+          "pid": 25553,
+          "tid": 25553,
+          "pc_offset": "0x59ff40",
+          "caller_offset": "0x5a0443",
+          "window": "render-window-1",
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "effective_size": [
+            3440,
+            1403
+          ],
+          "requested_flags": 2,
+          "active_swapchain": null,
+          "handoff": 1
+        },
+        {
+          "seq": 10,
+          "mono_ns": 1516845623424,
+          "event": "initialize",
+          "pid": 25553,
+          "tid": 25553,
+          "pc_offset": "0x59e070",
+          "caller_offset": "0x5a0165",
+          "window": "render-window-1",
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "effective_size": [
+            3440,
+            1440
+          ],
+          "requested_flags": 2,
+          "active_swapchain": null,
+          "handoff": 1
+        },
+        {
+          "seq": 11,
+          "mono_ns": 1575952691618,
+          "event": "signal_stop",
+          "pid": 25553,
+          "tid": 25553,
+          "signal": "SIGINT"
+        },
+        {
+          "seq": 12,
+          "mono_ns": 1575952738832,
+          "event": "capture_finished",
+          "pid": 25553,
+          "tid": 25553,
+          "read_bytes": 279,
+          "deadline_expired": false,
+          "event_limit_reached": false
+        },
+        {
+          "seq": 13,
+          "mono_ns": 1575989869510,
+          "event": "detached",
+          "pid": 0,
+          "tid": null,
+          "breakpoints_removed": true
+        }
+      ],
+      "vulkan_records": [
+        {
+          "seq": 1,
+          "mono_ns": 1455298958067,
+          "begin_ns": 1455248329459,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "vkCreateInstance",
+          "frame_results": "changes_and_counts_v1",
+          "call_paths": "bounded_unwind_v1",
+          "result": 0,
+          "ready": true
+        },
+        {
+          "seq": 2,
+          "mono_ns": 1455436470207,
+          "begin_ns": 1455303888773,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "vkCreateDevice",
+          "result": 0
+        },
+        {
+          "seq": 3,
+          "mono_ns": 1455436495525,
+          "begin_ns": 1455303888773,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "internal_gate",
+          "ready": true
+        },
+        {
+          "seq": 4,
+          "mono_ns": 1456159805745,
+          "begin_ns": 1456159110601,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 5,
+          "mono_ns": 1456159964504,
+          "begin_ns": 1456159110601,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "call_path",
+          "command": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5890700
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "mono_ns": 1456160201105,
+          "begin_ns": 1456159976137,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 7,
+          "mono_ns": 1456160281379,
+          "begin_ns": 1456159976137,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "call_path",
+          "command": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5829617
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "mono_ns": 1456210110143,
+          "begin_ns": 1456160325081,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "vkCreateSwapchainKHR",
+          "extent": [
+            3440,
+            1403
+          ],
+          "result": 0,
+          "swapchain": "swapchain-1",
+          "old_swapchain": null
+        },
+        {
+          "seq": 9,
+          "mono_ns": 1456210164396,
+          "begin_ns": 1456160325081,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "call_path",
+          "command": "vkCreateSwapchainKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 182409
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5894195
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "mono_ns": 1456212139144,
+          "begin_ns": 1456212135633,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "vkAcquireNextImageKHR",
+          "swapchain": "swapchain-1",
+          "result": 0,
+          "call": 1,
+          "scope": "acquire",
+          "present_count": 0
+        },
+        {
+          "seq": 11,
+          "mono_ns": 1456212216572,
+          "begin_ns": 1456212135633,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "call_path",
+          "command": "vkAcquireNextImageKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5888102
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "mono_ns": 1457175642611,
+          "begin_ns": 1457175379978,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 0,
+          "call": 1,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 13,
+          "mono_ns": 1457175737885,
+          "begin_ns": 1457175379978,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 14,
+          "mono_ns": 1468406068132,
+          "begin_ns": 1468405906038,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 1000001003,
+          "call": 2,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 15,
+          "mono_ns": 1468406197964,
+          "begin_ns": 1468405906038,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 16,
+          "mono_ns": 1516804192563,
+          "begin_ns": 1516804147855,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": -1000001004,
+          "call": 1666,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 17,
+          "mono_ns": 1516804277629,
+          "begin_ns": 1516804147855,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": -1000001004,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 18,
+          "mono_ns": 1516809031505,
+          "begin_ns": 1516809029183,
+          "pid": 25553,
+          "tid": 25558,
+          "api": "vkAcquireNextImageKHR",
+          "swapchain": "swapchain-1",
+          "result": -1000001004,
+          "call": 1668,
+          "scope": "acquire",
+          "present_count": 0
+        },
+        {
+          "seq": 19,
+          "mono_ns": 1516809110802,
+          "begin_ns": 1516809029183,
+          "pid": 25553,
+          "tid": 25558,
+          "api": "call_path",
+          "command": "vkAcquireNextImageKHR",
+          "result": -1000001004,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5888102
+            }
+          ]
+        },
+        {
+          "seq": 20,
+          "mono_ns": 1516846604579,
+          "begin_ns": 1516846432245,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "min": [
+            3440,
+            1440
+          ],
+          "max": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "seq": 21,
+          "mono_ns": 1516846651367,
+          "begin_ns": 1516846432245,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "call_path",
+          "command": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5890700
+            }
+          ]
+        },
+        {
+          "seq": 22,
+          "mono_ns": 1516846732399,
+          "begin_ns": 1516846659232,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "min": [
+            3440,
+            1440
+          ],
+          "max": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "seq": 23,
+          "mono_ns": 1516846764505,
+          "begin_ns": 1516846659232,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "call_path",
+          "command": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5829617
+            }
+          ]
+        },
+        {
+          "seq": 24,
+          "mono_ns": 1516850957240,
+          "begin_ns": 1516846792341,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "vkCreateSwapchainKHR",
+          "extent": [
+            3440,
+            1440
+          ],
+          "result": 0,
+          "swapchain": "swapchain-2",
+          "old_swapchain": "swapchain-1"
+        },
+        {
+          "seq": 25,
+          "mono_ns": 1516850972337,
+          "begin_ns": 1516850972048,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "swapchain_stats",
+          "swapchain": "swapchain-1",
+          "command": "vkAcquireNextImageKHR",
+          "reason": "replacement_created",
+          "calls": 1668,
+          "non_success": 1,
+          "out_of_date": 1,
+          "suboptimal": 0,
+          "last_result": -1000001004,
+          "observed": true,
+          "scope": "acquire"
+        },
+        {
+          "seq": 26,
+          "mono_ns": 1516850976430,
+          "begin_ns": 1516850976151,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "swapchain_stats",
+          "swapchain": "swapchain-1",
+          "command": "vkAcquireNextImage2KHR",
+          "reason": "replacement_created",
+          "calls": 0,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "observed": false,
+          "scope": "acquire"
+        },
+        {
+          "seq": 27,
+          "mono_ns": 1516850978992,
+          "begin_ns": 1516850978779,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "swapchain_stats",
+          "swapchain": "swapchain-1",
+          "command": "vkQueuePresentKHR",
+          "reason": "replacement_created",
+          "calls": 1666,
+          "non_success": 1665,
+          "out_of_date": 1,
+          "suboptimal": 1664,
+          "last_result": -1000001004,
+          "observed": true,
+          "scope": "queue_aggregate"
+        },
+        {
+          "seq": 28,
+          "mono_ns": 1516851026747,
+          "begin_ns": 1516846792341,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "call_path",
+          "command": "vkCreateSwapchainKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 182409
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5894195
+            }
+          ]
+        },
+        {
+          "seq": 29,
+          "mono_ns": 1516853645000,
+          "begin_ns": 1516853644197,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "swapchain_stats",
+          "swapchain": "swapchain-1",
+          "command": "vkAcquireNextImageKHR",
+          "reason": "destroyed",
+          "calls": 1668,
+          "non_success": 1,
+          "out_of_date": 1,
+          "suboptimal": 0,
+          "last_result": -1000001004,
+          "observed": true,
+          "scope": "acquire"
+        },
+        {
+          "seq": 30,
+          "mono_ns": 1516853659917,
+          "begin_ns": 1516853659564,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "swapchain_stats",
+          "swapchain": "swapchain-1",
+          "command": "vkAcquireNextImage2KHR",
+          "reason": "destroyed",
+          "calls": 0,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "observed": false,
+          "scope": "acquire"
+        },
+        {
+          "seq": 31,
+          "mono_ns": 1516853663485,
+          "begin_ns": 1516853663246,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "swapchain_stats",
+          "swapchain": "swapchain-1",
+          "command": "vkQueuePresentKHR",
+          "reason": "destroyed",
+          "calls": 1666,
+          "non_success": 1665,
+          "out_of_date": 1,
+          "suboptimal": 1664,
+          "last_result": -1000001004,
+          "observed": true,
+          "scope": "queue_aggregate"
+        },
+        {
+          "seq": 32,
+          "mono_ns": 1516853666294,
+          "begin_ns": 1516851241424,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "vkDestroySwapchainKHR",
+          "swapchain": "swapchain-1"
+        },
+        {
+          "seq": 33,
+          "mono_ns": 1516853913516,
+          "begin_ns": 1516853910331,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "vkAcquireNextImageKHR",
+          "swapchain": "swapchain-2",
+          "result": 0,
+          "call": 1,
+          "scope": "acquire",
+          "present_count": 0
+        },
+        {
+          "seq": 34,
+          "mono_ns": 1516853961173,
+          "begin_ns": 1516853910331,
+          "pid": 25553,
+          "tid": 25553,
+          "api": "call_path",
+          "command": "vkAcquireNextImageKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5888102
+            }
+          ]
+        },
+        {
+          "seq": 35,
+          "mono_ns": 1516968617417,
+          "begin_ns": 1516968547062,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-2",
+          "result": 0,
+          "call": 1,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 36,
+          "mono_ns": 1516968670304,
+          "begin_ns": 1516968547062,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 37,
+          "mono_ns": 1516978766765,
+          "begin_ns": 1516978568738,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-2",
+          "result": 1000001003,
+          "call": 2,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 38,
+          "mono_ns": 1516978880484,
+          "begin_ns": 1516978568738,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 39,
+          "mono_ns": 1516982905048,
+          "begin_ns": 1516982837127,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-2",
+          "result": 0,
+          "call": 3,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 40,
+          "mono_ns": 1516982956525,
+          "begin_ns": 1516982837127,
+          "pid": 25553,
+          "tid": 25622,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        }
+      ],
+      "private_evidence_sha256": {
+        "internal-recovery-evidence.json": "4d6e4c12cd1535b4ec700fe347bb95ae41499cf3567bc2f6e106096a1d00a7bb",
+        "render-state-1491127752179.json": "f85a4b88583061d8281c0133d952cd8566a10b218980766b949c52f57c0b841d",
+        "render-state-1578624148186.json": "59964984c4cf8885c875f6df0bd948d6aa035109f48cb27eeb22ce5f84106a3f"
+      },
+      "shared_byte_identity_verified": true,
+      "worker_tid": 25558,
+      "consumer_tid": 25553,
+      "user_recovered_image_and_clicks": true,
+      "confirmation_source": "user messages this session",
+      "private_baseline_sha256": "fb5f91aaa5e2e5dd3aa0145bb4057fb5a61ae03b2812c1c00184489a92fa542a",
+      "private_cycle_report_sha256": "a570656557be4354f6ce89503085d6ec3c14c6b1b70811418b373b7a70129ae9",
+      "input_accuracy_instrumentally_measured": false
+    },
+    {
+      "trial": "trial-2zqkksqi",
+      "pid": 27700,
+      "start_ticks": 162255,
+      "scope": "startup_without_external_display_intervention",
+      "internal_observation_seconds": 45.014578,
+      "cutoff_ns": 1742856528360,
+      "initial_extent": [
+        3440,
+        1403
+      ],
+      "swapchain_creations_by_frozen_sample": 1,
+      "snapshots": [
+        {
+          "monotonic_ns": 1698494455574,
+          "external_geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "state": {
+            "engine_event_size_pair": [
+              3440,
+              1440
+            ],
+            "engine_selected_size_pair": [
+              3440,
+              1403
+            ],
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "requested_flag_byte": 2,
+            "effective_descriptor_size": [
+              3440,
+              1403
+            ],
+            "effective_flag_byte": 2,
+            "swapchain_member_present": true,
+            "stored_surface_extent": [
+              3440,
+              1403
+            ],
+            "render_window_handle": 1
+          },
+          "memory_bytes_read": 574,
+          "memory_writes": 0,
+          "game_calls": 0
+        }
+      ],
+      "gdb_read_bytes": 129,
+      "user_band_present_before_intervention": true,
+      "internal_records": [
+        {
+          "seq": 1,
+          "mono_ns": 1624295569902,
+          "event": "identity_verified",
+          "pid": 27700,
+          "tid": 27700,
+          "start_ticks": 162255,
+          "renderer_sha256": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+          "guarded_code_bytes": 96,
+          "software_breakpoints": true,
+          "inferior_data_writes": 0,
+          "inferior_calls": 0
+        },
+        {
+          "seq": 2,
+          "mono_ns": 1624295816473,
+          "event": "ready",
+          "pid": 27700,
+          "tid": 27700,
+          "mode": "source2",
+          "sites": {
+            "acquire_handler": 5888496,
+            "recreate": 5899216,
+            "update": 5898048,
+            "initialize": 5890160
+          },
+          "timeout_seconds": 45
+        },
+        {
+          "seq": 3,
+          "mono_ns": 1624724996940,
+          "event": "initialize",
+          "pid": 27700,
+          "tid": 27700,
+          "pc_offset": "0x59e070",
+          "caller_offset": "0x5a092a",
+          "window": "render-window-1",
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "effective_size": [
+            3440,
+            1440
+          ],
+          "requested_flags": 2,
+          "active_swapchain": null,
+          "handoff": 0
+        },
+        {
+          "seq": 4,
+          "mono_ns": 1669310134434,
+          "event": "signal_stop",
+          "pid": 27700,
+          "tid": 27700,
+          "signal": "SIGINT"
+        },
+        {
+          "seq": 5,
+          "mono_ns": 1669310394383,
+          "event": "capture_finished",
+          "pid": 27700,
+          "tid": 27700,
+          "read_bytes": 129,
+          "deadline_expired": true,
+          "event_limit_reached": false
+        },
+        {
+          "seq": 6,
+          "mono_ns": 1669388810878,
+          "event": "detached",
+          "pid": 0,
+          "tid": null,
+          "breakpoints_removed": true
+        }
+      ],
+      "vulkan_records": [
+        {
+          "seq": 1,
+          "mono_ns": 1623698994891,
+          "begin_ns": 1623638261195,
+          "pid": 27700,
+          "tid": 27700,
+          "api": "vkCreateInstance",
+          "frame_results": "changes_and_counts_v1",
+          "call_paths": "bounded_unwind_v1",
+          "result": 0,
+          "ready": true
+        },
+        {
+          "seq": 2,
+          "mono_ns": 1623850651634,
+          "begin_ns": 1623707310649,
+          "pid": 27700,
+          "tid": 27700,
+          "api": "vkCreateDevice",
+          "result": 0
+        },
+        {
+          "seq": 3,
+          "mono_ns": 1623850674781,
+          "begin_ns": 1623707310649,
+          "pid": 27700,
+          "tid": 27700,
+          "api": "internal_gate",
+          "ready": true
+        },
+        {
+          "seq": 4,
+          "mono_ns": 1624726623285,
+          "begin_ns": 1624726424608,
+          "pid": 27700,
+          "tid": 27700,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 5,
+          "mono_ns": 1624726740324,
+          "begin_ns": 1624726424608,
+          "pid": 27700,
+          "tid": 27700,
+          "api": "call_path",
+          "command": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5890700
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "mono_ns": 1624726832970,
+          "begin_ns": 1624726750071,
+          "pid": 27700,
+          "tid": 27700,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 7,
+          "mono_ns": 1624726878463,
+          "begin_ns": 1624726750071,
+          "pid": 27700,
+          "tid": 27700,
+          "api": "call_path",
+          "command": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5829617
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "mono_ns": 1624774484161,
+          "begin_ns": 1624726910202,
+          "pid": 27700,
+          "tid": 27700,
+          "api": "vkCreateSwapchainKHR",
+          "extent": [
+            3440,
+            1403
+          ],
+          "result": 0,
+          "swapchain": "swapchain-1",
+          "old_swapchain": null
+        },
+        {
+          "seq": 9,
+          "mono_ns": 1624774543359,
+          "begin_ns": 1624726910202,
+          "pid": 27700,
+          "tid": 27700,
+          "api": "call_path",
+          "command": "vkCreateSwapchainKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 182409
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5894195
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "mono_ns": 1624776436573,
+          "begin_ns": 1624776433325,
+          "pid": 27700,
+          "tid": 27700,
+          "api": "vkAcquireNextImageKHR",
+          "swapchain": "swapchain-1",
+          "result": 0,
+          "call": 1,
+          "scope": "acquire",
+          "present_count": 0
+        },
+        {
+          "seq": 11,
+          "mono_ns": 1624776482026,
+          "begin_ns": 1624776433325,
+          "pid": 27700,
+          "tid": 27700,
+          "api": "call_path",
+          "command": "vkAcquireNextImageKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5888102
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "mono_ns": 1625473917901,
+          "begin_ns": 1625473687518,
+          "pid": 27700,
+          "tid": 27767,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 0,
+          "call": 1,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 13,
+          "mono_ns": 1625473970921,
+          "begin_ns": 1625473687518,
+          "pid": 27700,
+          "tid": 27767,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 14,
+          "mono_ns": 1636208401316,
+          "begin_ns": 1636201950435,
+          "pid": 27700,
+          "tid": 27767,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 1000001003,
+          "call": 2,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 15,
+          "mono_ns": 1636208523656,
+          "begin_ns": 1636201950435,
+          "pid": 27700,
+          "tid": 27767,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        }
+      ],
+      "private_evidence_sha256": {
+        "startup-evidence.json": "d83924d6a883909348703cb962182934cb6788eba2a1e9059fd3b73f557f8a6f",
+        "render-state-1698494455574.json": "4aefef47b92160568c5efb8db4acdca26df6302bae4b80d05cbc968c047c1d3c"
+      },
+      "tracer_pid_after_detach": 0,
+      "restored_instruction_bytes_checked": 64,
+      "external_display_intervention": false,
+      "input_accuracy_instrumentally_measured": false
+    },
+    {
+      "trial": "trial-wj9guipo",
+      "pid": 32910,
+      "start_ticks": 176108,
+      "scope": "startup_without_external_display_intervention",
+      "internal_observation_seconds": 45.002741,
+      "cutoff_ns": 1870793534182,
+      "initial_extent": [
+        3440,
+        1440
+      ],
+      "swapchain_creations_by_frozen_sample": 1,
+      "snapshots": [
+        {
+          "monotonic_ns": 1845246691255,
+          "external_geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "state": {
+            "engine_event_size_pair": [
+              3440,
+              1440
+            ],
+            "engine_selected_size_pair": [
+              3440,
+              1440
+            ],
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "requested_flag_byte": 2,
+            "effective_descriptor_size": [
+              3440,
+              1440
+            ],
+            "effective_flag_byte": 2,
+            "swapchain_member_present": true,
+            "stored_surface_extent": [
+              3440,
+              1440
+            ],
+            "render_window_handle": 1
+          },
+          "memory_bytes_read": 574,
+          "memory_writes": 0,
+          "game_calls": 0
+        }
+      ],
+      "gdb_read_bytes": 129,
+      "user_band_present_before_intervention": false,
+      "internal_records": [
+        {
+          "seq": 1,
+          "mono_ns": 1762477745184,
+          "event": "identity_verified",
+          "pid": 32910,
+          "tid": 32910,
+          "start_ticks": 176108,
+          "renderer_sha256": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+          "guarded_code_bytes": 96,
+          "software_breakpoints": true,
+          "inferior_data_writes": 0,
+          "inferior_calls": 0
+        },
+        {
+          "seq": 2,
+          "mono_ns": 1762478010760,
+          "event": "ready",
+          "pid": 32910,
+          "tid": 32910,
+          "mode": "source2",
+          "sites": {
+            "acquire_handler": 5888496,
+            "recreate": 5899216,
+            "update": 5898048,
+            "initialize": 5890160
+          },
+          "timeout_seconds": 45
+        },
+        {
+          "seq": 3,
+          "mono_ns": 1762753228922,
+          "event": "initialize",
+          "pid": 32910,
+          "tid": 32910,
+          "pc_offset": "0x59e070",
+          "caller_offset": "0x5a092a",
+          "window": "render-window-1",
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "effective_size": [
+            3440,
+            1440
+          ],
+          "requested_flags": 2,
+          "active_swapchain": null,
+          "handoff": 0
+        },
+        {
+          "seq": 4,
+          "mono_ns": 1807480707125,
+          "event": "signal_stop",
+          "pid": 32910,
+          "tid": 32910,
+          "signal": "SIGINT"
+        },
+        {
+          "seq": 5,
+          "mono_ns": 1807480752105,
+          "event": "capture_finished",
+          "pid": 32910,
+          "tid": 32910,
+          "read_bytes": 129,
+          "deadline_expired": true,
+          "event_limit_reached": false
+        },
+        {
+          "seq": 6,
+          "mono_ns": 1807515589120,
+          "event": "detached",
+          "pid": 0,
+          "tid": null,
+          "breakpoints_removed": true
+        }
+      ],
+      "vulkan_records": [
+        {
+          "seq": 1,
+          "mono_ns": 1761946985446,
+          "begin_ns": 1761908418347,
+          "pid": 32910,
+          "tid": 32910,
+          "api": "vkCreateInstance",
+          "frame_results": "changes_and_counts_v1",
+          "call_paths": "bounded_unwind_v1",
+          "result": 0,
+          "ready": true
+        },
+        {
+          "seq": 2,
+          "mono_ns": 1762075318295,
+          "begin_ns": 1761951544512,
+          "pid": 32910,
+          "tid": 32910,
+          "api": "vkCreateDevice",
+          "result": 0
+        },
+        {
+          "seq": 3,
+          "mono_ns": 1762075340776,
+          "begin_ns": 1761951544512,
+          "pid": 32910,
+          "tid": 32910,
+          "api": "internal_gate",
+          "ready": true
+        },
+        {
+          "seq": 4,
+          "mono_ns": 1762754492906,
+          "begin_ns": 1762754085565,
+          "pid": 32910,
+          "tid": 32910,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "min": [
+            3440,
+            1440
+          ],
+          "max": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "seq": 5,
+          "mono_ns": 1762754563220,
+          "begin_ns": 1762754085565,
+          "pid": 32910,
+          "tid": 32910,
+          "api": "call_path",
+          "command": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5890700
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "mono_ns": 1762754675372,
+          "begin_ns": 1762754572579,
+          "pid": 32910,
+          "tid": 32910,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "min": [
+            3440,
+            1440
+          ],
+          "max": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "seq": 7,
+          "mono_ns": 1762754709776,
+          "begin_ns": 1762754572579,
+          "pid": 32910,
+          "tid": 32910,
+          "api": "call_path",
+          "command": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5829617
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "mono_ns": 1762801584887,
+          "begin_ns": 1762754737666,
+          "pid": 32910,
+          "tid": 32910,
+          "api": "vkCreateSwapchainKHR",
+          "extent": [
+            3440,
+            1440
+          ],
+          "result": 0,
+          "swapchain": "swapchain-1",
+          "old_swapchain": null
+        },
+        {
+          "seq": 9,
+          "mono_ns": 1762801675624,
+          "begin_ns": 1762754737666,
+          "pid": 32910,
+          "tid": 32910,
+          "api": "call_path",
+          "command": "vkCreateSwapchainKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 182409
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5894195
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "mono_ns": 1762803531958,
+          "begin_ns": 1762803527518,
+          "pid": 32910,
+          "tid": 32910,
+          "api": "vkAcquireNextImageKHR",
+          "swapchain": "swapchain-1",
+          "result": 0,
+          "call": 1,
+          "scope": "acquire",
+          "present_count": 0
+        },
+        {
+          "seq": 11,
+          "mono_ns": 1762803652949,
+          "begin_ns": 1762803527518,
+          "pid": 32910,
+          "tid": 32910,
+          "api": "call_path",
+          "command": "vkAcquireNextImageKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5888102
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "mono_ns": 1763469780858,
+          "begin_ns": 1763469606300,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 0,
+          "call": 1,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 13,
+          "mono_ns": 1763469837842,
+          "begin_ns": 1763469606300,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 14,
+          "mono_ns": 1773512985612,
+          "begin_ns": 1773512889059,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 1000001003,
+          "call": 2,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 15,
+          "mono_ns": 1773513102559,
+          "begin_ns": 1773512889059,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 16,
+          "mono_ns": 1773696987111,
+          "begin_ns": 1773696886178,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 0,
+          "call": 4,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 17,
+          "mono_ns": 1773697080493,
+          "begin_ns": 1773696886178,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 18,
+          "mono_ns": 1786811238874,
+          "begin_ns": 1786811183505,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 1000001003,
+          "call": 376,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 19,
+          "mono_ns": 1786811303681,
+          "begin_ns": 1786811183505,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 20,
+          "mono_ns": 1786818378683,
+          "begin_ns": 1786818321801,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 0,
+          "call": 377,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 21,
+          "mono_ns": 1786818431932,
+          "begin_ns": 1786818321801,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 22,
+          "mono_ns": 1788051973640,
+          "begin_ns": 1788051903703,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 1000001003,
+          "call": 518,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 23,
+          "mono_ns": 1788052070949,
+          "begin_ns": 1788051903703,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 24,
+          "mono_ns": 1788060567497,
+          "begin_ns": 1788060493500,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 0,
+          "call": 519,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 25,
+          "mono_ns": 1788060641532,
+          "begin_ns": 1788060493500,
+          "pid": 32910,
+          "tid": 32969,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        }
+      ],
+      "private_evidence_sha256": {
+        "startup-evidence.json": "6f29afd578ab3bf29421803b1c5ccf76389a78c2956d0b84a677ed2e86f37b53",
+        "render-state-1845246691255.json": "6009f41940a6d74033f80a7c6a1a1a529f49b17d773a599f1ab0d0b846a2516f"
+      },
+      "tracer_pid_after_detach": 0,
+      "restored_instruction_bytes_checked": 64,
+      "external_display_intervention": false,
+      "input_accuracy_instrumentally_measured": false
+    },
+    {
+      "trial": "trial-8d3883xl",
+      "pid": 36823,
+      "start_ticks": 189029,
+      "scope": "startup_without_external_display_intervention",
+      "internal_observation_seconds": 45.149636,
+      "cutoff_ns": 1986511223770,
+      "initial_extent": [
+        3440,
+        1403
+      ],
+      "swapchain_creations_by_frozen_sample": 1,
+      "snapshots": [
+        {
+          "monotonic_ns": 1962577899899,
+          "external_geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "state": {
+            "engine_event_size_pair": [
+              3440,
+              1440
+            ],
+            "engine_selected_size_pair": [
+              3440,
+              1403
+            ],
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "requested_flag_byte": 2,
+            "effective_descriptor_size": [
+              3440,
+              1403
+            ],
+            "effective_flag_byte": 2,
+            "swapchain_member_present": true,
+            "stored_surface_extent": [
+              3440,
+              1403
+            ],
+            "render_window_handle": 1
+          },
+          "memory_bytes_read": 574,
+          "memory_writes": 0,
+          "game_calls": 0
+        }
+      ],
+      "gdb_read_bytes": 129,
+      "user_band_present_before_intervention": true,
+      "internal_records": [
+        {
+          "seq": 1,
+          "mono_ns": 1891688178934,
+          "event": "identity_verified",
+          "pid": 36823,
+          "tid": 36823,
+          "start_ticks": 189029,
+          "renderer_sha256": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+          "guarded_code_bytes": 96,
+          "software_breakpoints": true,
+          "inferior_data_writes": 0,
+          "inferior_calls": 0
+        },
+        {
+          "seq": 2,
+          "mono_ns": 1891688513065,
+          "event": "ready",
+          "pid": 36823,
+          "tid": 36823,
+          "mode": "source2",
+          "sites": {
+            "acquire_handler": 5888496,
+            "recreate": 5899216,
+            "update": 5898048,
+            "initialize": 5890160
+          },
+          "timeout_seconds": 45
+        },
+        {
+          "seq": 3,
+          "mono_ns": 1891982847010,
+          "event": "initialize",
+          "pid": 36823,
+          "tid": 36823,
+          "pc_offset": "0x59e070",
+          "caller_offset": "0x5a092a",
+          "window": "render-window-1",
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "effective_size": [
+            3440,
+            1440
+          ],
+          "requested_flags": 2,
+          "active_swapchain": null,
+          "handoff": 0
+        },
+        {
+          "seq": 4,
+          "mono_ns": 1936838071002,
+          "event": "signal_stop",
+          "pid": 36823,
+          "tid": 36823,
+          "signal": "SIGINT"
+        },
+        {
+          "seq": 5,
+          "mono_ns": 1936838148994,
+          "event": "capture_finished",
+          "pid": 36823,
+          "tid": 36823,
+          "read_bytes": 129,
+          "deadline_expired": true,
+          "event_limit_reached": false
+        },
+        {
+          "seq": 6,
+          "mono_ns": 1936872858306,
+          "event": "detached",
+          "pid": 0,
+          "tid": null,
+          "breakpoints_removed": true
+        }
+      ],
+      "vulkan_records": [
+        {
+          "seq": 1,
+          "mono_ns": 1891142815845,
+          "begin_ns": 1891100971167,
+          "pid": 36823,
+          "tid": 36823,
+          "api": "vkCreateInstance",
+          "frame_results": "changes_and_counts_v1",
+          "call_paths": "bounded_unwind_v1",
+          "result": 0,
+          "ready": true
+        },
+        {
+          "seq": 2,
+          "mono_ns": 1891271496580,
+          "begin_ns": 1891147638832,
+          "pid": 36823,
+          "tid": 36823,
+          "api": "vkCreateDevice",
+          "result": 0
+        },
+        {
+          "seq": 3,
+          "mono_ns": 1891271518807,
+          "begin_ns": 1891147638832,
+          "pid": 36823,
+          "tid": 36823,
+          "api": "internal_gate",
+          "ready": true
+        },
+        {
+          "seq": 4,
+          "mono_ns": 1891998532186,
+          "begin_ns": 1891998210624,
+          "pid": 36823,
+          "tid": 36823,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 5,
+          "mono_ns": 1891998718933,
+          "begin_ns": 1891998210624,
+          "pid": 36823,
+          "tid": 36823,
+          "api": "call_path",
+          "command": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5890700
+            }
+          ]
+        },
+        {
+          "seq": 6,
+          "mono_ns": 1891998857032,
+          "begin_ns": 1891998730367,
+          "pid": 36823,
+          "tid": 36823,
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "seq": 7,
+          "mono_ns": 1891998900495,
+          "begin_ns": 1891998730367,
+          "pid": 36823,
+          "tid": 36823,
+          "api": "call_path",
+          "command": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5829617
+            }
+          ]
+        },
+        {
+          "seq": 8,
+          "mono_ns": 1892048501698,
+          "begin_ns": 1891998937794,
+          "pid": 36823,
+          "tid": 36823,
+          "api": "vkCreateSwapchainKHR",
+          "extent": [
+            3440,
+            1403
+          ],
+          "result": 0,
+          "swapchain": "swapchain-1",
+          "old_swapchain": null
+        },
+        {
+          "seq": 9,
+          "mono_ns": 1892048555845,
+          "begin_ns": 1891998937794,
+          "pid": 36823,
+          "tid": 36823,
+          "api": "call_path",
+          "command": "vkCreateSwapchainKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 182409
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5894195
+            }
+          ]
+        },
+        {
+          "seq": 10,
+          "mono_ns": 1892050473354,
+          "begin_ns": 1892050470157,
+          "pid": 36823,
+          "tid": 36823,
+          "api": "vkAcquireNextImageKHR",
+          "swapchain": "swapchain-1",
+          "result": 0,
+          "call": 1,
+          "scope": "acquire",
+          "present_count": 0
+        },
+        {
+          "seq": 11,
+          "mono_ns": 1892050529889,
+          "begin_ns": 1892050470157,
+          "pid": 36823,
+          "tid": 36823,
+          "api": "call_path",
+          "command": "vkAcquireNextImageKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 5888102
+            }
+          ]
+        },
+        {
+          "seq": 12,
+          "mono_ns": 1892698303868,
+          "begin_ns": 1892698172388,
+          "pid": 36823,
+          "tid": 36882,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 0,
+          "call": 1,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 13,
+          "mono_ns": 1892698354034,
+          "begin_ns": 1892698172388,
+          "pid": 36823,
+          "tid": 36882,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 0,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        },
+        {
+          "seq": 14,
+          "mono_ns": 1902428114041,
+          "begin_ns": 1902428022535,
+          "pid": 36823,
+          "tid": 36882,
+          "api": "vkQueuePresentKHR",
+          "swapchain": "swapchain-1",
+          "result": 1000001003,
+          "call": 2,
+          "scope": "queue_aggregate",
+          "present_count": 1
+        },
+        {
+          "seq": 15,
+          "mono_ns": 1902428208906,
+          "begin_ns": 1902428022535,
+          "pid": 36823,
+          "tid": 36882,
+          "api": "call_path",
+          "command": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "caller_found": true,
+          "unwind_limit_reached": false,
+          "frames": [
+            {
+              "module": "steamoverlayvulkanlayer.so",
+              "offset": 218129
+            },
+            {
+              "module": "librendersystemvulkan.so",
+              "offset": 6179668
+            }
+          ]
+        }
+      ],
+      "private_evidence_sha256": {
+        "startup-evidence.json": "e3ae9ef82b36cb09abd810ec936e6ba215c4e4649e1d564fecb6439bc9458f01",
+        "render-state-1962577899899.json": "6e147a86c39005bf9f9158446734793f885d62bbfe3d3e47089869dd19a29ce0"
+      },
+      "tracer_pid_after_detach": 0,
+      "restored_instruction_bytes_checked": 64,
+      "external_display_intervention": false,
+      "input_accuracy_instrumentally_measured": false
+    }
+  ],
+  "test_series_counts": {
+    "openings": 4,
+    "controlled_fullscreen_attempts": 1,
+    "startups_without_display_intervention": 3,
+    "spontaneous_replacements": 0
+  },
+  "limits": [
+    "Software breakpoints temporarily patch mapped instructions; no vendor files or game data were intentionally modified.",
+    "All-stop debugger pauses and a pre-swapchain gate perturb startup timing.",
+    "Direct handoff proof is from the controlled fullscreen intervention, not a spontaneous startup replacement.",
+    "No direct-1440 startup is relabeled as a 1403-to-1440 recreation.",
+    "Internal debugger windows and later scalar/API cutoffs differ and are preserved separately.",
+    "Band/input association is user-provided; the direct-1440 control did not independently measure input alignment.",
+    "These diagnostic openings are separate from historical workaround counts and are not a frequency estimate."
+  ],
+  "final_state": {
+    "diagnostic_games_closed": true,
+    "debuggers_detached": true,
+    "arm_token_removed": true,
+    "existing_temporary_steam_options_preserved": true,
+    "published": false
+  }
+}

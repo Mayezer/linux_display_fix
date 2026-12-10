@@ -50,7 +50,7 @@ def build_vulkan():
             subprocess.run(['gcc', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror',
                             '-fPIC', '-shared', '-fvisibility=hidden', '-Wl,-z,relro,-z,now',
                             '-I', str(HEADERS), str(source), '-o', str(temporary),
-                            '-pthread'], check=True)
+                            '-pthread', '-ldl'], check=True)
             temporary.replace(binary)
         finally:
             temporary.unlink(missing_ok=True)
@@ -109,6 +109,14 @@ def main():
                        LDF_SDL_REAL_LIBRARY=str(LIBRARY), LDF_SDL_TRACE_LOG=str(log))
     if vulkan:
         environment = vulkan_environment(environment, manifest_directory, trial / 'vulkan.jsonl')
+        environment.setdefault('LDF_VULKAN_TRACE_PATHS', '1')
+        arm = directory / 'internal-trace-arm.json'
+        if arm.exists():
+            armed = json.loads(arm.read_text())
+            if armed.get('schema') != 1 or not isinstance(armed.get('token'), str):
+                raise RuntimeError('Invalid internal-trace arm file')
+            arm.replace(trial / 'internal-arm.json')
+            environment['LDF_VULKAN_INTERNAL_GATE'] = '1'
     print(json.dumps({'sdl_trace_log': str(log), 'scope': 'instrumented_app_boundary',
                       'vendor_sha256': EXPECTED,
                       'probe_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),

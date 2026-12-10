@@ -1,0 +1,359 @@
+{
+  "date": "2026-12-10",
+  "scope": "static_resolution_selector_data_flow_no_game_launch",
+  "game_launched": false,
+  "game_memory_read": false,
+  "game_function_calls": 0,
+  "game_memory_writes": 0,
+  "modules": {
+    "client": {
+      "sha256": "f3c578c4937b53dabd5c150303fabbdbdc68fa6f80cb32b3e1de45e3e8e035cc",
+      "gnu_build_id": "4335e48fbd602564f775f3042e4610dc61c88f70",
+      "file_bytes": 177164000
+    },
+    "engine": {
+      "sha256": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+      "gnu_build_id": "a445a41ca1e45c4529ae71872fb403ffa8378414",
+      "file_bytes": 10475576
+    },
+    "renderer": {
+      "sha256": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+      "gnu_build_id": "8047008f6f9f6fd5d971bdd758d1b06d9fd75bfe",
+      "file_bytes": 9142700
+    }
+  },
+  "code_samples": {
+    "client": [
+      {
+        "virtual_address": "0x79438d0",
+        "file_offset": "0x79428d0",
+        "length": 70,
+        "sha256": "801f858363e42c93501c42fdc64a8519280c25283aabccb8941c8c8c56f91b41"
+      },
+      {
+        "virtual_address": "0x7942770",
+        "file_offset": "0x7941770",
+        "length": 150,
+        "sha256": "c57fe976ffda36714e9a6d17b8e7264c0ef63aa991cc06aeabf2ca7df9616d7a"
+      },
+      {
+        "virtual_address": "0x7942c64",
+        "file_offset": "0x7941c64",
+        "length": 81,
+        "sha256": "d0ba26974ba3404067d964895f2b1b2a1bfd5910537ce918c7b96839c9484186"
+      },
+      {
+        "virtual_address": "0x7942cfe",
+        "file_offset": "0x7941cfe",
+        "length": 73,
+        "sha256": "329ce79eebb1aba0864adf8e8033c9da0aa06a0fbfac4177612fd91994456ece"
+      },
+      {
+        "virtual_address": "0x7942a5d",
+        "file_offset": "0x7941a5d",
+        "length": 62,
+        "sha256": "a61f8d9bfb25de8454ffa296ec5dd922ed395b70d5ecb0c042643e696805e983"
+      },
+      {
+        "virtual_address": "0x7942b70",
+        "file_offset": "0x7941b70",
+        "length": 40,
+        "sha256": "c674b9e5751017f73d5c3b7742ca9a500090aa7f84bf6ad5075acc0bd3207144"
+      },
+      {
+        "virtual_address": "0x81af4de",
+        "file_offset": "0x81ae4de",
+        "length": 60,
+        "sha256": "2e89e2ef527071b61f74aeac4a6a57c4d3eeb1237ad42d8e46d8bd0045353dcf"
+      },
+      {
+        "virtual_address": "0x81e72f0",
+        "file_offset": "0x81e62f0",
+        "length": 150,
+        "sha256": "f91f06106ebd8f861659f46219ee786b4fafa05d178a3432fc763602adf935ce"
+      },
+      {
+        "virtual_address": "0x81e77e4",
+        "file_offset": "0x81e67e4",
+        "length": 81,
+        "sha256": "6dc1ec062d42b8e1bb868bbd8ab97089cec8cacab9118bfb5d777b75086bebe6"
+      },
+      {
+        "virtual_address": "0x81e787e",
+        "file_offset": "0x81e687e",
+        "length": 73,
+        "sha256": "ecc6ea8fa5cb78bb9fcbfd43b5419e43dd412d26c3cdac7a97fd1dae443dd812"
+      },
+      {
+        "virtual_address": "0x81e75dd",
+        "file_offset": "0x81e65dd",
+        "length": 62,
+        "sha256": "0ac3766d26fe107b1d309a2a90f64b81a87e377cf8019e261bd06589342062fb"
+      },
+      {
+        "virtual_address": "0x81e76f0",
+        "file_offset": "0x81e66f0",
+        "length": 40,
+        "sha256": "de7c14329dfb1e263b29a6527fbdfd7c3db63572be5caee63cb2b08d1d9e61d0"
+      },
+      {
+        "virtual_address": "0x79177c0",
+        "file_offset": "0x79167c0",
+        "length": 161,
+        "sha256": "4cd0c3167d51695a103f5e2d54f128993d652575b1fcbfde428f5abfdcd9ef65"
+      },
+      {
+        "virtual_address": "0x79437bd",
+        "file_offset": "0x79427bd",
+        "length": 109,
+        "sha256": "2e7793cfae644125a0dc3b31f8171f9a4cd221b304bb50f10e5c1a5136ad6107"
+      },
+      {
+        "virtual_address": "0x4706e10",
+        "file_offset": "0x4705e10",
+        "length": 16,
+        "sha256": "85a219baf705000d10cb9f58e2fe0df3c7e33bf7d6c1569c7d0d1a8e431fdfe0"
+      },
+      {
+        "virtual_address": "0x8f17360",
+        "file_offset": "0x8f16360",
+        "length": 144,
+        "sha256": "3682713cd031bbcb217bb193744da221f2bdbdb3ad9f500d8323852a5c4f9b6e"
+      }
+    ],
+    "engine": [
+      {
+        "virtual_address": "0x323be0",
+        "file_offset": "0x322be0",
+        "length": 8,
+        "sha256": "96cfa9e868d36a75ef203bbf439a78e758cb0341ceec6a980ff9b15e8f7091b9"
+      },
+      {
+        "virtual_address": "0x325db0",
+        "file_offset": "0x324db0",
+        "length": 36,
+        "sha256": "4085de4de1b29d9f26dd48d06a7950bdad2027300c3e84754af60b7d20d92051"
+      },
+      {
+        "virtual_address": "0x325fdf",
+        "file_offset": "0x324fdf",
+        "length": 7,
+        "sha256": "6eaed2ebaa819cb24ee45bfa206c2e1c02cf3c7564cbe42258080c5181f8e760"
+      },
+      {
+        "virtual_address": "0x323dc0",
+        "file_offset": "0x322dc0",
+        "length": 72,
+        "sha256": "d60ea5fd0434cf6d6fa3f283e9eb493afc7cc1dd68e69a64decfbd7d0856fa9f"
+      },
+      {
+        "virtual_address": "0x323e10",
+        "file_offset": "0x322e10",
+        "length": 19,
+        "sha256": "2b4c2947d12736a31d61941f37a66757dded0ebc7008d1eccffd71726c07d1a5"
+      },
+      {
+        "virtual_address": "0x323c30",
+        "file_offset": "0x322c30",
+        "length": 26,
+        "sha256": "2824a5a8d077f0785a263037cdba4aa4ea3bc6e861b7e2f638bd1e4a287eac7f"
+      }
+    ],
+    "renderer": [
+      {
+        "virtual_address": "0x583630",
+        "file_offset": "0x582630",
+        "length": 112,
+        "sha256": "a4826acb9091bdb9f527052171f285ce61d53e51c825a4ec79f4817c24f4d370"
+      }
+    ]
+  },
+  "radio_button_primary_vtable": {
+    "address_point": "0xa573230",
+    "offset_to_top": 0,
+    "typeinfo": "0xa5729a8",
+    "set_selected_slot": "0x248",
+    "set_selected_implementation": "0x8f17360"
+  },
+  "engine_service_manager": {
+    "singleton": "0xa02200",
+    "vtable": "0x9bf018",
+    "factory": "0x323be0",
+    "pending_descriptor_setter": "0x323dc0",
+    "pending_descriptor_getter": "0x323e10",
+    "pending_active_byte_offset": "0x214",
+    "pending_descriptor_offset": "0x1ec",
+    "pending_dimensions_offset": "0x1f4",
+    "pending_flags_offset": "0x211",
+    "current_descriptor_getter": "0x323c30",
+    "current_descriptor_source": "RenderDevice003 virtual +0x20 for engine render-window handle"
+  },
+  "conditional_predictions": [
+    {
+      "pending_override": false,
+      "descriptor_source": "effective renderer descriptor",
+      "descriptor_size": [
+        3440,
+        1403
+      ],
+      "desktop_size": [
+        3440,
+        1440
+      ],
+      "flag_byte": 2,
+      "selection": "UseCustomResolution",
+      "status": "static prediction; not executed in this offline pass"
+    },
+    {
+      "pending_override": false,
+      "descriptor_source": "effective renderer descriptor",
+      "descriptor_size": [
+        3440,
+        1440
+      ],
+      "desktop_size": [
+        3440,
+        1440
+      ],
+      "flag_byte": 2,
+      "selection": "UseNativeResolution",
+      "status": "static prediction; not executed in this offline pass"
+    },
+    {
+      "pending_override": true,
+      "descriptor_source": "staged descriptor",
+      "descriptor_size": [
+        3440,
+        1440
+      ],
+      "effective_renderer_size": [
+        3440,
+        1403
+      ],
+      "desktop_size": [
+        3440,
+        1440
+      ],
+      "flag_byte": 2,
+      "selection": "UseNativeResolution",
+      "status": "hypothetical static prediction demonstrating why override state must be sampled"
+    }
+  ],
+  "limits": [
+    "No UI population branch was executed or sampled live in this offline pass.",
+    "Both matching client implementations were mapped; active runtime implementation is not selected by this analysis.",
+    "Pending-descriptor activity was not captured in previous game samples.",
+    "User-reported selector/band association is retained independently of the static interpretation.",
+    "Dimension comparisons are described for observed descriptor flag byte 2; other display modes have other branches."
+  ],
+  "private_evidence_sha256": "87288505d086a0caee85bad33fc45083e5af3112c2a20e3637d63fc6b3c9d543",
+  "implementation_paths": {
+    "path_a": {
+      "populate_function": "0x7942770",
+      "native_control_member": "0x4e0",
+      "custom_control_member": "0x4e8",
+      "descriptor_getter_calls": [
+        "0x794279c",
+        "0x79427b1"
+      ],
+      "desktop_comparisons": [
+        "0x7942c98",
+        "0x7942cab",
+        "0x7942d35"
+      ],
+      "native_select_call": "0x7942a75",
+      "custom_select_call": "0x7942b7f",
+      "capability_bytes": [
+        "0x631",
+        "0x632"
+      ]
+    },
+    "path_b": {
+      "populate_function": "0x81e72f0",
+      "native_control_member": "0x268",
+      "custom_control_member": "0x270",
+      "descriptor_getter_calls": [
+        "0x81e731c",
+        "0x81e7331"
+      ],
+      "desktop_comparisons": [
+        "0x81e7818",
+        "0x81e782b",
+        "0x81e78b5"
+      ],
+      "native_select_call": "0x81e75f5",
+      "custom_select_call": "0x81e76ff",
+      "capability_bytes": [
+        "0x359",
+        "0x35a"
+      ]
+    }
+  },
+  "client_interface_bindings": {
+    "EngineServiceMgr001": {
+      "registration_name_pointer": "0xa504200",
+      "registration_target_pointer": "0xa504208",
+      "global": "0xb082008"
+    },
+    "RenderDeviceMgr001": {
+      "registration_name_pointer": "0xa503e00",
+      "registration_target_pointer": "0xa503e08",
+      "global": "0xb082270"
+    }
+  },
+  "desktop_resolution_import": {
+    "plt": "0x4706e10",
+    "got": "0xa594670",
+    "name": "Plat_GetDesktopResolution"
+  },
+  "rendering_quality_setting": {
+    "key": "setting.useadvanced",
+    "panels": [
+      "BasicVideo",
+      "AdvancedVideo"
+    ],
+    "rendering_radio_controls": [
+      "UseBasicVideoButton",
+      "UseAdvancedVideoButton"
+    ],
+    "mapped_functions": [
+      "0x79177c0",
+      "0x7917910",
+      "0x81c92d0",
+      "0x81c9440"
+    ],
+    "resolution_radio_controls_are_distinct": [
+      "UseNativeResolution",
+      "UseCustomResolution"
+    ]
+  },
+  "continuation_measurements_needed": [
+    "EngineServiceMgr001 vtable and pending-active byte at singleton+0x214",
+    "Current renderer descriptor and pending descriptor if active",
+    "Actual desktop query outputs for the selected monitor",
+    "Which client populate implementation executes and the branch/selected radio state",
+    "Saved configuration before launch, current scope before any Apply"
+  ],
+  "runtime_validation_in_this_pass": false,
+  "settings_modified": false,
+  "published": false,
+  "offline_verification": {
+    "module_sha256_and_build_ids_rechecked": [
+      "client",
+      "engine",
+      "renderer"
+    ],
+    "code_sample_hashes_and_load_segment_offsets_rechecked": {
+      "client": 16,
+      "engine": 6,
+      "renderer": 1
+    },
+    "private_evidence_hash_rechecked": true,
+    "local_links_checked_in_updated_continuation_documents": 24,
+    "dota_or_gdb_processes_present": false,
+    "video_file_content_matches_earlier_read_in_this_pass": true,
+    "video_file_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+    "video_file_timestamp_used_as_selection_evidence": false,
+    "live_ui_execution_validated": false
+  }
+}

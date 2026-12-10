@@ -7,6 +7,39 @@ after a later user request. The game's current open/closed state is not assumed.
 
 ## Read first
 
+For the full 2026-12-10 progression and the publication-before-test request,
+start with the [new session checkpoint](2026-12-10-session-checkpoint.md).
+
+Latest offline step: [resolution-selector data-flow map](2026-12-10-resolution-selector-static.md).
+The UI can compute the native/custom radio from a current or staged video
+descriptor and desktop-size equality for observed flag byte 2. The no-override
+path reaches the effective renderer descriptor. Staged-active state and the
+actual UI branch have not yet been sampled live. `setting.useadvanced` maps
+to the separate rendering-quality group. No game/settings were changed in
+this offline pass; read its next-capture fields before another live test.
+
+Latest test: [natural startup replacement with OUT_OF_DATE](2026-12-10-vulkan-natural-startup.md).
+The first lighter-observer opening created 1403 then replaced it at 1440,
+without debugger, startup gate or user display intervention. Natural acquisition
+failed on the main TID. Its internal handoff was not directly trapped; the
+reason for differing OUT_OF_DATE versus SUBOPTIMAL outcomes remains open.
+
+For every continuation, carry the user's [resolution-selector
+association](2026-12-10-resolution-selector-observation.md): band present means
+the user observes **"Usar configurações avançadas"** selected; band absent
+means **"Usar resolução atual do meu monitor"** selected, under
+**Vídeo > Exibição > Resolução**. This is established user context and does
+not need to be asked again. Causal direction is still being investigated.
+
+Continuation on 2026-12-10: read the [bound call-site and static rebuild
+map](2026-12-10-source2-rebuild-path.md) before repeating the next objective
+below. It records a calibrated observer, one new defective opening/recovery,
+and the remaining gap in direct observation of the worker-result handoff.
+The later [direct handoff observation](2026-12-10-source2-thread-handoff.md)
+closes that gap for one controlled recovery and records three further startups
+without spontaneous replacement. Read its remaining-question section before
+new testing; all diagnostic games/debuggers from that round were closed.
+
 1. [Latest frame-result and controlled-recovery report](2026-12-09-vulkan-frame-outcomes.md)
    and [selected measurements](2026-12-09-vulkan-frame-results.json).
 2. [Earlier direct swapchain startup comparison](2026-12-09-vulkan-swapchain-startup.md):
@@ -48,7 +81,10 @@ attribute that association to the user. Ask for further input measurements
 only when numerical displacement matters. There is no established 37-pixel
 click offset; absence of the band alone does not prove aligned clicks.
 
-## Next objective
+## Original 2026-12-09 objective
+
+The following plan is historical. The newer checkpoint and linked 2026-12-10
+reports above record what was subsequently measured and the current next test.
 
 Map Source 2's handling of `vkAcquireNextImageKHR` / `vkQueuePresentKHR` results
 and its retained effective-size/update state. Identify what actually requests

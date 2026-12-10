@@ -122,6 +122,25 @@ device. Missing tracking/dispatch or allocation failures mark invalid coverage.
 The instance-ready record identifies this extension as
 `frame_results: "changes_and_counts_v1"`.
 
+The 2026-12-10 extension adds optional bounded call paths. The game runner
+opts in when `--vulkan` is used, unless `LDF_VULKAN_TRACE_PATHS=0` is already
+set. Direct layer users opt in with `LDF_VULKAN_TRACE_PATHS=1`. The readiness
+record advertises support with `call_paths: "bounded_unwind_v1"`; actual
+`call_path` records establish activation and coverage. Each path uses at most
+16 unwind frames, starts at the wrapper's independently obtained return address,
+and stores module basenames/relative offsets. It accompanies capability queries,
+swapchain creation and the first/change frame results, keyed by command,
+`begin_ns`, PID and TID. Multi-swapchain presentation emits one path per call.
+
+`caller_found` means that the immediate caller was found in the unwind, not
+that its parents were recovered. In the measured Dota, unwind stopped at or
+shortly beyond renderer call sites. `unwind_limit_reached=false` is not proof
+of a complete stack. Unknown module resolution remains an empty name/zero
+offset. Unwinding and module resolution can allocate or take loader locks and
+change timing. This observer does not trace engine branches, function returns,
+job completion, or every transition between callers that return the same code.
+See the [bound call-site and static rebuild map](../../docs/research/2026-12-10-source2-rebuild-path.md).
+
 The layer needs official [Vulkan-Headers v1.4.303](https://github.com/KhronosGroup/Vulkan-Headers/releases/tag/v1.4.303)
 under `.local/headers/Vulkan-Headers-1.4.303/include`. The investigation used
 the official tag archive with SHA-256
@@ -188,8 +207,61 @@ The runtime variant tests controlled returns inside sniper; the existing
 `vulkan_check.py --runtime` separately validates real surface/swapchain dispatch.
 These checks calibrate observation, not Dota's recreation trigger.
 
+On 2026-12-10 the controlled frame checks passed on the host and inside sniper
+with paths enabled: 19 paths identified the owned fixture, with unchanged
+forwarding/output checks and exact counters. The real GPU check identified
+`vkcube` in capability, creation, acquisition and presentation paths and
+completed eight frames. Surface/swapchain forwarding checks also passed on the
+host and in sniper with paths disabled. The calibrated layer SHA-256 was
+`598b4e77329e6cdeb17a918bf15e703231a479fe38f8e6fe80ecad5ee46c01b9`.
+The earlier archived probe remains unchanged for historical captures.
+
 The [protocol note](../../docs/research/2026-12-09-vulkan-layer-protocol.md)
 links the Khronos loader and API contracts used by this implementation.
+
+## Optional internal Source 2 handoff observer
+
+This intrusive diagnostic is distinct from the read-only sampler. It targets
+only the exact renderer fingerprint and mapped-code guards in
+`internal_trace.gdb.py`, on a diagnostic Dota home outside queue/match with
+`-insecure`. It uses four temporary software breakpoints and one hardware
+access watchpoint on a captured success byte. There are debugger pauses and
+temporary mapped instruction-byte changes, with no inferior calls, intended
+game-data writes or changes to the vendor files on disk.
+
+Calibrate before game use:
+
+```sh
+python3 experiments/sdl_trace/internal_check.py
+python3 experiments/sdl_trace/internal_check.py --gate
+```
+
+The first command checks a real two-thread transfer, including a same-value
+zero store, consumer reads, success without recreation, output preservation,
+and deadline detach. The second opens an owned `vkcube` fixture, checks the
+startup stop before swapchain creation, then resumes eight frames. Desktop
+and ptrace access are required; sandbox failures are not calibration passes.
+
+With Dota closed and the existing `run.py --vulkan` Steam prefix configured:
+
+```sh
+python3 experiments/sdl_trace/internal_watch.py --seconds 45
+```
+
+This command arms one launch, opens it through Steam, waits for the opt-in
+device-creation gate, binds PID/start identity, verifies code, and attaches GDB.
+The runner consumes the private arm token; the layer gate is otherwise off.
+Do not create an arm file without the watcher: that would stop startup without
+an observer to resume it. The watcher resumes its matching gated process if
+setup fails. Internal logs and GDB diagnostics are mode 0600 beside the Vulkan
+trace. Observation is bounded to 30–300 seconds, 128 records, and 64 KiB of
+scalar/code reads. Only one pending handoff is supported.
+
+The observer removes its watchpoint after the consumer read, removes software
+breakpoints at shutdown/deadline, and detaches. Verify the final log and target
+state before normal use. Do not reuse PIDs or offsets after a binary change.
+The [2026-12-10 handoff report](../../docs/research/2026-12-10-source2-thread-handoff.md)
+records the executed transfer and the separate negative startup series.
 
 ## Pinned read-only renderer sampler
 
