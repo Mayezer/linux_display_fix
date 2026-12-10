@@ -1,5 +1,8 @@
 # Dota investigation: checkpoint before the resolution-selector live test
 
+Current continuation plan: [FSD.md](../../FSD.md), with prioritized steps,
+discriminating outcomes, test admission and candidate product requirements.
+
 Date: 2026-12-10, America/Sao_Paulo. This checkpoint supersedes the original
 next-objective section of the [2026-12-09 checkpoint](2026-12-09-session-checkpoint.md).
 That older checkpoint retains tool reconstruction, historical publication and

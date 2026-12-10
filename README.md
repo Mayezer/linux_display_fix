@@ -1,5 +1,8 @@
 # Linux Display Fix
 
+For investigation continuity and the next concrete tests, read the
+[functional specification and investigation plan](FSD.md) (2026-12-10).
+
 A **temporary workaround** for a bottom black band and misaligned mouse clicks
 when native Linux Dota 2 starts. This is an experimental prototype; root-cause
 investigation is in progress and the MVP is still pending.
