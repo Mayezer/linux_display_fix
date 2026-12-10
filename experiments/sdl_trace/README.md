@@ -1,5 +1,25 @@
 # Temporary SDL and Vulkan startup probes
 
+## Resolution selector observer (2026-12-10)
+
+Before another unattended game launch, run `python3 experiments/sdl_trace/selector_preflight.py`
+and require positive X11 screen dimensions, then save a private full video.txt
+snapshot immediately before launching. A zero-size display must stop the test.
+The [first selector live attempt](../../docs/research/2026-12-10-resolution-selector-live.md)
+was inconclusive under that condition; no UI path was confirmed.
+
+`python3 experiments/sdl_trace/selector_check.py` calibrates the bounded observer
+against an owned fixture, including deadline detach. `selector_trace.gdb.py`
+is loaded by GDB with `LDF_SELECTOR_CONFIG` naming a private JSON file containing
+`mode=source2`, the freshly identified `pid`/`start_ticks`, `seconds`, private
+`log` path, and absolute `modules` paths keyed by `client`, `engine`, `renderer`.
+It validates pinned hashes and mapped code before installing 12 software sites.
+Only navigate from home to the video settings; do not Apply or cycle fullscreen
+for this baseline. The observer stops after a selection-call site or its deadline.
+It changes mapped instruction bytes temporarily, makes no inferior calls/data
+writes, and must be followed by external original-byte/TracerPid checks. See the
+linked report for limitations, cleanup and the staged/current descriptor chain.
+
 Investigation spike, not the startup workaround. It uses SDL's documented
 `SDL3_DYNAMIC_API` mechanism to delegate the complete API table to the game's
 already loaded vendor SDL, then wraps selected app-facing event functions.

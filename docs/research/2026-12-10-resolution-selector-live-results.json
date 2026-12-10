@@ -1,0 +1,152 @@
+{
+  "date": "2026-12-10",
+  "scope": "resolution_selector_live_attempt_zero_screen",
+  "result": "inconclusive_no_ui_site_executed",
+  "pre_test_backup": {
+    "commit": "4dda97f08f0e94d2e26904af9217bd441d1fbe71",
+    "tree": "2ea279eb63c00a79d73c3b3662a07ac946bb70a7",
+    "public_blobs_verified": 18
+  },
+  "historical_process": {
+    "pid": 94840,
+    "start_ticks": 1100805
+  },
+  "initial_capture": {
+    "startup_gate": false,
+    "debugger": false,
+    "seconds_after_first_creation": 30,
+    "swapchain_extents": [
+      [
+        1,
+        1
+      ]
+    ],
+    "requested_size": [
+      0,
+      0
+    ],
+    "effective_size": [
+      0,
+      0
+    ],
+    "effective_flags": 2
+  },
+  "later_x11_screen_pixels": [
+    0,
+    0
+  ],
+  "window_before_activation": {
+    "geometry": [
+      -25,
+      -25,
+      1,
+      1,
+      0
+    ],
+    "active": false,
+    "frame_extents": [
+      0,
+      0,
+      37,
+      0
+    ]
+  },
+  "actions": {
+    "activation_requests": 1,
+    "clicks": 0,
+    "apply": 0,
+    "fullscreen_cycles": 0,
+    "screenshot_attempt": "refused before capture because target inactive"
+  },
+  "observer": {
+    "seconds": 120,
+    "software_breakpoints": 12,
+    "code_guard_bytes": 256,
+    "data_read_bytes_including_guards": 366,
+    "pending_active": 0,
+    "pending_descriptor": null,
+    "effective_size": [
+      0,
+      0
+    ],
+    "effective_flags": 2,
+    "requested_size": [
+      0,
+      0
+    ],
+    "ui_site_events": 0,
+    "deadline_expired": true,
+    "detached": true,
+    "inferior_calls": 0,
+    "inferior_data_writes": 0,
+    "module_sha256": {
+      "client": "f3c578c4937b53dabd5c150303fabbdbdc68fa6f80cb32b3e1de45e3e8e035cc",
+      "engine": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+      "renderer": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11"
+    }
+  },
+  "calibration": {
+    "fixture_normal": "pass",
+    "fixture_deadline": "pass",
+    "fixture_output_unchanged": true,
+    "zero_screen_preflight": "refused without launch",
+    "vendor_ui_branch_validated": false
+  },
+  "cleanup": {
+    "tracer_pid_before_close": 0,
+    "original_code_bytes_verified": 192,
+    "breakpoints_removed": true,
+    "diagnostic_process_closed": true,
+    "termination": "SIGKILL after SIGTERM did not exit",
+    "settings_restored_to_last_verified_full_file_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+    "settings_before_restoration_sha256": "98d5496ef71306701e6fc7ecaafcedf5c260eac4f871807d63214fb8aef5e33a",
+    "arm_token_present": false,
+    "ui_branch_observed": false
+  },
+  "configuration": {
+    "synchronous_prelaunch_full_snapshot": false,
+    "during_capture_sha256": "98d5496ef71306701e6fc7ecaafcedf5c260eac4f871807d63214fb8aef5e33a",
+    "during_capture_saved_size": [
+      0,
+      0
+    ],
+    "restored_saved_size": [
+      3440,
+      1440
+    ],
+    "restored_full_file_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+    "gamma_lexical_restoration": [
+      "2.200000",
+      "2.2"
+    ],
+    "exact_write_time_known": false,
+    "steam_launch_options_changed": false
+  },
+  "private_evidence_sha256": {
+    "selector.jsonl": "4b4f4afd5881dff427793b9ee5ad17b400001817ba46f430fce273056e7186b6",
+    "light-startup-evidence.json": "fe46237f37c7f9819308f73d26dec9446c29986020a4494a13e3f28be1b53bd4",
+    "selector-cleanup.json": "29fecdcbd28f9a11a9440ba5a4c02232c8b1dab00bca354fd2a5f0ebdc304c49",
+    "video-during-zero-display.txt": "98d5496ef71306701e6fc7ecaafcedf5c260eac4f871807d63214fb8aef5e33a",
+    "video-known-content-restoration.txt": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64"
+  },
+  "limits": [
+    "No actual UI descriptor getter return or selection branch was observed.",
+    "X11 screen size was checked after startup, not before it.",
+    "No game Plat_GetDesktopResolution output was captured.",
+    "No synchronized prelaunch full configuration snapshot was taken.",
+    "No root cause, monitor power attribution, band classification or workaround success follows."
+  ],
+  "source_sha256_at_live_attempt": {
+    "selector_trace.gdb.py": "61d793c195d7a336fde6b9506411c7b56e76d17208419f0f326e2a6a205f42be",
+    "selector_check.py": "16b2b7551a95f4f13eef522231fd10cbe98f11753d129c280a8c6d866bbc6c41",
+    "selector_fixture.c": "c47ac8384bf2ba824c8eec48b2815c8d5199261163ee5b0843c96b2231fa5aba",
+    "selector_preflight.py": "99cc477f10ac9f254f13ef4644b175cfe8ca568c9771d15a55a3613cc1eaa60d"
+  },
+  "prepared_source_sha256": {
+    "selector_trace.gdb.py": "da04795d2b58e5d3d3a3688d9fa311b8d8c10c13b8c480c64044e00e54c9009a",
+    "selector_check.py": "16b2b7551a95f4f13eef522231fd10cbe98f11753d129c280a8c6d866bbc6c41",
+    "selector_fixture.c": "c47ac8384bf2ba824c8eec48b2815c8d5199261163ee5b0843c96b2231fa5aba",
+    "selector_preflight.py": "99cc477f10ac9f254f13ef4644b175cfe8ca568c9771d15a55a3613cc1eaa60d"
+  },
+  "prepared_observer_change_after_attempt": "Cache getter return by thread/frame/panel; r12 is reused before selection. Fixture normal/deadline passed again; no new live UI events."
+}

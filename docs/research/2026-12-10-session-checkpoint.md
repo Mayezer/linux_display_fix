@@ -5,6 +5,13 @@ next-objective section of the [2026-12-09 checkpoint](2026-12-09-session-checkpo
 That older checkpoint retains tool reconstruction, historical publication and
 game-test boundaries. No root-cause fix or completed MVP is claimed.
 
+Later live attempt: [selector observer with a zero-size X11 screen](2026-12-10-resolution-selector-live.md).
+It was inconclusive: 1 x 1 swapchain, 0 x 0 requested/effective dimensions,
+pending-active byte 0, no executed UI site in 120 seconds. Probes were removed,
+the diagnostic process ended, and the saved video file was restored to its
+earlier verified full-file hash. Require a positive-screen preflight and an
+immediate private prelaunch config snapshot before repeating the test.
+
 ## Established context to retain
 
 The user repeatedly confirmed these associations; do not ask to establish
