@@ -1,7 +1,7 @@
 # Linux Display Fix
 
 For investigation continuity and the next concrete tests, read the
-[functional specification and investigation plan](FSD.md) (2026-12-10).
+[functional specification and investigation plan](FSD.md) (2026-12-11).
 
 A **temporary workaround** for a bottom black band and misaligned mouse clicks
 when native Linux Dota 2 starts. This is an experimental prototype; root-cause
@@ -32,7 +32,26 @@ not establish the root cause, a universal success rate, or FPS/latency impact.
 The comparison without the cycle retained a read-only diagnostic launcher.
 See the [complete counts and method](docs/public/RESULTS.md).
 
-## Investigation progress — 2026-12-09
+## Investigation progress — 2026-12-11
+
+The [completed-work record](docs/research/2026-12-11-progress-summary.md) and
+[current checkpoint](docs/research/2026-12-11-session-checkpoint.md) consolidate
+the selector investigation, native observer improvements and live comparisons.
+
+- The manual selector pair used the effective descriptor in path B: 1440/1440
+  selected native; 1403/1440 selected custom, with final appearance confirmed.
+- The [matched D/E comparison](docs/research/2026-12-11-native-control-pair.md)
+  started at 1403 in both outcomes. Only the band-free case had OUT_OF_DATE
+  presentation/acquisition followed by a linked 1440 replacement before GDB.
+- Both later executed the same flags-2 native return branch, retaining their
+  already-effective 1403 or 1440. That branch alone is not a defect detector.
+
+The executed natural-recovery caller and final component attribution remain
+open. These diagnostic openings do not change the historical workaround counts,
+establish a permanent fix, or complete the MVP. Input alignment in the band-free
+control was not independently measured.
+
+## Earlier investigation progress — 2026-12-09
 
 A controlled pair of launches, using temporary SDL and Vulkan instrumentation
 without the fullscreen correction, captured the following difference:

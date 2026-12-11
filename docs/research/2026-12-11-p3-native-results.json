@@ -1,0 +1,1644 @@
+{
+  "date": "2026-12-11",
+  "timezone": "America/Sao_Paulo",
+  "scope": "P3_external_X11_native_WM_and_unchanged_Vulkan_SDL",
+  "classification": "P3_partial_native_transient_measured_exact_WSI_order_and_internal_retention_caller_unresolved",
+  "game_openings": 3,
+  "classified_focus_confirmed_pair": 2,
+  "focus_uncontrolled_attempts": 1,
+  "no_further_rounds_after_classification": true,
+  "cases": {
+    "focus_uncontrolled": {
+      "historical_process": {
+        "pid": 108020,
+        "start_ticks": 1110292
+      },
+      "user_classification": {
+        "source": "user_message",
+        "observation": "Operator was in another tab and explicitly requested restart.",
+        "classification": "focus_uncontrolled_not_a_no_focus_intervention_baseline",
+        "band_verdict": "not_requested",
+        "mono_record_ns": 11355805457295
+      },
+      "preflight": {
+        "preflight": "pass",
+        "x11_screen_pixels": [
+          3440,
+          1440
+        ],
+        "game_launched": false
+      },
+      "steam_build_id": "27304778",
+      "installed_modules_sha256": {
+        "libengine2.so": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+        "librendersystemvulkan.so": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+        "libSDL3.so.0": "089fc104ca00863107be1f97a26781b8d80ec5c64c63aa0772b569b91d29c2fd",
+        "libinputsystem.so": "15a8c0e8e86d14cfd0a6647a13f4d9f4dab94a3929583074d88fd17a3c99f2fb"
+      },
+      "probe_sha256": {
+        "SDL": "6fe8ab4ee50697d16e3ae09a4b7fba2e8222fa3947e3be9d5276fed2eb193f93",
+        "Vulkan": "ae615544da3eaa19c7c1edffae2306bef47bce14e5755b28b062660185aa8916"
+      },
+      "video_prelaunch_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+      "steam_options_sha256": "be130ce4d4f3c19dc684173e8ad8325531f434414520d587566155a6253677f9",
+      "native_source_sha256": "e237b9087fcea9907a79d5e1a2394ce55048fd814c1c3e98592a44f99c929e9d",
+      "bound_before_first_caps_ms": -36.932067,
+      "create_observed_before_caps_ms": -40.266451,
+      "candidate_select_interval_before_caps_ms": [
+        -40.254142,
+        -40.206192
+      ],
+      "prebinding_drops": 0,
+      "clock_offsets_same": true,
+      "native_event_count": 37,
+      "native_geometry_events": [
+        {
+          "event": "CreateNotify",
+          "relative_ms": -40.266451,
+          "event_geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": -33.675369,
+          "event_geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": -33.654279,
+          "event_geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": -16.732031,
+          "event_geometry": [
+            25,
+            62,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": -0.963967,
+          "event_geometry": [
+            25,
+            62,
+            3440,
+            1403,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": 32.170962,
+          "event_geometry": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": 54.43691,
+          "event_geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        }
+      ],
+      "native_snapshots": [
+        {
+          "query_group_interval_ms": [
+            -36.851432,
+            -34.743623
+          ],
+          "client_geometry_root": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": null,
+          "fullscreen_property": false,
+          "active_target": false,
+          "managed": true,
+          "map_state": 0,
+          "parent_is_root": true,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            -33.57205,
+            -17.272596
+          ],
+          "client_geometry_root": [
+            0,
+            69,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": false,
+          "active_target": false,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            -16.523855,
+            -1.428589
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            -0.895719,
+            2.077804
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            7.644685,
+            26.154385
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            32.317098,
+            36.241727
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            44.956895,
+            47.555017
+          ],
+          "client_geometry_root": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            54.699181,
+            55.642197
+          ],
+          "client_geometry_root": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            2544.10108,
+            2547.750247
+          ],
+          "client_geometry_root": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            2555.448917,
+            2556.625523
+          ],
+          "client_geometry_root": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": false,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            3655.06173,
+            3656.367431
+          ],
+          "client_geometry_root": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": false,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            18142.3647,
+            18144.277229
+          ],
+          "client_geometry_root": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": false,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        }
+      ],
+      "first_1403_group_interval_ms": [
+        -16.523855,
+        -1.428589
+      ],
+      "first_restored_1440_group_interval_ms": [
+        44.956895,
+        47.555017
+      ],
+      "vulkan_timeline": [
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "tid": 108020,
+          "expanded_interval_ms": [
+            0.0,
+            0.999952
+          ]
+        },
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "tid": 108020,
+          "expanded_interval_ms": [
+            1.12523,
+            1.550936
+          ]
+        },
+        {
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1403
+          ],
+          "tid": 108020,
+          "expanded_interval_ms": [
+            1.805475,
+            51.655937
+          ]
+        },
+        {
+          "api": "vkAcquireNextImageKHR",
+          "result": 0,
+          "call": 1,
+          "tid": 108020,
+          "expanded_interval_ms": [
+            53.832952,
+            53.837253
+          ]
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "result": -1000001004,
+          "call": 1,
+          "tid": 108075,
+          "expanded_interval_ms": [
+            1045.043055,
+            1045.180356
+          ]
+        },
+        {
+          "api": "vkAcquireNextImageKHR",
+          "result": -1000001004,
+          "call": 3,
+          "tid": 108020,
+          "expanded_interval_ms": [
+            11062.224747,
+            11062.22603
+          ]
+        },
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "tid": 108020,
+          "expanded_interval_ms": [
+            11085.277077,
+            11085.420311
+          ]
+        },
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "tid": 108020,
+          "expanded_interval_ms": [
+            11085.497691,
+            11085.602519
+          ]
+        },
+        {
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1440
+          ],
+          "tid": 108020,
+          "expanded_interval_ms": [
+            11085.760586,
+            11092.80376
+          ]
+        },
+        {
+          "api": "vkAcquireNextImageKHR",
+          "result": 0,
+          "call": 1,
+          "tid": 108020,
+          "expanded_interval_ms": [
+            11096.184192,
+            11096.187672
+          ]
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 1,
+          "tid": 108075,
+          "expanded_interval_ms": [
+            11351.945938,
+            11352.019249
+          ]
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 2,
+          "tid": 108075,
+          "expanded_interval_ms": [
+            11377.141676,
+            11377.22007
+          ]
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 3,
+          "tid": 108075,
+          "expanded_interval_ms": [
+            11406.185923,
+            11407.238534
+          ]
+        }
+      ],
+      "initial_cap_extent": [
+        3440,
+        1403
+      ],
+      "creation_extents": [
+        [
+          3440,
+          1403
+        ],
+        [
+          3440,
+          1440
+        ]
+      ],
+      "first_creation_expanded_interval_ms": [
+        1.805475,
+        51.655937
+      ],
+      "final_state": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1440
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1440
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1440
+        ],
+        "render_window_handle": 1
+      },
+      "focus_events": [
+        {
+          "event": "FocusIn",
+          "relative_ms": -16.651945,
+          "mode": 0,
+          "detail": 3
+        },
+        {
+          "event": "FocusOut",
+          "relative_ms": 2555.344612,
+          "mode": 0,
+          "detail": 3
+        }
+      ],
+      "cleanup": {
+        "historical_pid": 108020,
+        "historical_start_ticks": 1110292,
+        "termination": "Process already absent before cleanup; no termination signal sent",
+        "exit_cause": "not_established",
+        "video_matches_prelaunch": true,
+        "video_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "arm_present": false,
+        "mono_ns": 11439099143919
+      },
+      "private_evidence_sha256": {
+        "native.jsonl": "8797b72da393692893b3bb56628ab7ffa8e69e47ee0c9e6a8c6cc78e61953280",
+        "prelaunch.json": "c065aa868aa84f3258c46bafe1ffa3e2684d7962f09d4e2acef9b654f0ac207e",
+        "video-prelaunch.txt": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "startup-evidence.json": "86af7f923c0b36f4e2f61d55b76ed7bdfbaa3627f743e6e920cde05d375d5d80",
+        "user-report.json": "517f89df75b32c151180f7db0defea86eabebfdd5d42030a404a662230b68eb4",
+        "cleanup.json": "92db3bcf2a50f1dc5ca4b809cc3de98d690afc1cdf448e59fd74b3dc6fc7fe28"
+      }
+    },
+    "band_free": {
+      "historical_process": {
+        "pid": 112592,
+        "start_ticks": 1144721
+      },
+      "user_classification": {
+        "source": "user_reply",
+        "home_outside_queue_and_match": true,
+        "observation": "home_without_black_band",
+        "user_kept_focus_through_capture": true,
+        "healthy_click_alignment": "not_independently_measured",
+        "record_mono_ns": 11655624815776
+      },
+      "preflight": {
+        "preflight": "pass",
+        "x11_screen_pixels": [
+          3440,
+          1440
+        ],
+        "game_launched": false
+      },
+      "steam_build_id": "27304778",
+      "installed_modules_sha256": {
+        "libengine2.so": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+        "librendersystemvulkan.so": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+        "libSDL3.so.0": "089fc104ca00863107be1f97a26781b8d80ec5c64c63aa0772b569b91d29c2fd",
+        "libinputsystem.so": "15a8c0e8e86d14cfd0a6647a13f4d9f4dab94a3929583074d88fd17a3c99f2fb"
+      },
+      "probe_sha256": {
+        "SDL": "6fe8ab4ee50697d16e3ae09a4b7fba2e8222fa3947e3be9d5276fed2eb193f93",
+        "Vulkan": "ae615544da3eaa19c7c1edffae2306bef47bce14e5755b28b062660185aa8916"
+      },
+      "video_prelaunch_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+      "steam_options_sha256": "be130ce4d4f3c19dc684173e8ad8325531f434414520d587566155a6253677f9",
+      "native_source_sha256": "e237b9087fcea9907a79d5e1a2394ce55048fd814c1c3e98592a44f99c929e9d",
+      "bound_before_first_caps_ms": -1.626705,
+      "create_observed_before_caps_ms": -40.849766,
+      "candidate_select_interval_before_caps_ms": [
+        -40.839372,
+        -40.809253
+      ],
+      "prebinding_drops": 0,
+      "clock_offsets_same": true,
+      "native_event_count": 33,
+      "native_geometry_events": [
+        {
+          "event": "CreateNotify",
+          "relative_ms": -40.849766,
+          "event_geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": -37.243674,
+          "event_geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": -37.234731,
+          "event_geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": -25.151763,
+          "event_geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": -25.146984,
+          "event_geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": 7.155837,
+          "event_geometry": [
+            25,
+            62,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": 29.152544,
+          "event_geometry": [
+            25,
+            62,
+            3440,
+            1403,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": 56.394406,
+          "event_geometry": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": 64.138526,
+          "event_geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        }
+      ],
+      "native_snapshots": [
+        {
+          "query_group_interval_ms": [
+            -1.361195,
+            4.465843
+          ],
+          "client_geometry_root": [
+            0,
+            69,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": false,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            7.697381,
+            26.301085
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            29.290116,
+            30.544603
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            38.257595,
+            53.473231
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            56.436592,
+            57.660465
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            57.943639,
+            59.743184
+          ],
+          "client_geometry_root": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            64.259113,
+            65.970672
+          ],
+          "client_geometry_root": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        }
+      ],
+      "first_1403_group_interval_ms": [
+        7.697381,
+        26.301085
+      ],
+      "first_restored_1440_group_interval_ms": [
+        57.943639,
+        59.743184
+      ],
+      "vulkan_timeline": [
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "tid": 112592,
+          "expanded_interval_ms": [
+            0.0,
+            0.141994
+          ]
+        },
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "tid": 112592,
+          "expanded_interval_ms": [
+            0.299694,
+            0.403592
+          ]
+        },
+        {
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1440
+          ],
+          "tid": 112592,
+          "expanded_interval_ms": [
+            0.494722,
+            55.852897
+          ]
+        },
+        {
+          "api": "vkAcquireNextImageKHR",
+          "result": 0,
+          "call": 1,
+          "tid": 112592,
+          "expanded_interval_ms": [
+            58.434945,
+            58.440277
+          ]
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 1,
+          "tid": 112649,
+          "expanded_interval_ms": [
+            612.257977,
+            612.435886
+          ]
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 2,
+          "tid": 112649,
+          "expanded_interval_ms": [
+            10795.246395,
+            10801.971898
+          ]
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 3,
+          "tid": 112649,
+          "expanded_interval_ms": [
+            10917.968137,
+            10918.081859
+          ]
+        }
+      ],
+      "initial_cap_extent": [
+        3440,
+        1440
+      ],
+      "creation_extents": [
+        [
+          3440,
+          1440
+        ]
+      ],
+      "first_creation_expanded_interval_ms": [
+        0.494722,
+        55.852897
+      ],
+      "final_state": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1440
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1440
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1440
+        ],
+        "render_window_handle": 1
+      },
+      "focus_events": [
+        {
+          "event": "FocusIn",
+          "relative_ms": 7.31468,
+          "mode": 0,
+          "detail": 3
+        }
+      ],
+      "cleanup": {
+        "pid": 112592,
+        "start_ticks": 1144721,
+        "termination": "SIGTERM",
+        "video_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "video_matches_prelaunch": true,
+        "arm_present": false
+      },
+      "private_evidence_sha256": {
+        "native.jsonl": "ebe36da38e5b12e5cba46140a3a9ba3fa607c8f5ae1b77eef7122d856b9599e7",
+        "prelaunch.json": "f765e093c78107d3f2beab7beb283623e67c3b3fb50b4c7373ab6008c8535051",
+        "video-prelaunch.txt": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "startup-evidence.json": "c06ed53ddbd2f4620034bb50ee303bda1f4d3d822411b3240ccd7e4ebd087012",
+        "user-report.json": "234b8f255ef782797f3261f313bd3e6e20de8e9f51ba21ef6089817b55822b9d",
+        "cleanup.json": "6c29963c6c3b6c7b816b997a7acbbe6d0f14607fb11ee4833d71898b288c6446"
+      }
+    },
+    "band": {
+      "historical_process": {
+        "pid": 114171,
+        "start_ticks": 1166207
+      },
+      "user_classification": {
+        "source": "user_reply",
+        "home_outside_queue_and_match": true,
+        "observation": "home_with_black_band",
+        "user_kept_focus_through_capture": true,
+        "associated_misaligned_clicks": true,
+        "input_association_source": "Standing user confirmation: band occurrence implies misaligned clicks",
+        "click_displacement": "not_measured",
+        "record_mono_ns": 24107503937143
+      },
+      "preflight": {
+        "preflight": "pass",
+        "x11_screen_pixels": [
+          3440,
+          1440
+        ],
+        "game_launched": false
+      },
+      "steam_build_id": "27304778",
+      "installed_modules_sha256": {
+        "libengine2.so": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+        "librendersystemvulkan.so": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+        "libSDL3.so.0": "089fc104ca00863107be1f97a26781b8d80ec5c64c63aa0772b569b91d29c2fd",
+        "libinputsystem.so": "15a8c0e8e86d14cfd0a6647a13f4d9f4dab94a3929583074d88fd17a3c99f2fb"
+      },
+      "probe_sha256": {
+        "SDL": "6fe8ab4ee50697d16e3ae09a4b7fba2e8222fa3947e3be9d5276fed2eb193f93",
+        "Vulkan": "ae615544da3eaa19c7c1edffae2306bef47bce14e5755b28b062660185aa8916"
+      },
+      "video_prelaunch_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+      "steam_options_sha256": "be130ce4d4f3c19dc684173e8ad8325531f434414520d587566155a6253677f9",
+      "native_source_sha256": "e237b9087fcea9907a79d5e1a2394ce55048fd814c1c3e98592a44f99c929e9d",
+      "bound_before_first_caps_ms": -18.155286,
+      "create_observed_before_caps_ms": -38.724486,
+      "candidate_select_interval_before_caps_ms": [
+        -38.697871,
+        -38.570548
+      ],
+      "prebinding_drops": 0,
+      "clock_offsets_same": true,
+      "native_event_count": 29,
+      "native_geometry_events": [
+        {
+          "event": "CreateNotify",
+          "relative_ms": -38.724486,
+          "event_geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": -34.853561,
+          "event_geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": -34.840502,
+          "event_geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": 1.785809,
+          "event_geometry": [
+            25,
+            62,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": 2.10839,
+          "event_geometry": [
+            25,
+            62,
+            3440,
+            1403,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": 25.194082,
+          "event_geometry": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "synthetic": false
+        },
+        {
+          "event": "ConfigureNotify",
+          "relative_ms": 42.002978,
+          "event_geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "synthetic": false
+        }
+      ],
+      "native_snapshots": [
+        {
+          "query_group_interval_ms": [
+            -17.914719,
+            0.482139
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            2.233068,
+            3.12931
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            7.125193,
+            25.084977
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            25.253635,
+            26.502838
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            37,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            30.240135,
+            41.498615
+          ],
+          "client_geometry_root": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        },
+        {
+          "query_group_interval_ms": [
+            42.080916,
+            42.831466
+          ],
+          "client_geometry_root": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "frame_extents": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "fullscreen_property": true,
+          "active_target": true,
+          "managed": true,
+          "map_state": 2,
+          "parent_is_root": false,
+          "query_group_not_atomic": true
+        }
+      ],
+      "first_1403_group_interval_ms": [
+        -17.914719,
+        0.482139
+      ],
+      "first_restored_1440_group_interval_ms": [
+        42.080916,
+        42.831466
+      ],
+      "vulkan_timeline": [
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "tid": 114171,
+          "expanded_interval_ms": [
+            0.0,
+            0.258546
+          ]
+        },
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "tid": 114171,
+          "expanded_interval_ms": [
+            0.34896,
+            0.475442
+          ]
+        },
+        {
+          "api": "vkCreateSwapchainKHR",
+          "result": 0,
+          "extent": [
+            3440,
+            1403
+          ],
+          "tid": 114171,
+          "expanded_interval_ms": [
+            1.902349,
+            49.923321
+          ]
+        },
+        {
+          "api": "vkAcquireNextImageKHR",
+          "result": 0,
+          "call": 1,
+          "tid": 114171,
+          "expanded_interval_ms": [
+            51.818086,
+            51.821826
+          ]
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "result": 0,
+          "call": 1,
+          "tid": 114226,
+          "expanded_interval_ms": [
+            529.560681,
+            529.7116
+          ]
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "result": 1000001003,
+          "call": 2,
+          "tid": 114226,
+          "expanded_interval_ms": [
+            8014.937569,
+            8015.054905
+          ]
+        }
+      ],
+      "initial_cap_extent": [
+        3440,
+        1403
+      ],
+      "creation_extents": [
+        [
+          3440,
+          1403
+        ]
+      ],
+      "first_creation_expanded_interval_ms": [
+        1.902349,
+        49.923321
+      ],
+      "final_state": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1403
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1403
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1403
+        ],
+        "render_window_handle": 1
+      },
+      "focus_events": [
+        {
+          "event": "FocusIn",
+          "relative_ms": 1.917068,
+          "mode": 0,
+          "detail": 3
+        }
+      ],
+      "cleanup": {
+        "pid": 114171,
+        "start_ticks": 1166207,
+        "termination": "Already absent before cleanup; no signal sent",
+        "video_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "video_matches_prelaunch": true,
+        "arm_present": false
+      },
+      "private_evidence_sha256": {
+        "native.jsonl": "c063ddeafc29968c5d2291cd27b6d296dfd352f84f28261631d62e2cec9f12ae",
+        "prelaunch.json": "8e5bacf3a4ee92df23acce68a146e575e21bb6c634d9f07182c8a86c7f353382",
+        "video-prelaunch.txt": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "startup-evidence.json": "9c2670c66fccc24e01d325e84736f3e1f2ddb49b3899fddf1fb655d6e3de6e81",
+        "user-report.json": "2571be02252bd1db70e2bb2b9caf0e82d269d4e7eae57774e935a91244157c59",
+        "cleanup.json": "4a4fb4b58b4b71c8fd33829ce3980651c8662d7bf51346f9f16c39d85d39cd8d"
+      }
+    }
+  },
+  "calibration": {
+    "owned_unmapped_windows": "pass",
+    "baseline_state_unchanged": true,
+    "prebinding_resize": "pass",
+    "subscription_after_reparent": "pass",
+    "synthetic_configure_distinguished": "pass",
+    "other_connection_queue_and_mask_preserved": "pass",
+    "no_binding_deadline": "pass",
+    "negative_and_overflow_scenarios_not_fully_calibrated": true,
+    "source_sha256": {
+      "native_watch.py": "e237b9087fcea9907a79d5e1a2394ce55048fd814c1c3e98592a44f99c929e9d",
+      "native_check.py": "9f0472057deaae1d8592344982f9cfdc4bb14a2ed5a4bb40dba9ff8298e9d7b3",
+      "native_round.py": "e03a8e17e617c96d1c6dc1aafb1f5633c0b9bdc942478a951cdf463ca13f0f23"
+    },
+    "existing_unit_suite": {
+      "passed": 51,
+      "duration_seconds": 2.37
+    },
+    "calibration_native_log_sha256": "539b92f463999172e53e054f111ae5b5ea9dfa7e0cbc66b12c3074c7ac211ab8",
+    "calibration_deadline_log_sha256": "67760914b59e100591210f9c9ffd8801cf5eed84d815ce865a1152fef1b473d8",
+    "later_unattended_checks": "2026-12-11-p3-unattended-results.json",
+    "strict_pid_property_typing": "unmet: owned fixture accepted WINDOW/32 for _NET_WM_PID instead of required CARDINAL/32; no shared helper behavior was changed",
+    "negative_and_overflow_scope": "Later owned-window checks covered preexisting window, ambiguity, reused start, rapid destruction and candidate overflow; their limits and the failing strict-typing case remain in the unattended report."
+  },
+  "limits": [
+    "X11 snapshots bracket a group of non-atomic queries, not each XGetGeometry call.",
+    "Native event timestamps are local dequeue times; PropertyNotify server time remains a separate clock.",
+    "Vulkan [begin_ns,mono_ns] is an expanded interval including logging delay, not exact callback return.",
+    "Root-create to target-selection gap is explicitly possible; no claim of complete initial native coverage.",
+    "External X11 subscriptions/queries add work and can perturb startup timing; unchanged Vulkan probe does not mean an uninstrumented startup.",
+    "No internal renderer caller/retention branch or final component attribution was captured.",
+    "Input displacement and independent healthy click alignment were not measured.",
+    "These outcome-selected diagnostic runs do not estimate prevalence or workaround efficacy.",
+    "Shared X11 verifier accepts incorrect _NET_WM_PID property type; strict binding protocol is not satisfied. See later unattended fixture.",
+    "WM_CLASS matching is case-insensitive and exact class fields were not recorded; no nested-client reconciliation, candidate expiration/per-window quota, WM self-reference/name validation or ancestor-geometry history was established.",
+    "The P3 runner froze engine/renderer/SDL/InputSystem fingerprints, not a client-module fingerprint; it did not trace or reopen the resolution UI."
+  ],
+  "publication": "local_only",
+  "classification_detail": {
+    "observed": "Both focus-confirmed runs had a native 1440-to-1403-to-1440 transition; only the band run retained initial effective 1403.",
+    "timing_discriminator": "First 1403 native query group is [7.697381,26.301085] ms after first legacy WSI start in the control, versus [-17.914719,0.482139] ms in the band case. The latter overlaps that WSI interval.",
+    "stronger_bound": "In the band case, the 1403 X11 query group ended before the first swapchain creation began. The 1440 restoration query ended before the post-dispatch creation log stamp, within the expanded creation interval; the exact return time is unknown.",
+    "not_established": "Exact native geometry at the initial WSI query, which caller retained 1403, and which component is responsible.",
+    "next_discriminating_test": "First fix and calibrate strict X11 property/identity validation and individual XGetGeometry timing bounds; address or explicitly mark discovery/coverage gaps before another admitted startup. Trace the executed native-update/retention branch separately, recording debugger timing effects.",
+    "classification_update": "The later user reply confirmed home with band and maintained focus for P3-C. This supersedes the visually-unclassified status in the earlier unattended report; no fourth opening was made."
+  },
+  "final_cleanup": {
+    "game_debugger_observer_processes_remaining": false,
+    "arm_token_present": false,
+    "configuration_restoration_needed": false,
+    "steam_launch_options_changed": false,
+    "temporary_insecure_preserved": true
+  },
+  "related_reports": [
+    "2026-12-11-p3-native-protocol.md",
+    "2026-12-11-p3-unattended.md",
+    "2026-12-11-p3-native-timing.md"
+  ]
+}

@@ -1,0 +1,730 @@
+{
+  "date": "2026-12-11",
+  "timezone": "America/Sao_Paulo",
+  "scope": "manual_P1_P2_paired_selector_source_and_branch",
+  "status": "P1_and_P2_observed_for_path_B_flags_2_in_this_pair",
+  "root_cause_confirmed": false,
+  "game_openings": 2,
+  "maximum_round_openings": 4,
+  "stopped_on_first_band_case": true,
+  "fullscreen_cycles": 0,
+  "apply_operations": 0,
+  "radio_changes": 0,
+  "agent_ui_inputs": 0,
+  "cases": {
+    "native": {
+      "historical_process": {
+        "pid": 59171,
+        "start_ticks": 501156
+      },
+      "invocation": "B1",
+      "same_tid_panel_and_cached_frame_verified": true,
+      "source_modules_sha256": {
+        "client": "703ef35d9aa2b977d8c70d7d561000fe2d1c68c207b698e902665d74a0ef1e16",
+        "engine": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+        "renderer": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11"
+      },
+      "startup_modules_sha256": {
+        "libSDL3.so.0": "089fc104ca00863107be1f97a26781b8d80ec5c64c63aa0772b569b91d29c2fd",
+        "libinputsystem.so": "15a8c0e8e86d14cfd0a6647a13f4d9f4dab94a3929583074d88fd17a3c99f2fb",
+        "libengine2.so": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+        "librendersystemvulkan.so": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11"
+      },
+      "probe_sha256": {
+        "SDL": "6fe8ab4ee50697d16e3ae09a4b7fba2e8222fa3947e3be9d5276fed2eb193f93",
+        "Vulkan": "ae615544da3eaa19c7c1edffae2306bef47bce14e5755b28b062660185aa8916"
+      },
+      "preflight": {
+        "preflight": "pass",
+        "x11_screen_pixels": [
+          3440,
+          1440
+        ],
+        "game_launched": false
+      },
+      "steam_build_id_recorded_prelaunch": null,
+      "video_full_prelaunch_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+      "selected_saved_settings": {
+        "setting.defaultres": "3440",
+        "setting.defaultresheight": "1440",
+        "setting.fullscreen": "0",
+        "setting.coop_fullscreen": "1",
+        "setting.nowindowborder": "1",
+        "setting.monitor_index": "0",
+        "setting.aspectratiomode": "3",
+        "setting.useadvanced": "1",
+        "setting.r_fullscreen_gamma": "2.2"
+      },
+      "steam_options_sha256": "be130ce4d4f3c19dc684173e8ad8325531f434414520d587566155a6253677f9",
+      "configuration_snapshot_synchronous": true,
+      "user_baseline": {
+        "observation": "home_without_black_band",
+        "home_outside_queue_and_match": true,
+        "associated_misaligned_clicks": null,
+        "click_alignment_independently_measured": false
+      },
+      "user_final_radio": "UseNativeResolution",
+      "startup": {
+        "seconds_after_first_creation": 30,
+        "debugger": false,
+        "startup_gate": false,
+        "agent_display_intervention": false,
+        "creation_extents": [
+          [
+            3440,
+            1403
+          ],
+          [
+            3440,
+            1440
+          ]
+        ],
+        "timeline": [
+          {
+            "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+            "result": 0,
+            "current": [
+              3440,
+              1403
+            ],
+            "tid": 59171,
+            "relative_ms": -45.85539
+          },
+          {
+            "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+            "result": 0,
+            "current": [
+              3440,
+              1403
+            ],
+            "tid": 59171,
+            "relative_ms": -45.636049
+          },
+          {
+            "api": "vkCreateSwapchainKHR",
+            "result": 0,
+            "extent": [
+              3440,
+              1403
+            ],
+            "tid": 59171,
+            "relative_ms": 0.0,
+            "swapchain": "S1",
+            "old_swapchain": "none"
+          },
+          {
+            "api": "vkAcquireNextImageKHR",
+            "result": 0,
+            "call": 1,
+            "tid": 59171,
+            "relative_ms": 1.976393,
+            "swapchain": "S1"
+          },
+          {
+            "api": "vkQueuePresentKHR",
+            "result": -1000001004,
+            "call": 1,
+            "tid": 59227,
+            "relative_ms": 860.99665,
+            "swapchain": "S1"
+          },
+          {
+            "api": "vkAcquireNextImageKHR",
+            "result": -1000001004,
+            "call": 3,
+            "tid": 59171,
+            "relative_ms": 11297.088598,
+            "swapchain": "S1"
+          },
+          {
+            "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+            "result": 0,
+            "current": [
+              3440,
+              1440
+            ],
+            "tid": 59171,
+            "relative_ms": 11320.687463
+          },
+          {
+            "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+            "result": 0,
+            "current": [
+              3440,
+              1440
+            ],
+            "tid": 59171,
+            "relative_ms": 11321.04935
+          },
+          {
+            "api": "vkCreateSwapchainKHR",
+            "result": 0,
+            "extent": [
+              3440,
+              1440
+            ],
+            "tid": 59171,
+            "relative_ms": 11327.086561,
+            "swapchain": "S2",
+            "old_swapchain": "S1"
+          },
+          {
+            "api": "vkAcquireNextImageKHR",
+            "result": 0,
+            "call": 1,
+            "tid": 59171,
+            "relative_ms": 11331.224533,
+            "swapchain": "S2"
+          },
+          {
+            "api": "vkQueuePresentKHR",
+            "result": 0,
+            "call": 1,
+            "tid": 59227,
+            "relative_ms": 11566.125958,
+            "swapchain": "S2"
+          },
+          {
+            "api": "vkQueuePresentKHR",
+            "result": 1000001003,
+            "call": 2,
+            "tid": 59227,
+            "relative_ms": 11593.786642,
+            "swapchain": "S2"
+          },
+          {
+            "api": "vkQueuePresentKHR",
+            "result": 0,
+            "call": 3,
+            "tid": 59227,
+            "relative_ms": 11621.802241,
+            "swapchain": "S2"
+          }
+        ],
+        "state_at_30s": {
+          "engine_event_size_pair": [
+            3440,
+            1440
+          ],
+          "engine_selected_size_pair": [
+            3440,
+            1440
+          ],
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "requested_flag_byte": 2,
+          "effective_descriptor_size": [
+            3440,
+            1440
+          ],
+          "effective_flag_byte": 2,
+          "swapchain_member_present": true,
+          "stored_surface_extent": [
+            3440,
+            1440
+          ],
+          "render_window_handle": 1
+        }
+      },
+      "selector": {
+        "events": [
+          {
+            "event": "pending_return",
+            "path": "B",
+            "client_offset": "0x81e95e2",
+            "tid": 59171,
+            "relative_to_pending_return_ms": 0.0,
+            "pending_active": 0,
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1440
+            ],
+            "flags": 2,
+            "source": "pending",
+            "returned_size": null
+          },
+          {
+            "event": "current_return",
+            "path": "B",
+            "client_offset": "0x81e95f7",
+            "tid": 59171,
+            "relative_to_pending_return_ms": 2.704091,
+            "pending_active": 0,
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1440
+            ],
+            "flags": 2,
+            "source": "effective_renderer",
+            "returned_size": [
+              3440,
+              1440
+            ]
+          },
+          {
+            "event": "desktop_return_2",
+            "path": "B",
+            "client_offset": "0x81e9b75",
+            "tid": 59171,
+            "relative_to_pending_return_ms": 5.270348,
+            "pending_active": 0,
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1440
+            ],
+            "flags": 2,
+            "source": "effective_renderer",
+            "desktop_size": [
+              3440,
+              1440
+            ],
+            "loaded_descriptor_size": [
+              3440,
+              1440
+            ]
+          },
+          {
+            "event": "native_call",
+            "path": "B",
+            "client_offset": "0x81e98b5",
+            "tid": 59171,
+            "relative_to_pending_return_ms": 8.846942,
+            "pending_active": 0,
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1440
+            ],
+            "flags": 2,
+            "source": "effective_renderer",
+            "selection": "native",
+            "selection_argument": 1,
+            "selection_boolean": 1,
+            "radio_method_client_offset": "0x8f19720",
+            "stop_is_before_selection_call": true
+          }
+        ],
+        "mapped_code_guard_bytes": 256,
+        "read_bytes": 878,
+        "deadline_seconds": 120,
+        "deadline_expired": false,
+        "selection_call_observed": true,
+        "inferior_calls": 0,
+        "inferior_data_writes": 0,
+        "detached": true,
+        "attachment_after_first_creation_ms": 65837.52673
+      },
+      "state_after_panel": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1440
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1440
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1440
+        ],
+        "render_window_handle": 1
+      },
+      "cleanup": {
+        "pid": 59171,
+        "start_ticks": 501156,
+        "tracer_pid_before_close": 0,
+        "restored_code_bytes": 192,
+        "termination": "SIGTERM",
+        "video_prelaunch_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "video_after_close_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "video_matches_prelaunch": true,
+        "arm_present": false,
+        "mono_ns": 5202402978839
+      },
+      "private_evidence_sha256": {
+        "prelaunch.json": "474ae569d0d26d285be5af702426f070f3c705f19d0e0cb84715c604652f8ec7",
+        "video-prelaunch.txt": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "user-baseline.json": "e07e6556f999b4f10643e6ce54c46fec5a2b8c0231ba9d80e691449bd4e2a560",
+        "user-panel.json": "df6207076153baca0c484e4927976f3b7406c9f85d0c2c03eba989d9edbb20ad",
+        "selector.jsonl": "b87c2e5e8673a8b9c1eb4e34385303ff6ccc327d00b0057e03a41cc95b794cb7",
+        "selector-gdb.txt": "fb49c7cd6ad0ff0415828f98a3957d2c5fa033bbeaf3a89aa68bf4c315eee860",
+        "frozen-before-close.json": "cfff30e894d816c3a03f96789868cf357b973cb4cdce48ca99e42df3eba40e28",
+        "cleanup.json": "21702a11e4b1e08ef911337ff5cbfbf4d7abae700de8f70b3c156ac5a400abe9",
+        "light-startup-evidence.json": "443a61f2844150475b181293c998be2c4728ba47396174378f1ecb5fd34d586d"
+      }
+    },
+    "custom": {
+      "historical_process": {
+        "pid": 61107,
+        "start_ticks": 525014
+      },
+      "invocation": "B1",
+      "same_tid_panel_and_cached_frame_verified": true,
+      "source_modules_sha256": {
+        "client": "703ef35d9aa2b977d8c70d7d561000fe2d1c68c207b698e902665d74a0ef1e16",
+        "engine": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+        "renderer": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11"
+      },
+      "startup_modules_sha256": {
+        "libSDL3.so.0": "089fc104ca00863107be1f97a26781b8d80ec5c64c63aa0772b569b91d29c2fd",
+        "libinputsystem.so": "15a8c0e8e86d14cfd0a6647a13f4d9f4dab94a3929583074d88fd17a3c99f2fb",
+        "libengine2.so": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+        "librendersystemvulkan.so": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11"
+      },
+      "probe_sha256": {
+        "SDL": "6fe8ab4ee50697d16e3ae09a4b7fba2e8222fa3947e3be9d5276fed2eb193f93",
+        "Vulkan": "ae615544da3eaa19c7c1edffae2306bef47bce14e5755b28b062660185aa8916"
+      },
+      "preflight": {
+        "preflight": "pass",
+        "x11_screen_pixels": [
+          3440,
+          1440
+        ],
+        "game_launched": false
+      },
+      "steam_build_id_recorded_prelaunch": "27304778",
+      "video_full_prelaunch_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+      "selected_saved_settings": {
+        "setting.defaultres": "3440",
+        "setting.defaultresheight": "1440",
+        "setting.fullscreen": "0",
+        "setting.coop_fullscreen": "1",
+        "setting.nowindowborder": "1",
+        "setting.monitor_index": "0",
+        "setting.aspectratiomode": "3",
+        "setting.useadvanced": "1",
+        "setting.r_fullscreen_gamma": "2.2"
+      },
+      "steam_options_sha256": "be130ce4d4f3c19dc684173e8ad8325531f434414520d587566155a6253677f9",
+      "configuration_snapshot_synchronous": true,
+      "user_baseline": {
+        "observation": "home_with_black_band",
+        "home_outside_queue_and_match": true,
+        "associated_misaligned_clicks": true,
+        "click_alignment_independently_measured": false
+      },
+      "user_final_radio": "UseCustomResolution",
+      "startup": {
+        "seconds_after_first_creation": 30,
+        "debugger": false,
+        "startup_gate": false,
+        "agent_display_intervention": false,
+        "creation_extents": [
+          [
+            3440,
+            1403
+          ]
+        ],
+        "timeline": [
+          {
+            "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+            "result": 0,
+            "current": [
+              3440,
+              1403
+            ],
+            "tid": 61107,
+            "relative_ms": -47.326744
+          },
+          {
+            "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+            "result": 0,
+            "current": [
+              3440,
+              1403
+            ],
+            "tid": 61107,
+            "relative_ms": -47.06005
+          },
+          {
+            "api": "vkCreateSwapchainKHR",
+            "result": 0,
+            "extent": [
+              3440,
+              1403
+            ],
+            "tid": 61107,
+            "relative_ms": 0.0,
+            "swapchain": "S1",
+            "old_swapchain": "none"
+          },
+          {
+            "api": "vkAcquireNextImageKHR",
+            "result": 0,
+            "call": 1,
+            "tid": 61107,
+            "relative_ms": 1.945827,
+            "swapchain": "S1"
+          },
+          {
+            "api": "vkQueuePresentKHR",
+            "result": 0,
+            "call": 1,
+            "tid": 61153,
+            "relative_ms": 835.509223,
+            "swapchain": "S1"
+          },
+          {
+            "api": "vkQueuePresentKHR",
+            "result": 1000001003,
+            "call": 2,
+            "tid": 61153,
+            "relative_ms": 10780.518638,
+            "swapchain": "S1"
+          }
+        ],
+        "state_at_30s": {
+          "engine_event_size_pair": [
+            3440,
+            1440
+          ],
+          "engine_selected_size_pair": [
+            3440,
+            1403
+          ],
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "requested_flag_byte": 2,
+          "effective_descriptor_size": [
+            3440,
+            1403
+          ],
+          "effective_flag_byte": 2,
+          "swapchain_member_present": true,
+          "stored_surface_extent": [
+            3440,
+            1403
+          ],
+          "render_window_handle": 1
+        }
+      },
+      "selector": {
+        "events": [
+          {
+            "event": "pending_return",
+            "path": "B",
+            "client_offset": "0x81e95e2",
+            "tid": 61107,
+            "relative_to_pending_return_ms": 0.0,
+            "pending_active": 0,
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1403
+            ],
+            "flags": 2,
+            "source": "pending",
+            "returned_size": null
+          },
+          {
+            "event": "current_return",
+            "path": "B",
+            "client_offset": "0x81e95f7",
+            "tid": 61107,
+            "relative_to_pending_return_ms": 2.195051,
+            "pending_active": 0,
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1403
+            ],
+            "flags": 2,
+            "source": "effective_renderer",
+            "returned_size": [
+              3440,
+              1403
+            ]
+          },
+          {
+            "event": "desktop_return_2",
+            "path": "B",
+            "client_offset": "0x81e9b75",
+            "tid": 61107,
+            "relative_to_pending_return_ms": 4.333481,
+            "pending_active": 0,
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1403
+            ],
+            "flags": 2,
+            "source": "effective_renderer",
+            "desktop_size": [
+              3440,
+              1440
+            ],
+            "loaded_descriptor_size": [
+              3440,
+              1403
+            ]
+          },
+          {
+            "event": "custom_call",
+            "path": "B",
+            "client_offset": "0x81e99bf",
+            "tid": 61107,
+            "relative_to_pending_return_ms": 7.283759,
+            "pending_active": 0,
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1403
+            ],
+            "flags": 2,
+            "source": "effective_renderer",
+            "selection": "custom",
+            "selection_argument": 1,
+            "selection_boolean": 0,
+            "radio_method_client_offset": "0x8f19720",
+            "stop_is_before_selection_call": true
+          }
+        ],
+        "mapped_code_guard_bytes": 256,
+        "read_bytes": 878,
+        "deadline_seconds": 120,
+        "deadline_expired": false,
+        "selection_call_observed": true,
+        "inferior_calls": 0,
+        "inferior_data_writes": 0,
+        "detached": true,
+        "attachment_after_first_creation_ms": 65668.974526
+      },
+      "state_after_panel": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1403
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1403
+        ],
+        "effective_flag_byte": 2,
+        "swapchain_member_present": true,
+        "stored_surface_extent": [
+          3440,
+          1403
+        ],
+        "render_window_handle": 1
+      },
+      "cleanup": {
+        "pid": 61107,
+        "start_ticks": 525014,
+        "tracer_pid_before_close": 0,
+        "restored_code_bytes": 192,
+        "termination": "SIGTERM",
+        "video_prelaunch_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "video_after_close_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "video_matches_prelaunch": true,
+        "arm_present": false,
+        "mono_ns": 5433398674354
+      },
+      "private_evidence_sha256": {
+        "prelaunch.json": "b80182c637a8faa14849d104b4311af172dc2e520af82f18d5629eab07c9b5e7",
+        "video-prelaunch.txt": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+        "user-baseline.json": "0e5801bec232fdf864b2afe734c54c7760c95c08a5cc0379f79a10c775febbf4",
+        "user-panel.json": "eb8f3d05f4c093414900a0d965a4181d786c93850168d716055ec0760fabc5b3",
+        "selector.jsonl": "cb3c48de5245fb159b72aa2a26731538ea099b4da76f38a75261fa61a4acba5c",
+        "selector-gdb.txt": "e04f0414cbd8e8c3f07497ad5cedb87ad8e0e328ad7c36104861ada2054d5ed3",
+        "frozen-before-close.json": "40d31d1c74600903a8c4a4cb4523ac210114ee572ca8701b4289414aab6d5ca9",
+        "cleanup.json": "9b6fe84049aacb5477b952c76fd8eb1623aa4b8cd12f30e7d83e2b8a7797ec58",
+        "light-startup-evidence.json": "b428ad5d619ffb93bc780fab3ff731ffaa55dc38a9421a50cd1fdec2c33cdf31"
+      }
+    }
+  },
+  "limits": [
+    "Both cases executed path B with descriptor flag byte 2; other implementation/modes remain unobserved.",
+    "Selection breakpoint is before SetSelected; final appearance is separately confirmed by the user.",
+    "The panel traces occur after startup size divergence/replacement; no full startup causal ordering or origin of 1403 is proven.",
+    "The API startup windows had no debugger/gate/agent display action; exact user focus/alt-tab chronology was not separately timed.",
+    "First case Steam build ID was not independently recorded immediately before its launch; pinned module hashes and full video/options comparisons bind this pair.",
+    "No click displacement or independently measured healthy input alignment is claimed.",
+    "Two selected diagnostic openings do not estimate prevalence or workaround efficacy."
+  ],
+  "next_stage": "P3_native_surface_WM_and_WSI_timing",
+  "publication": "local_only",
+  "comparison": {
+    "full_prelaunch_video_equal": true,
+    "source_module_hashes_equal": true,
+    "startup_module_hashes_equal": true,
+    "probe_hashes_equal": true,
+    "steam_launch_options_equal": true,
+    "pending_inactive_in_both": true,
+    "actual_path_B_in_both": true,
+    "descriptor_flags_2_in_both": true,
+    "native_source_size": [
+      3440,
+      1440
+    ],
+    "custom_source_size": [
+      3440,
+      1403
+    ],
+    "desktop_size_both": [
+      3440,
+      1440
+    ],
+    "user_confirmed_post_selection_appearance_in_both": true,
+    "interpretation": "In these two panel invocations the radio reflects the current effective renderer/desktop comparison; it does not use a staged descriptor or establish the original cause of the size divergence."
+  },
+  "final_check": {
+    "processes": [],
+    "arm_token_present": false,
+    "video_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+    "code_bytes_restored_per_opening": 192,
+    "termination_both": "SIGTERM",
+    "snapshots_preserved_privately": true
+  },
+  "observer_source_sha256": "65bc4dffede431fe32abbb8e87657cfc37fd9e419f662a866cc315fe6b520205"
+}

@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-11",
+  "scope": "probe-only strict identity and individual X11 query calibration; no game launch",
+  "schema": "native_queries_v2",
+  "source_sha256": {
+    "native_watch.py": "60cee91312fd9d8483d5fb3fba7942668824e456e8a280ea00f1e441009bc7df",
+    "native_check.py": "ae03912e0619c15124e9bd63ea3b1adc2b22bcb22f48fd3cdeafcd623575b086",
+    "native_round.py": "50c36da715fc6fd6667b1d152b8669dc6dfe0656fdcc813fe9ad79b849b1b342"
+  },
+  "unchanged_shared_workaround_sha256": "414aff8833a571359b6c53dc60204e781a04993f4aef398f225320de6bab30c6",
+  "red_regression": {
+    "command": "python3 experiments/sdl_trace/native_check.py",
+    "pre_fix_exit": 1,
+    "message": "Strict identity accepted _NET_WM_PID WINDOW/32"
+  },
+  "checks": {
+    "native_calibration": "pass",
+    "binding_values_and_process_race": "pass",
+    "pid_type_format_count_refused": "pass",
+    "class_type_and_exact_pair_refused": "pass",
+    "identity_checked_before_and_after_properties": "pass",
+    "individual_intervals_success_and_error": "pass",
+    "parent_disagreement_labeled": "pass",
+    "invalid_candidate_not_persisted_then_corrected_binding": "pass",
+    "existing_delay_resize_reparent_synthetic_deadline": "pass",
+    "existing_unit_suite": {
+      "tests": 51,
+      "failures": 0,
+      "errors": 0
+    }
+  },
+  "negative_cases": [
+    {
+      "case": "preexisting_window",
+      "pass": true,
+      "collector_exit": 2,
+      "prebinding_drops": 0,
+      "meaning": "Expected acceptance/refusal only; no completeness claim"
+    },
+    {
+      "case": "ambiguous_windows",
+      "pass": true,
+      "collector_exit": 2,
+      "prebinding_drops": null,
+      "meaning": "Expected acceptance/refusal only; no completeness claim"
+    },
+    {
+      "case": "reused_start",
+      "pass": true,
+      "collector_exit": 2,
+      "prebinding_drops": null,
+      "meaning": "Expected acceptance/refusal only; no completeness claim"
+    },
+    {
+      "case": "rapid_destroy",
+      "pass": true,
+      "collector_exit": 0,
+      "prebinding_drops": 0,
+      "meaning": "Expected acceptance/refusal only; no completeness claim"
+    },
+    {
+      "case": "candidate_overflow",
+      "pass": true,
+      "collector_exit": 2,
+      "prebinding_drops": 2,
+      "meaning": "Expected acceptance/refusal only; no completeness claim"
+    }
+  ],
+  "query_sample": {
+    "successful_queries": 29,
+    "api_names": [
+      "XGetGeometry",
+      "XGetInputFocus",
+      "XGetWindowAttributes",
+      "XGetWindowProperty",
+      "XInternAtom",
+      "XQueryTree",
+      "XTranslateCoordinates"
+    ],
+    "intervals_us": [
+      {
+        "api": "XGetWindowProperty",
+        "property": "_NET_WM_PID",
+        "begin_us": 0.0,
+        "end_us": 38.922
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "_LDF_RECOVERY_POC_TOKEN",
+        "begin_us": 44.374,
+        "end_us": 75.794
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "WM_CLASS",
+        "begin_us": 78.215,
+        "end_us": 108.057
+      },
+      {
+        "api": "XQueryTree",
+        "begin_us": 149.231,
+        "end_us": 183.786
+      },
+      {
+        "api": "XGetGeometry",
+        "begin_us": 185.448,
+        "end_us": 216.332
+      },
+      {
+        "api": "XTranslateCoordinates",
+        "begin_us": 217.711,
+        "end_us": 248.515
+      },
+      {
+        "api": "XGetWindowAttributes",
+        "begin_us": 249.493,
+        "end_us": 281.416
+      },
+      {
+        "api": "XInternAtom",
+        "begin_us": 283.998,
+        "end_us": 309.405
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "_NET_CLIENT_LIST",
+        "begin_us": 311.221,
+        "end_us": 346.126
+      },
+      {
+        "api": "XInternAtom",
+        "begin_us": 348.614,
+        "end_us": 373.156
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "_NET_SUPPORTING_WM_CHECK",
+        "begin_us": 374.588,
+        "end_us": 407.022
+      },
+      {
+        "api": "XInternAtom",
+        "begin_us": 410.372,
+        "end_us": 434.373
+      },
+      {
+        "api": "XInternAtom",
+        "begin_us": 435.519,
+        "end_us": 458.494
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "_NET_WM_STATE",
+        "begin_us": 459.641,
+        "end_us": 487.933
+      },
+      {
+        "api": "XInternAtom",
+        "begin_us": 489.852,
+        "end_us": 515.562
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "_NET_FRAME_EXTENTS",
+        "begin_us": 516.854,
+        "end_us": 544.789
+      },
+      {
+        "api": "XInternAtom",
+        "begin_us": 546.409,
+        "end_us": 569.453
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "_NET_WM_DESKTOP",
+        "begin_us": 570.745,
+        "end_us": 598.26
+      },
+      {
+        "api": "XInternAtom",
+        "begin_us": 599.731,
+        "end_us": 623.11
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "WM_STATE",
+        "begin_us": 624.352,
+        "end_us": 651.577
+      },
+      {
+        "api": "XGetInputFocus",
+        "begin_us": 653.423,
+        "end_us": 679.422
+      },
+      {
+        "api": "XInternAtom",
+        "begin_us": 681.266,
+        "end_us": 736.887
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "_NET_ACTIVE_WINDOW",
+        "begin_us": 738.497,
+        "end_us": 789.53
+      },
+      {
+        "api": "XInternAtom",
+        "begin_us": 791.41,
+        "end_us": 829.127
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "_NET_CURRENT_DESKTOP",
+        "begin_us": 830.376,
+        "end_us": 863.109
+      },
+      {
+        "api": "XQueryTree",
+        "begin_us": 865.298,
+        "end_us": 894.706
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "_NET_WM_PID",
+        "begin_us": 960.958,
+        "end_us": 1014.345
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "_LDF_RECOVERY_POC_TOKEN",
+        "begin_us": 1019.982,
+        "end_us": 1051.68
+      },
+      {
+        "api": "XGetWindowProperty",
+        "property": "WM_CLASS",
+        "begin_us": 1053.984,
+        "end_us": 1084.457
+      }
+    ],
+    "error_query": {
+      "api": "XGetGeometry",
+      "ok": false,
+      "duration_us": 179.707
+    },
+    "parent_checks_disagreed_in_controlled_reparent": true,
+    "observer_snapshot_rows": 3
+  },
+  "coverage_gaps": [
+    "creation_to_subscription_race",
+    "nested_client_discovery",
+    "candidate_expiration_and_per_window_quota",
+    "validated_wm_identity",
+    "ancestor_geometry_history"
+  ],
+  "limits": [
+    "Fixtures do not reproduce or fix the Dota defect.",
+    "The Dota exact class pair is an admission policy; it was not newly observed in a game.",
+    "Each interval includes decoding and XSync error checking; it is not an exact X server occurrence timestamp.",
+    "Parent checks can disagree; agreeing endpoints do not exclude intermediate parent changes.",
+    "The convenience geometry array remains non-atomic; use individual query results and intervals for timing.",
+    "External deadlines remain required for blocked Xlib; no new hard-timeout implementation or overhead guarantee.",
+    "The changed native_round.py was inspected/parsed but not executed against Dota.",
+    "No new WSI/GDB/SDL calibration was needed because those sources and binaries were not changed."
+  ],
+  "private_evidence_sha256": {
+    "binding-guards.json": "8f35b807d494f3cd2be24cbe9a038490782db50f7a4b69d6b3fe94a71c670ccc",
+    "strict-queries.json": "0f4a1b38c81f7b8d819cc82fcf7c478b0c234650f7b5851f5d567ca7151b409f",
+    "parent-change-queries.json": "2afdf220ec7cecd77b732521b146c961a1e4f9d3545f53eb2e77da7be8dcb5d1",
+    "query-error.json": "da93c050f7327074046aa5881d393d71eb421250eca1f765ad71e5d706f45f27",
+    "identity-retry.jsonl": "2386c72fcb427388d8c8f7f6ff5c58eb1eb8a6930fd8e47b155690a36b43cb6a",
+    "identity-retry-binding.json": "16bc17384ba228c6a40a9dc7ef177b27996f269aad93a6ad6dc957a8408741ee",
+    "deadline.jsonl": "0e621d58ebdbd5bfd80f18258d4156fa45772f369c3e4b6ccf9325bbe8f8a72b",
+    "baseline/binding.json": "7b8286e25ad43034f95b50ebbd19122cbf84bf67aed0d874894c152385f13b8c",
+    "observed/native.jsonl": "37af65b341dd14d541d19c3b173b79e19507a1c3ba48cc4e5cc8beaa631421e5",
+    "observed/binding.json": "66059604dab684677581e85dc8ae4c862000ec2203ff38bd2fcd411c77a120a5"
+  },
+  "negative_fixture_sha256": "8b7910ce112721a0b9883e206ff0b895be9a97d8966c7285e6ad8c2dac140cca",
+  "final_audit": {
+    "date": "2026-12-11",
+    "arm_present": false,
+    "video_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+    "video_matches_catalogued_p3": true,
+    "game_launches": 0,
+    "game_attaches": 0,
+    "game_signals": 0,
+    "steam_or_game_configuration_writes": 0,
+    "matching_process_count": 0
+  }
+}

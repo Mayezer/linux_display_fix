@@ -1,5 +1,13 @@
 # Recovery experiments
 
+## SDL event-delivery investigation
+
+The separate [temporary SDL probe](sdl_trace/README.md) traces selected window
+events at an event watch and at the app's event-consumer return. Its calibration
+and three valid instrumented game captures are recorded in the
+[delivery investigation](../docs/research/2026-12-09-sdl-event-delivery.md).
+It performs no fullscreen correction and is not the normal Steam launcher.
+
 ## Single startup-cycle trial
 
 `startup_cycle.py` is a throwaway experiment requested on 2026-12-08. With Dota

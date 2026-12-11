@@ -1,5 +1,36 @@
 # Temporary SDL and Vulkan startup probes
 
+## P3 external native observer
+
+`native_watch.py` now uses schema `native_queries_v2`: probe-local strict
+property types/counts, exact case-sensitive instance/class pair, process checks
+around identity reads, and individual query intervals including errors. Read
+the [current calibration and limits](../../docs/research/2026-12-11-native-query-calibration.md),
+[classified P3 evidence](../../docs/research/2026-12-11-p3-native-timing.md) and
+[proposed protocol](../../docs/research/2026-12-11-p3-native-protocol.md).
+Snapshots include `queries`; use each query's result and interval for timing.
+The convenience geometry array and whole snapshot remain non-atomic.
+`parent_checks_disagree` labels different enclosing parent reads; agreeing
+endpoints do not exclude an intermediate change. Query ends include decoding
+and XSync error checking, not an exact server timestamp.
+
+The collector explicitly reports `early_coverage_complete=false` and its
+remaining discovery/WM gaps. Its expected game class pair is `dota2`/`dota2`;
+a different pair must be refused/reviewed rather than matched loosely. The
+controller was used in [P3-D](../../docs/research/2026-12-11-native-decision-live.md).
+The [matched P3-E control](../../docs/research/2026-12-11-native-control-pair.md)
+recovered 1403→1440 before the debugger with the same recorded configuration/probes.
+`native_round.py` launches Dota, checks the schema/individual query coverage and leaves its
+identified diagnostic process open for a user report. Follow fresh FSD admission
+before use; the older P3 captures keep their original validation/timing limits.
+
+`python3 experiments/sdl_trace/native_check.py` exercises only owned, unmapped
+X11 windows and refuses an existing game. It includes strict identity refusals,
+process races, individual query/error intervals, controlled parent disagreement,
+invalid-to-valid binding, and the earlier resize/reparent/synthetic/deadline cases.
+It does not reproduce or classify the Dota defect. Run with an external timeout;
+an in-process deadline cannot bound a blocked Xlib call.
+
 ## Resolution selector observer (2026-12-10)
 
 Before another unattended game launch, run `python3 experiments/sdl_trace/selector_preflight.py`
@@ -283,6 +314,62 @@ state before normal use. Do not reuse PIDs or offsets after a binary change.
 The [2026-12-10 handoff report](../../docs/research/2026-12-10-source2-thread-handoff.md)
 records the executed transfer and the separate negative startup series.
 
+## Short native-decision profile
+
+The [prepared decision profile and limits](../../docs/research/2026-12-11-native-decision-preparation.md)
+extend `internal_trace.gdb.py` with `profile=native_decision`. Calibrate it with:
+
+```sh
+python3 experiments/sdl_trace/decision_check.py
+```
+
+This command uses only owned C packet/marker fixtures. Normal/deadline cases
+check branch/caller linking, unchanged output and post-detach code checksum;
+the wrong-target case checks refusal before attach. It does not validate game
+register layouts or reproduce Dota's defect. `internal_check.py` separately
+checks the original handoff profile, which remains the default.
+
+For a fresh admitted **gate-free** diagnostic game, freeze startup evidence and
+classification first. Build a private config with freshly measured fields:
+
+```text
+{
+  "mode": "source2",
+  "profile": "native_decision",
+  "pid": <fresh admitted diagnostic PID>,
+  "start_ticks": <fresh start ticks>,
+  "x11_window": <fresh strict native-window admission XID>,
+  "module": "/absolute/game/bin/linuxsteamrt64/librendersystemvulkan.so",
+  "engine_module": "/absolute/game/bin/linuxsteamrt64/libengine2.so",
+  "seconds": 10,
+  "log": "/absolute/private/trial/decision.jsonl"
+}
+```
+
+The directory/config must be private; the log must not exist. Load with
+`LDF_INTERNAL_CONFIG` and the same GDB source command as the handoff observer.
+Use an external supervisor as well as its internal timer. Record the attach/setup
+interval separately, and verify the monotonic domain before joining native/WSI
+logs. The timer starts after setup; no new global hard-timeout guarantee is supplied.
+
+The profile requires diagnostic `-insecure` and a private SDL-log binding,
+checks PID/start/comm before attach, pins engine/renderer hashes and mapped code,
+and associates primary handle 1 with the supplied XID. It observes seven temporary
+software sites and stops after one native epilogue entry or its limits. There
+are no hardware watchpoints or inferior calls/data writes. Branch records are
+before the conditional jump; pre-call records need the entered update/caller
+before claiming an update. `native_epilogue` is before leave/ret, and init entry
+does not prove successful replacement. Missing/unlinked sites remain inconclusive.
+
+The context and local retention decoder were live-observed once in
+[P3-D](../../docs/research/2026-12-11-native-decision-live.md) and
+[P3-E](../../docs/research/2026-12-11-native-control-pair.md); other new-profile
+caller routes remain fixture-only. Do not use `internal_watch.py` or arm
+its startup gate for this profile. Both live cases took the same flags-2 branch,
+with different effective sizes; the branch is not a validated defect detector.
+Follow FSD admission, original-byte/TracerPid
+verification and cleanup; do not Apply, change flags or cycle fullscreen here.
+
 ## Pinned read-only renderer sampler
 
 `read_render_state.py` archives the sampler used by the reports, previously
@@ -305,3 +392,127 @@ with repository/home paths derived from its new location. Its archival change
 was checked offline against the used script; it did not add another game test.
 The [session checkpoint](../../docs/research/2026-12-09-session-checkpoint.md)
 lists the next investigation target and restoration boundaries.
+
+## Bounded resolution-selector observer
+
+`selector_trace.gdb.py` observes two pinned client population paths: pending
+getter return, current getter return, desktop-query returns and intended
+native/custom selection calls. Its current client pin and remapped sites are
+documented in the [2026-12-11 retry](../../docs/research/2026-12-11-selector-retry.md).
+A changed client requires a new map, rather than replacing only its hash.
+The later [manual P1/P2 pair](../../docs/research/2026-12-11-selector-p1-pair.md)
+captured effective-descriptor sourcing and native/custom selection in path B
+with flags 2; the user confirmed final appearance after each detach.
+
+Before any game launch, follow [FSD admission](../../FSD.md#5-admissão-e-encerramento-de-qualquer-teste-ao-vivo):
+
+```sh
+python3 experiments/sdl_trace/selector_preflight.py
+python3 experiments/sdl_trace/selector_check.py
+```
+
+Run preflight in the actual desktop context; require positive screen dimensions.
+The second command runs normal/deadline checks against an owned fixture and
+never launches Dota. It validates logging/lifecycle and fixture scenarios,
+not vendor register layouts or an executed game selection. Freeze the complete
+video file immediately before launch and keep the game at home outside queue
+and match, without Apply, radio changes or a fullscreen cycle.
+
+For an admitted diagnostic process, create a private configuration file with
+these fields. The angle-bracket values below are placeholders requiring fresh
+inspection, not historical process identities:
+
+```text
+{
+  "mode": "source2",
+  "pid": <fresh diagnostic PID>,
+  "start_ticks": <fresh /proc/PID/stat start ticks>,
+  "seconds": 120,
+  "log": "/absolute/private/trial/selector.jsonl",
+  "modules": {
+    "client": "/absolute/dota/game/dota/bin/linuxsteamrt64/libclient.so",
+    "engine": "/absolute/dota/game/bin/linuxsteamrt64/libengine2.so",
+    "renderer": "/absolute/dota/game/bin/linuxsteamrt64/librendersystemvulkan.so"
+  }
+}
+```
+
+Keep the directory mode 0700 and configuration mode 0600; the log must not
+already exist. The observer creates its log mode 0600. Bind the target through
+fresh inspection and verify its diagnostic arguments before attachment:
+
+```sh
+LDF_SELECTOR_CONFIG="/absolute/private/trial/selector-config.json" \
+  gdb -q -nx -batch -ex "source experiments/sdl_trace/selector_trace.gdb.py"
+```
+
+Wait for `ready` before opening the Video panel. Software breakpoints temporarily
+alter mapped instructions and debugger stops affect timing. The observer makes
+no inferior calls or intended game-data writes; it stops at its deadline or
+the first selection call, removes breakpoints and detaches. The selection
+stop is **before** the call, not proof of its return or final appearance.
+Descriptor pointers are retained by thread/frame/panel because `r12` is later
+reused for a control. Attach-time context alone does not identify the UI source.
+
+Record navigation/focus separately. XTest accepting a movement request did not
+establish actual movement in the latest attempt; verify coordinates and focus
+before any button, or use manual panel opening. Zero executed sites means an
+inconclusive capture. Before closing only the identified diagnostic process,
+freeze evidence, verify TracerPid=0 and original breakpoint-site bytes, and
+complete FSD cleanup. The [latest checkpoint](../../docs/research/2026-12-11-session-checkpoint.md)
+records the remaining boundary and temporary Steam options.
+
+## External native observer for P3
+
+`native_watch.py` is a separate X11 observer with its own connection. It selects
+root notifications before launch, subscribes to newly created candidates, and
+retains bounded event metadata in RAM until PID/start/SDL-log/window binding.
+Only the bound target and allowlisted root records are persisted. It sends no
+game input, WM request or fullscreen cycle. Its source and the controller below
+are experimental; the [classified P3 report](../../docs/research/2026-12-11-p3-native-timing.md)
+records their actual coverage, calibration and timing limits.
+
+Calibration uses owned, unmapped windows, without launching the game:
+
+```sh
+python3 experiments/sdl_trace/native_check.py
+```
+
+It covers baseline preservation, delayed identification/prebinding resize,
+subscription through reparenting, synthetic ConfigureNotify distinction,
+another connection's event queue/mask, and a no-binding deadline. The later
+[unattended checks](../../docs/research/2026-12-11-p3-unattended.md) add negative
+cases and expose a failing strict `_NET_WM_PID` type check. Passing the basic
+fixture does not establish the whole [proposed protocol](../../docs/research/2026-12-11-p3-native-protocol.md).
+
+**Before another live P3 run**, fix/calibrate strict property/identity validation
+and individual native-query brackets, and address or explicitly record the
+remaining discovery/coverage gaps. The following is the historical controller
+invocation used for the classified captures, not admission of its current
+unrevised source for another startup:
+
+```sh
+timeout 115s python3 experiments/sdl_trace/native_round.py
+```
+
+The controller performs positive-screen preflight, refuses an existing game or
+arm token, checks pinned modules/probes and requires the existing `run.py --vulkan`
+Steam prefix without the correction wrapper. After native readiness it freezes
+a full private video snapshot immediately before launching. It captures about
+30 seconds after initial swapchain creation with unchanged SDL/Vulkan probes,
+then takes a guarded renderer sample and stops the native observer. It changes
+no Steam option. Keep the diagnostic game focused on the home screen outside
+queue/match until capture finishes; record the user's visual verdict separately.
+
+It **leaves the identified game open**. The caller must freeze evidence, record
+the verdict and finish FSD cleanup using a freshly rechecked PID/start tuple.
+The external timeout bounds the controller, not the game's lifetime. Error paths
+save the admitted identity privately and clean up the observer; they do not
+authorize closing any other game.
+
+Snapshot bounds currently cover groups of queries, not individual `XGetGeometry`
+calls; fields are not atomic. Event stamps are dequeue observations. Vulkan
+intervals include post-dispatch logging delay. The creation/subscription gap and
+incomplete strict property validation prevent claims of complete early coverage
+or exact native geometry at the first WSI query. P3 classification is complete
+for the saved cases; P3's causal exit criterion remains unmet.

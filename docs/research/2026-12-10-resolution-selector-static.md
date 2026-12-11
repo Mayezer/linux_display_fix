@@ -4,6 +4,10 @@ Date: 2026-12-10, America/Sao_Paulo. Status: offline vendor-binary data-flow
 map completed; the UI branches were not observed executing in a game.
 [Selected addresses, guards and predictions](2026-12-10-resolution-selector-static-results.json).
 
+Later live evidence: the [2026-12-11 manual pair](2026-12-11-selector-p1-pair.md)
+observed current-descriptor sourcing and native/custom selection in path B,
+with a remapped client. The older offsets and static scope below are retained.
+
 ## Finding
 
 Two matching client implementations populate the resolution controls from a

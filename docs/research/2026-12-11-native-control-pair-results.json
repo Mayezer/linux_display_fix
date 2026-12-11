@@ -1,0 +1,700 @@
+{
+  "date": "2026-12-11",
+  "scope": "matched-probe comparison P3-D band versus P3-E band-free; one new opening",
+  "control_series": {
+    "maximum_openings_declared": 3,
+    "actual_openings": 1,
+    "stop_reason": "first user-confirmed band-free control"
+  },
+  "reference": {
+    "case": "P3-D",
+    "results_file": "2026-12-11-native-decision-live-results.json",
+    "results_sha256": "914b35195b117132db78b0664ccae10e9e28ab85e60fa22e9cfb53eea8cb73f3"
+  },
+  "matched_recorded_conditions": {
+    "prelaunch_complete_video": true,
+    "actual_steam_option_strings": true,
+    "engine_renderer_sdl_inputsystem_hashes": true,
+    "steam_build": true,
+    "sdl_vulkan_probe_binaries": true,
+    "native_observer_source": true,
+    "internal_observer_source": true,
+    "same_boot_and_clock_offsets": true,
+    "user_maintained_focus_during_first_30_seconds_both_cases": true,
+    "client_hash": true
+  },
+  "case_E": {
+    "classification": {
+      "home_outside_queue_and_match": true,
+      "band_present": false,
+      "focus_maintained_during_startup": true,
+      "source": "user reply",
+      "healthy_click_alignment": "not independently measured",
+      "resolution_panel_opened": false
+    },
+    "prelaunch": {
+      "steam_build_id": "27304778",
+      "video_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+      "installed_sha256": {
+        "libengine2.so": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+        "librendersystemvulkan.so": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+        "libSDL3.so.0": "089fc104ca00863107be1f97a26781b8d80ec5c64c63aa0772b569b91d29c2fd",
+        "libinputsystem.so": "15a8c0e8e86d14cfd0a6647a13f4d9f4dab94a3929583074d88fd17a3c99f2fb"
+      },
+      "probe_sha256": {
+        "SDL": "6fe8ab4ee50697d16e3ae09a4b7fba2e8222fa3947e3be9d5276fed2eb193f93",
+        "Vulkan": "ae615544da3eaa19c7c1edffae2306bef47bce14e5755b28b062660185aa8916"
+      },
+      "native_schema": "native_queries_v2",
+      "x11_screen_pixels": [
+        3440,
+        1440
+      ],
+      "client_sha256": "703ef35d9aa2b977d8c70d7d561000fe2d1c68c207b698e902665d74a0ef1e16"
+    },
+    "baseline": {
+      "reference": "first legacy capabilities dispatch begin = 0 ms",
+      "debugger": false,
+      "gate": false,
+      "agent_display_requests": 0,
+      "cutoff_seconds_after_first_creation_log": 30.238206468,
+      "first_geometry_query": {
+        "begin_ms": -39.6288,
+        "end_ms": -39.59146,
+        "geometry_parent_relative": [
+          0,
+          32,
+          3440,
+          1440,
+          0
+        ]
+      },
+      "first_1403_geometry_query": {
+        "begin_ms": 0.779157,
+        "end_ms": 1.031998,
+        "geometry_parent_relative": [
+          25,
+          62,
+          3440,
+          1403,
+          0
+        ]
+      },
+      "first_restored_1440_query": {
+        "begin_ms": 52.259602,
+        "end_ms": 52.29707,
+        "geometry_parent_relative": [
+          0,
+          0,
+          3440,
+          1440,
+          0
+        ]
+      },
+      "geometry_events": [
+        {
+          "type": "CreateNotify",
+          "observed_ms": -45.818183,
+          "geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "send_event": false
+        },
+        {
+          "type": "ConfigureNotify",
+          "observed_ms": -29.230846,
+          "geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "send_event": false
+        },
+        {
+          "type": "ConfigureNotify",
+          "observed_ms": -29.122303,
+          "geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "send_event": false
+        },
+        {
+          "type": "ConfigureNotify",
+          "observed_ms": -28.973831,
+          "geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "send_event": false
+        },
+        {
+          "type": "ConfigureNotify",
+          "observed_ms": -28.957247,
+          "geometry": [
+            0,
+            32,
+            3440,
+            1440,
+            0
+          ],
+          "send_event": false
+        },
+        {
+          "type": "ConfigureNotify",
+          "observed_ms": -0.598396,
+          "geometry": [
+            25,
+            62,
+            3440,
+            1440,
+            0
+          ],
+          "send_event": false
+        },
+        {
+          "type": "ConfigureNotify",
+          "observed_ms": -0.405419,
+          "geometry": [
+            25,
+            62,
+            3440,
+            1403,
+            0
+          ],
+          "send_event": false
+        },
+        {
+          "type": "ConfigureNotify",
+          "observed_ms": 49.560035,
+          "geometry": [
+            0,
+            37,
+            3440,
+            1403,
+            0
+          ],
+          "send_event": false
+        },
+        {
+          "type": "ConfigureNotify",
+          "observed_ms": 55.395681,
+          "geometry": [
+            0,
+            0,
+            3440,
+            1440,
+            0
+          ],
+          "send_event": false
+        }
+      ],
+      "wsi": [
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "begin_ms": 0.0,
+          "post_dispatch_log_ms": 0.519172,
+          "tid_role": "main",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "begin_ms": 0.616058,
+          "post_dispatch_log_ms": 1.05679,
+          "tid_role": "main",
+          "result": 0,
+          "current": [
+            3440,
+            1403
+          ],
+          "min": [
+            3440,
+            1403
+          ],
+          "max": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "api": "vkCreateSwapchainKHR",
+          "begin_ms": 1.176893,
+          "post_dispatch_log_ms": 52.916236,
+          "tid_role": "main",
+          "result": 0,
+          "extent": [
+            3440,
+            1403
+          ]
+        },
+        {
+          "api": "vkAcquireNextImageKHR",
+          "begin_ms": 54.898282,
+          "post_dispatch_log_ms": 54.902505,
+          "tid_role": "main",
+          "result": 0
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "begin_ms": 568.63144,
+          "post_dispatch_log_ms": 568.80077,
+          "tid_role": "other",
+          "result": -1000001004
+        },
+        {
+          "api": "vkAcquireNextImageKHR",
+          "begin_ms": 8483.789436,
+          "post_dispatch_log_ms": 8483.790551,
+          "tid_role": "main",
+          "result": -1000001004
+        },
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilitiesKHR",
+          "begin_ms": 8510.50619,
+          "post_dispatch_log_ms": 8510.615339,
+          "tid_role": "main",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "min": [
+            3440,
+            1440
+          ],
+          "max": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "api": "vkGetPhysicalDeviceSurfaceCapabilities2KHR",
+          "begin_ms": 8510.714941,
+          "post_dispatch_log_ms": 8510.8043,
+          "tid_role": "main",
+          "result": 0,
+          "current": [
+            3440,
+            1440
+          ],
+          "min": [
+            3440,
+            1440
+          ],
+          "max": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "api": "vkCreateSwapchainKHR",
+          "begin_ms": 8510.891293,
+          "post_dispatch_log_ms": 8536.575615,
+          "tid_role": "main",
+          "result": 0,
+          "extent": [
+            3440,
+            1440
+          ]
+        },
+        {
+          "api": "vkAcquireNextImageKHR",
+          "begin_ms": 8549.606832,
+          "post_dispatch_log_ms": 8549.610664,
+          "tid_role": "main",
+          "result": 0
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "begin_ms": 8762.71828,
+          "post_dispatch_log_ms": 8762.85806,
+          "tid_role": "other",
+          "result": 0
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "begin_ms": 8771.72115,
+          "post_dispatch_log_ms": 8771.795816,
+          "tid_role": "other",
+          "result": 1000001003
+        },
+        {
+          "api": "vkQueuePresentKHR",
+          "begin_ms": 8780.876729,
+          "post_dispatch_log_ms": 8780.951241,
+          "tid_role": "other",
+          "result": 0
+        }
+      ],
+      "replacement_seconds_after_first_creation_log": 8.483659379,
+      "replacement_old_chain_link_verified": true,
+      "final_state": {
+        "engine_event_size_pair": [
+          3440,
+          1440
+        ],
+        "engine_selected_size_pair": [
+          3440,
+          1440
+        ],
+        "requested_size": [
+          3440,
+          1440
+        ],
+        "requested_flag_byte": 2,
+        "effective_descriptor_size": [
+          3440,
+          1440
+        ],
+        "effective_flag_byte": 2,
+        "stored_surface_extent": [
+          3440,
+          1440
+        ],
+        "swapchain_member_present": true
+      },
+      "coverage": {
+        "snapshot_groups": 155,
+        "individual_queries": 2793,
+        "query_errors": 0,
+        "prebinding_drops": 0,
+        "parent_check_disagreements": 0,
+        "focus_out_events": 0,
+        "early_coverage_complete": false,
+        "gaps": [
+          "creation_to_subscription_race",
+          "nested_client_discovery",
+          "candidate_expiration_and_per_window_quota",
+          "validated_wm_identity",
+          "ancestor_geometry_history"
+        ]
+      }
+    },
+    "decision": {
+      "external_begin_ms": 94880.728182,
+      "external_end_ms": 96023.318526,
+      "seconds_after_baseline_freeze": 64.589605478,
+      "external_elapsed_seconds": 1.142590344,
+      "events": [
+        {
+          "event": "native_dimensions",
+          "invocation": 1,
+          "native_size": [
+            3440,
+            1440
+          ],
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "effective_size": [
+            3440,
+            1440
+          ],
+          "requested_flags": 2,
+          "active_swapchain_present": true,
+          "pc_offset": "0x5a06b6",
+          "observed_ms": 95965.545376
+        },
+        {
+          "event": "native_flag_branch",
+          "invocation": 1,
+          "native_size": [
+            3440,
+            1440
+          ],
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "effective_size": [
+            3440,
+            1440
+          ],
+          "requested_flags": 2,
+          "active_swapchain_present": true,
+          "al": 2,
+          "zero_flag": false,
+          "low_flag_bits": 2,
+          "pc_offset": "0x5a074c",
+          "observed_ms": 95967.672799
+        },
+        {
+          "event": "native_epilogue",
+          "invocation": 1,
+          "native_size": [
+            3440,
+            1440
+          ],
+          "requested_size": [
+            3440,
+            1440
+          ],
+          "effective_size": [
+            3440,
+            1440
+          ],
+          "requested_flags": 2,
+          "active_swapchain_present": true,
+          "pc_offset": "0x5a0718",
+          "observed_ms": 95969.43052
+        }
+      ],
+      "common_update_entries_observed": 0,
+      "initialize_entries_observed": 0,
+      "recreate_entries_observed": 0,
+      "observer_read_bytes": 415,
+      "epilogues_observed": 1,
+      "deadline_expired": false,
+      "gdb_exit": 0,
+      "tracer_pid_after": 0,
+      "code_samples_verified": 15,
+      "original_code_bytes_verified": 240,
+      "effective_before": [
+        3440,
+        1440
+      ],
+      "effective_after": [
+        3440,
+        1440
+      ]
+    },
+    "lifecycle_counters": {
+      "scope": "entire process, not the frozen 30-second baseline",
+      "chain_statistics": [
+        {
+          "command": "vkAcquireNextImageKHR",
+          "reason": "replacement_created",
+          "calls": 3,
+          "non_success": 1,
+          "out_of_date": 1,
+          "suboptimal": 0,
+          "last_result": -1000001004,
+          "scope": "acquire",
+          "chain": "chain-1"
+        },
+        {
+          "command": "vkAcquireNextImage2KHR",
+          "reason": "replacement_created",
+          "calls": 0,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "scope": "acquire",
+          "chain": "chain-1"
+        },
+        {
+          "command": "vkQueuePresentKHR",
+          "reason": "replacement_created",
+          "calls": 1,
+          "non_success": 1,
+          "out_of_date": 1,
+          "suboptimal": 0,
+          "last_result": -1000001004,
+          "scope": "queue_aggregate",
+          "chain": "chain-1"
+        },
+        {
+          "command": "vkAcquireNextImageKHR",
+          "reason": "destroyed",
+          "calls": 3,
+          "non_success": 1,
+          "out_of_date": 1,
+          "suboptimal": 0,
+          "last_result": -1000001004,
+          "scope": "acquire",
+          "chain": "chain-1"
+        },
+        {
+          "command": "vkAcquireNextImage2KHR",
+          "reason": "destroyed",
+          "calls": 0,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "scope": "acquire",
+          "chain": "chain-1"
+        },
+        {
+          "command": "vkQueuePresentKHR",
+          "reason": "destroyed",
+          "calls": 1,
+          "non_success": 1,
+          "out_of_date": 1,
+          "suboptimal": 0,
+          "last_result": -1000001004,
+          "scope": "queue_aggregate",
+          "chain": "chain-1"
+        },
+        {
+          "command": "vkAcquireNextImageKHR",
+          "reason": "destroyed",
+          "calls": 9137,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "scope": "acquire",
+          "chain": "chain-2"
+        },
+        {
+          "command": "vkAcquireNextImage2KHR",
+          "reason": "destroyed",
+          "calls": 0,
+          "non_success": 0,
+          "out_of_date": 0,
+          "suboptimal": 0,
+          "last_result": 0,
+          "scope": "acquire",
+          "chain": "chain-2"
+        },
+        {
+          "command": "vkQueuePresentKHR",
+          "reason": "destroyed",
+          "calls": 9135,
+          "non_success": 2,
+          "out_of_date": 0,
+          "suboptimal": 2,
+          "last_result": 0,
+          "scope": "queue_aggregate",
+          "chain": "chain-2"
+        }
+      ],
+      "teardown_logged": true
+    },
+    "cleanup": {
+      "termination": "SIGTERM",
+      "process_absent": true,
+      "video_sha256_after_close": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+      "video_matches_immediate_prelaunch": true,
+      "steam_launch_options_unchanged": true,
+      "arm_present": false,
+      "configuration_restored": false
+    }
+  },
+  "comparison": {
+    "both_initial_capabilities_height": 1403,
+    "initial_swapchain_heights": {
+      "P3-D": [
+        1403
+      ],
+      "P3-E": [
+        1403,
+        1440
+      ]
+    },
+    "final_effective_heights": {
+      "P3-D": 1403,
+      "P3-E": 1440
+    },
+    "post_startup_native_and_requested_heights_both": 1440,
+    "post_startup_flags_both": 2,
+    "post_startup_branch_both": "low bits 2, ZF false, epilogue without update in one observed invocation",
+    "initial_1403_not_sufficient_for_retained_band": true,
+    "flag_branch_alone_not_defect_classifier": true,
+    "natural_recovery_caller_captured": false
+  },
+  "environment": {
+    "sample_phase": "before first control launch",
+    "kernel": "7.3.8-300.fc45.x86_64",
+    "desktop_packages": {
+      "exit": 0,
+      "output": "gnome-shell-51.1-1.fc45.x86_64\nmutter-51.1-1.fc45.x86_64\nxorg-x11-server-Xwayland-24.1.15-1.fc45.x86_64"
+    },
+    "gpu": {
+      "exit": 0,
+      "output": "NVIDIA GeForce RTX 5060, 620.85.02"
+    },
+    "build_ids": {
+      "libengine2.so": "a445a41ca1e45c4529ae71872fb403ffa8378414",
+      "librendersystemvulkan.so": "8047008f6f9f6fd5d971bdd758d1b06d9fd75bfe",
+      "libSDL3.so.0": "3dda44c6fcbf09c6d3824a2238c17d5eba885d27",
+      "libinputsystem.so": "e550e1ac9e531a85da7e16e2c2b2e7b909d92bd6"
+    },
+    "session": "wayland",
+    "desktop": "GNOME"
+  },
+  "source_sha256": {
+    "internal_trace.gdb.py": "2263b0ac1c53204e30c3007a024b2f3dab2f6b145672f51f44b75c57a3f64505",
+    "decision_check.py": "d5d7292fb229b593e7b71980d5c0aec6b1c18a09013f9378591af42125f0f1b0",
+    "decision_fixture.c": "57e13938e34205023fb7cca439e465ea7e63e94095e263d6405e670e95d023b5",
+    "internal_watch.py": "23c2ca4828dd4f6906678891493606b48439f1f9f8abb893c940b4ac937664f4",
+    "internal_fixture.c": "dbcdcee987c0d2131bb1c9c820dc116610340e5b5e75d168a0f163d210ce032e",
+    "internal_check.py": "f7dc9e33b864ab81f0bf20a1721ba6d0823e573d3db8b344364a9c578169187a",
+    "native_watch.py": "60cee91312fd9d8483d5fb3fba7942668824e456e8a280ea00f1e441009bc7df",
+    "native_round.py": "50c36da715fc6fd6667b1d152b8669dc6dfe0656fdcc813fe9ad79b849b1b342",
+    "vulkan_layer.c": "788165035b4d6c1042f9db4968c0a63397e08ba592ce7e49d45f0faa613c2bcd",
+    "trace.c": "82844c38f6b08da374e8af3415db95310556fd2dd87dcab6a373a73949d66cfb"
+  },
+  "limits": [
+    "Comparison matches recorded conditions; it is not randomized and does not freeze all external scheduling state.",
+    "X11 dequeue/query intervals and Vulkan post-dispatch log bounds are not atomic resize/callback timestamps.",
+    "WSI error/replacement sequence was captured, but the internal recovery caller was not observed during startup.",
+    "Debugger observations were after the separately frozen baselines; focus/actions in the intervening gaps were not independently timed.",
+    "One native invocation per case does not exclude other update callers or prove a global no-rebuild policy.",
+    "No root component attribution, numerical input-offset measurement, P4 intervention or permanent fix was established.",
+    "Historical workaround counts remain unchanged; the bounded series is not an efficacy/prevalence estimate."
+  ],
+  "final_audit": {
+    "matching_process_count": 0,
+    "arm_present": false,
+    "series_openings": 1,
+    "video_and_options_unchanged": true
+  },
+  "private_evidence_sha256": {
+    "P3-E/native-output.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "P3-E/native.jsonl": "b30f9ed050e56b0fb6963d9ccdcf50dd78a7fb44438dc383bc3bb04503319e8f",
+    "P3-E/video-prelaunch.txt": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+    "P3-E/prelaunch.json": "bd23362004fa67949bc017e32c5e654b70823e232113dac6e742277ee21eb0db",
+    "P3-E/binding.json": "4c3def767536f61c163f8eec577281a6d478c270d8cebb87c26efb192a0c5c03",
+    "P3-E/startup-evidence.json": "1f2bfa972e4337349624779cdfaffa536e03187ffe86b1bb1f509030cdc4bddc",
+    "P3-E/user-report.json": "14bc415ece5acb8df82977b05f62dcaf29c0b03fbcb1826a3f93e4b42ec3e88d",
+    "P3-E/decision_live.py": "961a155efd630214794c70ca65e8dce9a0314a2700f5195fa1baabbcfb50bb8a",
+    "P3-E/freeze_close.py": "d186d0d66fd50662f5730f3a75e8e70bfc2e86e8fd03dc39d4188549f13b9840",
+    "P3-E/decision-admission.json": "27bbb6c70af003beb75623cfb6451fe0a28bac8caf8147c1971da7cc3afe6a78",
+    "P3-E/render-before-decision.json": "18c7e177db60ad75feea3e32d10657a6fce6ee7b6c1197682169a2a682026296",
+    "P3-E/guards-before-decision.json": "d1c0048fd8abdc426a709c0d50050c3291fb0e8afd7af4783e94429d1ae967d6",
+    "P3-E/decision-config.json": "2d5ee4a1d2f97a4d929c0841157c7177353eaee76ca39cc4f37a6bd491a4c20c",
+    "P3-E/decision-gdb.txt": "720244eb1b7669864371a395a835ee0206e94e1bf087741bde964a06894e3426",
+    "P3-E/decision.jsonl": "cdb19f8b4ef8a7b087a7e075d3a99025a0378fbbf5a9d3ba912c718f41501dab",
+    "P3-E/guards-after-decision.json": "d1c0048fd8abdc426a709c0d50050c3291fb0e8afd7af4783e94429d1ae967d6",
+    "P3-E/render-after-decision.json": "5a73ad50b00faf48c06d23bf995f1bc62c3fec90ebf1e9e0799d338b6f761d52",
+    "P3-E/decision-result.json": "1e5261a3fde4257fd6fa3cb9c0fe4b4465e63324ef920f7690bfe9255ad7c40d",
+    "P3-E/video-before-close.txt": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+    "P3-E/post-decision-evidence.json": "41fc2ca9c1a848c52c5964965bce72b0e4fd76a2ee8079223ae841940c1e0b56",
+    "P3-E/video-after-close.txt": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+    "P3-E/cleanup.json": "f99b4b1537422a9796d3979eee7d9db73b8b0bb8327d16b75cfc6619eca5f089",
+    "series/series-admission.json": "6cbcc730d39a6c68d65abd307eb31f00876c345eb34c1f57391dff50eae2d963",
+    "series/decision-template.py": "961a155efd630214794c70ca65e8dce9a0314a2700f5195fa1baabbcfb50bb8a",
+    "series/cleanup-template.py": "d186d0d66fd50662f5730f3a75e8e70bfc2e86e8fd03dc39d4188549f13b9840",
+    "series/environment-before-series.json": "f14de1d37f803841d786c0910755ed0bc540d40897024e532fb18dab2363b0ca",
+    "series/attempt-1.json": "781b5a6eda38668c5830e53074ba63427ca8509b086946302bc94ce5c9cda30d",
+    "series/final-audit.json": "3fd951c63c86377768e9221a79074afefda16da924502cb68d8c9c406d90d009"
+  }
+}

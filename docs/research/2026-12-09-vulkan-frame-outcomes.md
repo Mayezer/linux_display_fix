@@ -5,6 +5,10 @@ controlled intervention completed; the responsible component and the original
 natural-recreation trigger remain unresolved.
 [Selected measurements](2026-12-09-vulkan-frame-results.json).
 
+Follow-up: the [2026-12-10 call-site and rebuild map](2026-12-10-source2-rebuild-path.md)
+binds the API returns to renderer call sites and maps the static worker-result
+handoff to recreation. Its new opening and intervention are a separate series.
+
 ## Result
 
 The new probe records changes in acquisition/presentation results and counts

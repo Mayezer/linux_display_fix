@@ -29,7 +29,7 @@ def main():
     subprocess.run(['gcc', '-std=c11', '-O2', '-Wall', '-Wextra', '-Werror',
                     '-shared', '-fPIC', '-I', str(run.HEADERS),
                     str(run.ROOT / 'vulkan_result_check.c'), '-o', str(fixture),
-                    '-pthread'], check=True)
+                    '-pthread', '-ldl'], check=True)
     trial = Path(tempfile.mkdtemp(prefix='frame-check-', dir=directory))
     log = trial / 'controlled.jsonl'
     command = [sys.executable, '-c',
@@ -37,8 +37,13 @@ def main():
     if runtime:
         sniper = Path.home() / '.local/share/Steam/steamapps/common/SteamLinuxRuntime_sniper/run'
         command = [str(sniper), '--', 'python3', *command[1:]]
-    invoke(command, dict(os.environ, LDF_VULKAN_TRACE_LOG=str(log)))
+    invoke(command, dict(os.environ, LDF_VULKAN_TRACE_LOG=str(log), LDF_VULKAN_TRACE_PATHS='1'))
     rows = records_at(log)
+    paths = [r for r in rows if r['api'] == 'call_path']
+    assert len(paths) == 19, len(paths)
+    assert all(r['caller_found'] and r['frames'][0]['module'] == fixture.name for r in paths)
+    assert all(r['frames'][0]['offset'] > 0 for r in paths)
+    rows = [r for r in rows if r['api'] != 'call_path']
     counts = {api: sum(r['api'] == api for r in rows) for api in {r['api'] for r in rows}}
     assert counts == {'vkCreateSwapchainKHR': 5, 'vkDestroySwapchainKHR': 4,
                       'vkAcquireNextImageKHR': 5, 'vkAcquireNextImage2KHR': 4,
@@ -66,10 +71,13 @@ def main():
     command = ['vkcube', '--wsi', 'xlib', '--c', '8', '--width', '160', '--height', '100', '--suppress_popups']
     invoke(command, dict(os.environ))
     gpu_log = trial / 'gpu.jsonl'
-    invoke(command, run.vulkan_environment(os.environ, manifests, gpu_log))
+    invoke(command, run.vulkan_environment(dict(os.environ, LDF_VULKAN_TRACE_PATHS='1'), manifests, gpu_log))
     rows = records_at(gpu_log)
     assert any(r.get('frame_results') == 'changes_and_counts_v1' for r in rows)
     assert not any(r.get('coverage') is False for r in rows)
+    paths = [r for r in rows if r['api'] == 'call_path']
+    assert paths and all(r['caller_found'] and r['frames'] for r in paths)
+    assert any('vkcube' in f['module'] for r in paths for f in r['frames'])
     stats = [r for r in rows if r['api'] == 'swapchain_stats' and r['reason'] == 'destroyed']
     acquired = sum(r['calls'] for r in stats if r['command'] in ('vkAcquireNextImageKHR', 'vkAcquireNextImage2KHR'))
     presented = sum(r['calls'] for r in stats if r['command'] == 'vkQueuePresentKHR')

@@ -17,18 +17,18 @@ import gdb
 CONFIG = json.loads(Path(os.environ['LDF_SELECTOR_CONFIG']).read_text())
 FIXTURE = CONFIG['mode'] == 'fixture'
 EXPECTED = {
-    'client': 'f3c578c4937b53dabd5c150303fabbdbdc68fa6f80cb32b3e1de45e3e8e035cc',
+    'client': '703ef35d9aa2b977d8c70d7d561000fe2d1c68c207b698e902665d74a0ef1e16',
     'engine': '34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5',
     'renderer': '5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11',
 }
 PATHS = {
-    'A': {'pending_return': 0x79427a2, 'current_return': 0x79427b7,
-          'desktop_return_1': 0x7942c98, 'desktop_return_2': 0x7942d35,
-          'native_call': 0x7942a75, 'custom_call': 0x7942b7f,
+    'A': {'pending_return': 0x79446a2, 'current_return': 0x79446b7,
+          'desktop_return_1': 0x7944b98, 'desktop_return_2': 0x7944c35,
+          'native_call': 0x7944975, 'custom_call': 0x7944a7f,
           'native_member': 0x4e0, 'custom_member': 0x4e8},
-    'B': {'pending_return': 0x81e7322, 'current_return': 0x81e7337,
-          'desktop_return_1': 0x81e7818, 'desktop_return_2': 0x81e78b5,
-          'native_call': 0x81e75f5, 'custom_call': 0x81e76ff,
+    'B': {'pending_return': 0x81e95e2, 'current_return': 0x81e95f7,
+          'desktop_return_1': 0x81e9ad8, 'desktop_return_2': 0x81e9b75,
+          'native_call': 0x81e98b5, 'custom_call': 0x81e99bf,
           'native_member': 0x268, 'custom_member': 0x270},
 }
 points, bases, files, segments = {}, {}, {}, {}
@@ -91,7 +91,7 @@ def disk(name, address, size):
 
 def context():
     engine, client, renderer = (bases[n] for n in ('engine', 'client', 'renderer'))
-    manager = pointer(client + 0xb082008)
+    manager = pointer(client + 0xb084da8)
     assert manager == engine + 0xa02200, 'service singleton mismatch'
     table = pointer(manager)
     assert table == engine + 0x9bf018, 'service vtable mismatch'

@@ -1,10 +1,18 @@
 # Temporary workaround status and roadmap
 
-Updated: 2026-12-09.
+Updated: 2026-12-11.
 
 The current deliverable is a Python startup workaround and an experimental
 prototype. Automatic Steam integration has been exercised locally. It is not
 the completed MVP and does not establish the cause of the display defect.
+
+The [2026-12-11 completed-work record](../research/2026-12-11-progress-summary.md)
+and [FSD](../../FSD.md) preserve the latest progress: manual selector source/branch,
+strict native timing observation, and a matched D/E comparison. Both current
+cases initially created 1403; only the band-free case replaced it with 1440
+after OUT_OF_DATE before debugger work. The same later native policy branch ran
+in both. The executed recovery caller and final component attribution remain
+open; these diagnostic cases do not change the historical workaround counts.
 
 ## Pending workstreams
 

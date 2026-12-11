@@ -1,0 +1,466 @@
+{
+  "date": "2026-12-11",
+  "scope": "offline preparation and owned-fixture calibration, no Dota launch/attach",
+  "profile": "native_decision",
+  "source_sha256": {
+    "internal_trace.gdb.py": "2263b0ac1c53204e30c3007a024b2f3dab2f6b145672f51f44b75c57a3f64505",
+    "decision_check.py": "d5d7292fb229b593e7b71980d5c0aec6b1c18a09013f9378591af42125f0f1b0",
+    "decision_fixture.c": "57e13938e34205023fb7cca439e465ea7e63e94095e263d6405e670e95d023b5",
+    "internal_watch.py": "23c2ca4828dd4f6906678891493606b48439f1f9f8abb893c940b4ac937664f4",
+    "internal_fixture.c": "dbcdcee987c0d2131bb1c9c820dc116610340e5b5e75d168a0f163d210ce032e",
+    "internal_check.py": "f7dc9e33b864ab81f0bf20a1721ba6d0823e573d3db8b344364a9c578169187a",
+    "native_watch.py": "60cee91312fd9d8483d5fb3fba7942668824e456e8a280ea00f1e441009bc7df",
+    "native_round.py": "50c36da715fc6fd6667b1d152b8669dc6dfe0656fdcc813fe9ad79b849b1b342",
+    "vulkan_layer.c": "788165035b4d6c1042f9db4968c0a63397e08ba592ce7e49d45f0faa613c2bcd",
+    "trace.c": "82844c38f6b08da374e8af3415db95310556fd2dd87dcab6a373a73949d66cfb"
+  },
+  "binary_identities": {
+    "librendersystemvulkan.so": {
+      "sha256": "5e37b3a3a76d8412360e0e55454bcfe1f5a56bc599e0f802e2c466ac069b1f11",
+      "build_id": "8047008f6f9f6fd5d971bdd758d1b06d9fd75bfe"
+    },
+    "libengine2.so": {
+      "sha256": "34273e23887c71d8dad19e943000817845092c88cd5a05fdd3d59de42afc93e5",
+      "build_id": "a445a41ca1e45c4529ae71872fb403ffa8378414"
+    }
+  },
+  "renderer_guards": [
+    {
+      "virtual_address": "0x59e070",
+      "file_offset": 5886064,
+      "length": 16,
+      "sha256": "f34f3c94ae1ee9a2f042bc78d9e1fb674e5669310aae9b183c1c1a26d9e4a789"
+    },
+    {
+      "virtual_address": "0x59ff40",
+      "file_offset": 5893952,
+      "length": 16,
+      "sha256": "e327557cffeccc2fc6cb2c5ba599e4f05dc4d4f8179b47e9e6e0392fcca51e9e"
+    },
+    {
+      "virtual_address": "0x5a0160",
+      "file_offset": 5894496,
+      "length": 16,
+      "sha256": "7f86670e75a4632abc33c9ba667fd63c707be1e7440795d303fe745bbdcf8014"
+    },
+    {
+      "virtual_address": "0x5a03d0",
+      "file_offset": 5895120,
+      "length": 16,
+      "sha256": "d2f507224e3f0dd463392a2c0ac6d11d7112c1f4b923a4fc7952fa230df188f0"
+    },
+    {
+      "virtual_address": "0x5a043e",
+      "file_offset": 5895230,
+      "length": 16,
+      "sha256": "5c32e14ebb93989f2ff5ef107472e47d58b59ae872f6d61cc9db86d4ec4d6832"
+    },
+    {
+      "virtual_address": "0x5a0690",
+      "file_offset": 5895824,
+      "length": 16,
+      "sha256": "d715ef8b197a3d1600ba2ec234686ab4011ba7fbc34fcf6138ccade3ea9b1440"
+    },
+    {
+      "virtual_address": "0x5a06b6",
+      "file_offset": 5895862,
+      "length": 16,
+      "sha256": "630e6a59a545002a71c9d6dbfda2dd52ec2fc00f2f47feee516bb8db5182321d"
+    },
+    {
+      "virtual_address": "0x5a0713",
+      "file_offset": 5895955,
+      "length": 16,
+      "sha256": "3c09f29da119246e9cee58e1aa8556aa77baa4a9e7368c9a5e0bca9011e82366"
+    },
+    {
+      "virtual_address": "0x5a0718",
+      "file_offset": 5895960,
+      "length": 16,
+      "sha256": "b60420ffcfe565069e226a2a80ffe69c334b4b2ed35352a9def3d96ede8b9d48"
+    },
+    {
+      "virtual_address": "0x5a074a",
+      "file_offset": 5896010,
+      "length": 16,
+      "sha256": "807d5a03fbb6e5b2f6b659f1c40002209583c66482a69336d614d66f7527cab9"
+    },
+    {
+      "virtual_address": "0x5a074c",
+      "file_offset": 5896012,
+      "length": 16,
+      "sha256": "96043cad6a36a4f0bb1eb486243da58f6934a99b1fc2378152e4164eacee850e"
+    },
+    {
+      "virtual_address": "0x5a07e8",
+      "file_offset": 5896168,
+      "length": 16,
+      "sha256": "f695c7c459e17f534ba2bcb9138d3948c5d0cd322adab432fb17800de72841a6"
+    },
+    {
+      "virtual_address": "0x5a0925",
+      "file_offset": 5896485,
+      "length": 16,
+      "sha256": "6cf46432bac27e12cba94f5db45880492e9db104319f9017037005661e625efa"
+    }
+  ],
+  "engine_guard_offsets": [
+    "0x326150",
+    "0x3261d0"
+  ],
+  "sites": {
+    "native_dimensions": "0x5a06b6",
+    "native_flag_branch": "0x5a074c",
+    "native_update_call": "0x5a0713",
+    "native_epilogue": "0x5a0718",
+    "recreate": "0x5a03d0",
+    "update": "0x59ff40",
+    "initialize": "0x59e070"
+  },
+  "calibration": [
+    {
+      "label": "normal",
+      "pass": true,
+      "records": 26,
+      "scalar_bytes_read": 1000,
+      "deadline_expired": false,
+      "capture_boundary_reached": true,
+      "epilogues_observed": 4,
+      "caller_roles": [
+        "forced_recreate",
+        "public_update",
+        "native_update",
+        "native_update"
+      ],
+      "cases": [
+        {
+          "scenario": 0,
+          "events": [
+            "native_dimensions",
+            "native_flag_branch",
+            "native_epilogue"
+          ],
+          "initial_state": {
+            "native_size": [
+              3440,
+              1440
+            ],
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1403
+            ],
+            "requested_flags": 2,
+            "active_swapchain_present": true
+          },
+          "branch": [
+            {
+              "al": 2,
+              "zero_flag": false,
+              "low_flag_bits": 2
+            }
+          ],
+          "update_caller_roles": []
+        },
+        {
+          "scenario": 1,
+          "events": [
+            "native_dimensions",
+            "native_flag_branch",
+            "native_epilogue"
+          ],
+          "initial_state": {
+            "native_size": [
+              3440,
+              1440
+            ],
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1440
+            ],
+            "requested_flags": 0,
+            "active_swapchain_present": true
+          },
+          "branch": [
+            {
+              "al": 0,
+              "zero_flag": true,
+              "low_flag_bits": 0
+            }
+          ],
+          "update_caller_roles": []
+        },
+        {
+          "scenario": 2,
+          "events": [
+            "native_dimensions",
+            "native_flag_branch",
+            "native_update_call",
+            "update",
+            "initialize",
+            "native_epilogue"
+          ],
+          "initial_state": {
+            "native_size": [
+              3440,
+              1440
+            ],
+            "requested_size": [
+              3440,
+              1403
+            ],
+            "effective_size": [
+              3440,
+              1403
+            ],
+            "requested_flags": 0,
+            "active_swapchain_present": true
+          },
+          "branch": [
+            {
+              "al": 0,
+              "zero_flag": true,
+              "low_flag_bits": 0
+            }
+          ],
+          "update_caller_roles": [
+            "native_update"
+          ]
+        },
+        {
+          "scenario": 3,
+          "events": [
+            "native_dimensions",
+            "native_update_call",
+            "update",
+            "initialize",
+            "native_epilogue"
+          ],
+          "initial_state": {
+            "native_size": [
+              3440,
+              1440
+            ],
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1403
+            ],
+            "requested_flags": 2,
+            "active_swapchain_present": false
+          },
+          "branch": [],
+          "update_caller_roles": [
+            "native_update"
+          ]
+        }
+      ]
+    },
+    {
+      "label": "deadline",
+      "pass": true,
+      "records": 27,
+      "scalar_bytes_read": 1000,
+      "deadline_expired": true,
+      "capture_boundary_reached": false,
+      "epilogues_observed": 4,
+      "caller_roles": [
+        "forced_recreate",
+        "public_update",
+        "native_update",
+        "native_update"
+      ],
+      "cases": [
+        {
+          "scenario": 0,
+          "events": [
+            "native_dimensions",
+            "native_flag_branch",
+            "native_epilogue"
+          ],
+          "initial_state": {
+            "native_size": [
+              3440,
+              1440
+            ],
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1403
+            ],
+            "requested_flags": 2,
+            "active_swapchain_present": true
+          },
+          "branch": [
+            {
+              "al": 2,
+              "zero_flag": false,
+              "low_flag_bits": 2
+            }
+          ],
+          "update_caller_roles": []
+        },
+        {
+          "scenario": 1,
+          "events": [
+            "native_dimensions",
+            "native_flag_branch",
+            "native_epilogue"
+          ],
+          "initial_state": {
+            "native_size": [
+              3440,
+              1440
+            ],
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1440
+            ],
+            "requested_flags": 0,
+            "active_swapchain_present": true
+          },
+          "branch": [
+            {
+              "al": 0,
+              "zero_flag": true,
+              "low_flag_bits": 0
+            }
+          ],
+          "update_caller_roles": []
+        },
+        {
+          "scenario": 2,
+          "events": [
+            "native_dimensions",
+            "native_flag_branch",
+            "native_update_call",
+            "update",
+            "initialize",
+            "native_epilogue"
+          ],
+          "initial_state": {
+            "native_size": [
+              3440,
+              1440
+            ],
+            "requested_size": [
+              3440,
+              1403
+            ],
+            "effective_size": [
+              3440,
+              1403
+            ],
+            "requested_flags": 0,
+            "active_swapchain_present": true
+          },
+          "branch": [
+            {
+              "al": 0,
+              "zero_flag": true,
+              "low_flag_bits": 0
+            }
+          ],
+          "update_caller_roles": [
+            "native_update"
+          ]
+        },
+        {
+          "scenario": 3,
+          "events": [
+            "native_dimensions",
+            "native_update_call",
+            "update",
+            "initialize",
+            "native_epilogue"
+          ],
+          "initial_state": {
+            "native_size": [
+              3440,
+              1440
+            ],
+            "requested_size": [
+              3440,
+              1440
+            ],
+            "effective_size": [
+              3440,
+              1403
+            ],
+            "requested_flags": 2,
+            "active_swapchain_present": false
+          },
+          "branch": [],
+          "update_caller_roles": [
+            "native_update"
+          ]
+        }
+      ]
+    }
+  ],
+  "previous_handoff_normal_and_deadline": "pass",
+  "previous_handoff_final_events": {
+    "normal": "capture_finished",
+    "deadline": "detached"
+  },
+  "wrong_comm_refused_before_attach": true,
+  "fixture_output_and_post_detach_code_checksum_match_baseline": true,
+  "fixture_code_sample_count": 7,
+  "fixture_code_bytes_per_sample": 16,
+  "limits": [
+    "Fixture packet decoding does not validate vendor register/object/frame layouts in a game.",
+    "Initial field/return-address layout validation remains a future live admission requirement.",
+    "Native epilogue entry is not a completed function return; native_update_call is before the call.",
+    "Update/initialize entry does not prove a successful Vulkan replacement.",
+    "Post-baseline debugger observation cannot reconstruct initial startup timing or establish root cause.",
+    "Only one primary-window native invocation is captured in source2 mode; absent/unmapped callers remain unresolved.",
+    "No new native/WM discovery coverage, hard external timeout guarantee or overhead result was established.",
+    "Unit/SDL/Vulkan/selector probes were not rerun because their code was unchanged."
+  ],
+  "private_evidence_sha256": {
+    "decision/fixture": "5eabe0c8c7461a4fbab7cbb03dbc159c611ebb9eb115e2205fd6c7b4b2ff7be9",
+    "decision/normal-config.json": "2dc40c107917bb86983e796d4b280aff7cc9238023df6acbd20ffe51bcc0f531",
+    "decision/normal.jsonl": "6b24849fd1bb998d425a144f5c4b6fc868013db0b648f39b23fa4c7d043c7f6b",
+    "decision/normal-gdb.txt": "e7b5a6521d32e91c1322bf3b3b1866e9dd35f737c4362a75457b79ad75ffa4c1",
+    "decision/deadline-config.json": "2cc4fb8914917979b7191f734f2f294920d920e0ba9bdb7e82ff42848401fd0a",
+    "decision/deadline.jsonl": "8c151f9e60cbb50ddc608d4fd7128a6174fdf58a25704ca6417633bfee076c8a",
+    "decision/deadline-gdb.txt": "cf7349d3713b61b976fe0b182cb301df9ffea568f424c9d43fb717d1f4b3e4e2",
+    "decision/wrong-target-config.json": "7443925e0353e224338047b162bb7c0e1ce4ad1a53ea108207cdde20dfa1a99b",
+    "decision/wrong-target.jsonl": "eb30284654d658e9f894481ad8c940c565194b15d657dcdf3552b6ef39522e5b",
+    "handoff/fixture": "a896f22a2094c3d727e82f9caff2194b26a0ea392ac2a2ddbfc75f5435a1f2ba",
+    "handoff/normal-config.json": "536aeef0cd0fc66a7e117cceb52e27c6b71f5fefb7e7fde44b5bc4714dba0adb",
+    "handoff/normal.jsonl": "ca1871b4971b172dee040d5323b40f2409ada1a86cd90fb80892edcc0c2a6881",
+    "handoff/normal-gdb.txt": "de8ddf518f20eea0e951685128cd87b58d6614b8fed6ac083550d94ad4880a2f",
+    "handoff/deadline-config.json": "de7ae7bce1ac4cc971d2d7785e483f09dcea1543a8819b220498d6806ec4fc44",
+    "handoff/deadline.jsonl": "cf50424a46e857f87561f10e4216dce187dc4f56a8ec5a0d222dc9e35dd250fa",
+    "handoff/deadline-gdb.txt": "40018fba96470233c343fe12f7bfd8d5da106eb72f7cde2aee8aa8af8b43accb"
+  },
+  "final_audit": {
+    "date": "2026-12-11",
+    "arm_present": false,
+    "video_sha256": "732c25468c113300f467de9206cb5aeb82a49933d562def58cae73dc3bda5b64",
+    "video_matches_catalogued_p3": true,
+    "game_launches": 0,
+    "game_attaches": 0,
+    "game_signals": 0,
+    "steam_or_game_configuration_writes": 0,
+    "matching_process_count": 0
+  }
+}

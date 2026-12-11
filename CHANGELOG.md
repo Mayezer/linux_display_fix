@@ -1,5 +1,58 @@
 # Change log
 
+## 2026-12-11 — Matched D/E control and portable investigation package
+
+- Consolidate the complete [work/evidence record](docs/research/2026-12-11-progress-summary.md)
+  and mark completed versus pending tasks explicitly in FSD.md.
+- Correct/calibrate the probe-local strict X11 identity reader and individual
+  query/error intervals; retain discovery/WM and external-deadline limitations.
+- Prepare/calibrate the short internal decision profile. In live D, observe
+  native 1403 before first WSI and a later flags-2 bypass retaining effective 1403.
+- Obtain E without band on the first new opening: initial 1403, OUT_OF_DATE,
+  linked 1440 recovery before GDB, then the same later flags-2 branch. The
+  recovery's internal caller is still pending; the branch alone is not a detector.
+- Verify code/detach and SIGTERM cleanup, preserve full video/Steam options,
+  and keep historical workaround counts, permanent fix and MVP status unchanged.
+- Prepare the reviewed public reports, selected data and diagnostic sources for
+  requested GitHub publication, with raw/private artifacts excluded.
+
+## 2026-12-11 — P3 native timing and completed case classification
+
+- Add the external X11 observer/controller and owned-window calibration;
+  retain three startup captures, with the first excluded from the focus-confirmed
+  pair. The user confirms the pair's band-free/band outcomes and maintained focus.
+- Compare initial WSI/effective 1440 versus retained 1403. Both native histories
+  pass through 1403; grouped-query timing overlaps the first WSI in the band
+  case, and the internal retention caller remains untraced. P3 stays partial.
+- Preserve later unattended checks, including the failing strict PID-property
+  typing fixture. Require identity/timing calibration before another startup.
+  Update the FSD/checkpoint; no product/configuration change or publication,
+  and no change to historical workaround counts.
+
+## 2026-12-11 — Manual P1 selector pair
+
+- Observe path B's pending/current getter returns, desktop output and intended
+  radio-selection calls in one band-free and one defective opening. The user
+  confirms the native/custom final appearance respectively.
+- Bind both invocations to the effective renderer descriptor with no staged
+  override: 1440 versus desktop 1440 selects native; retained 1403 versus desktop
+  1440 selects custom. Startup origin and final attribution remain unresolved.
+- Preserve matching full prelaunch configuration/probe/module identities and
+  separate startup timelines. Verify detach, original bytes and SIGTERM cleanup
+  in both. Advance the FSD to P3; historical workaround counts are unchanged.
+
+## 2026-12-11 — Updated-client selector retry and pending writers
+
+- Revalidate the changed client, remap the selector observer's 12 sites and
+  interface global, and pass normal/deadline fixture calibration again.
+- Preserve a synchronous full prelaunch video snapshot and one 1440 startup.
+  The panel was not opened; zero UI sites executed in 120 seconds. P1 remains
+  inconclusive, with the XTest navigation limitation and cleanup recorded.
+- Map VSync as another pending-descriptor writer and distinguish three direct
+  renderer-update calls offline. Execution and causal attribution remain open.
+- Update the FSD and continuation checkpoint. The existing 51 tests pass;
+  product behavior and historical workaround counts are unchanged.
+
 ## 2026-12-09 — Vulkan frame-result and recovery trace
 
 - Extend the temporary layer with selective acquire/present result changes and

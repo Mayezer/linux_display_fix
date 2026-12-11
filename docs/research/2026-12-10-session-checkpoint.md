@@ -3,6 +3,10 @@
 Current continuation plan: [FSD.md](../../FSD.md), with prioritized steps,
 discriminating outcomes, test admission and candidate product requirements.
 
+Latest continuation: [2026-12-11 checkpoint](2026-12-11-session-checkpoint.md).
+It records the updated client and the later manual P1/P2 pair after the
+positive-screen retry's navigation limit. The next measurement is P3.
+
 Date: 2026-12-10, America/Sao_Paulo. This checkpoint supersedes the original
 next-objective section of the [2026-12-09 checkpoint](2026-12-09-session-checkpoint.md).
 That older checkpoint retains tool reconstruction, historical publication and
