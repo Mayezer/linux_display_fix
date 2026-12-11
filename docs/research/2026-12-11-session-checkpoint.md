@@ -11,9 +11,13 @@ step added P3-D, a fourth separately recorded diagnostic opening, then P3-E,
 the band-free control with the same current probes.
 
 The [completed-work inventory](2026-12-11-progress-summary.md) links every stage,
-its selected measurements and remaining limits. The operator has now requested
-GitHub publication. The reviewed public package is prepared; its remote
-verification will be recorded separately after publication. Statements about
+its selected measurements and remaining limits. At the operator's request, the
+37-file package was published to `main` as
+`055829b656dcc7d46159b69062b33135237335ce`, tree
+`7cae7a122dec38b68332f5c9f0e1ff3602df9cb7`. GitHub head/tree and all 100
+repository blobs matched the reviewed clone, including every changed file.
+The [publication receipt](2026-12-11-publication.md) records the checks; this
+receipt/FSD marking follows in a documentation commit. Statements about
 local-only work in the earlier stage sections describe their state at that time.
 
 ## Latest completed task: P3-E control and matched D/E comparison

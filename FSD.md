@@ -71,8 +71,8 @@ Consolidado completo: [trabalho concluído e evidências](docs/research/2026-12-
 - [x] Executar P3-E: controle sem faixa, recuperação 1403→1440 e mesmo ramo pós-startup.
 - [x] Verificar detach/código, encerramento dos diagnósticos e preservação de vídeo/opções.
 - [x] Consolidar relatórios, medições selecionadas, fontes, limitações e checkpoint.
-- [ ] Publicar/verificar o pacote remoto e registrar o recibo da publicação solicitada.
-- [ ] Capturar o caller executado da recuperação e a aquisição com falha no main TID.
+- [x] Publicar/verificar o pacote remoto e registrar o [recibo da publicação](docs/research/2026-12-11-publication.md): pacote `055829b`, 37 arquivos revisados e 100 blobs remotos conferidos.
+- [ ] Capturar o caller executado da recuperação e o caminho interno da aquisição com falha no main TID.
 - [ ] Fechar a origem da transição nativa e dos resultados WSI diferentes; P3 continua parcial.
 - [ ] P4 causal, atribuição final, requisitos/MVP e envio upstream.
 
@@ -349,8 +349,14 @@ Backups anteriores verificados no GitHub: `4dda97f08f0e94d2e26904af9217bd441d1fb
 O diretório de trabalho tem `.git` inutilizável; a publicação anterior usou
 clone isolado, SSH e push normal. O conector leu o repositório, mas retornou
 403 para escrita. Revalidar o head remoto e os blobs após qualquer publicação.
-Os resultados de 2026-12-11, incluindo os pares P1/P2 e P3-D/E, a classificação P3 e as sondas, estão apenas locais;
-nenhuma nova publicação ou mensagem upstream foi feita nesta rodada.
+Os resultados de 2026-12-11, incluindo os pares P1/P2 e P3-D/E, a classificação
+P3 e as sondas, foram publicados em `main` no commit
+`055829b656dcc7d46159b69062b33135237335ce`, árvore
+`7cae7a122dec38b68332f5c9f0e1ff3602df9cb7`. Os 37 arquivos revisados e todos
+os 100 blobs desse commit conferiram com o GitHub; o
+[recibo](docs/research/2026-12-11-publication.md) registra validação e limites.
+O recibo e esta marcação são acrescentados em um commit documental posterior.
+Nenhuma mensagem upstream foi enviada.
 
 `AGENTS.md` é ignorado e apenas aponta para o contexto. Após novo clone,
 recriá-lo com ponteiros para este FSD/checkpoint e as regras de observação.

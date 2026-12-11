@@ -73,6 +73,8 @@ No upstream Valve message was sent.
 The reviewed package consists of public Markdown, selected normalized JSON and
 diagnostic source/fixtures. Raw logs, complete video snapshots, compiled probes,
 screenshots, vendor extracts, local execution helpers, credentials and AGENTS.md
-remain excluded under local/ignored paths. A separate publication receipt records
-the actual remote verification after the package is sent; a pending publication
-is not a completed one.
+remain excluded under local/ignored paths. The
+[publication receipt](2026-12-11-publication.md) records the actual verified
+37-file package at `055829b656dcc7d46159b69062b33135237335ce`: GitHub head,
+tree and all 100 repository blobs matched the reviewed copy. The receipt and
+completion marking are added in a subsequent documentation commit.

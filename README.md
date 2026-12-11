@@ -37,13 +37,15 @@ See the [complete counts and method](docs/public/RESULTS.md).
 The [completed-work record](docs/research/2026-12-11-progress-summary.md) and
 [current checkpoint](docs/research/2026-12-11-session-checkpoint.md) consolidate
 the selector investigation, native observer improvements and live comparisons.
+The [publication receipt](docs/research/2026-12-11-publication.md) records the
+reviewed package and GitHub verification.
 
 - The manual selector pair used the effective descriptor in path B: 1440/1440
   selected native; 1403/1440 selected custom, with final appearance confirmed.
 - The [matched D/E comparison](docs/research/2026-12-11-native-control-pair.md)
   started at 1403 in both outcomes. Only the band-free case had OUT_OF_DATE
   presentation/acquisition followed by a linked 1440 replacement before GDB.
-- Both later executed the same flags-2 native return branch, retaining their
+- Both later executed the same flags-2 branch to the shared epilogue, retaining their
   already-effective 1403 or 1440. That branch alone is not a defect detector.
 
 The executed natural-recovery caller and final component attribution remain

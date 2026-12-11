@@ -13,8 +13,10 @@
   recovery's internal caller is still pending; the branch alone is not a detector.
 - Verify code/detach and SIGTERM cleanup, preserve full video/Steam options,
   and keep historical workaround counts, permanent fix and MVP status unchanged.
-- Prepare the reviewed public reports, selected data and diagnostic sources for
-  requested GitHub publication, with raw/private artifacts excluded.
+- Publish 37 reviewed public files at `055829b656dcc7d46159b69062b33135237335ce`;
+  verify GitHub head/tree and all 100 repository blobs. Record the
+  [publication receipt](docs/research/2026-12-11-publication.md) and completed FSD
+  marking in a following documentation commit. Raw/private artifacts stay excluded.
 
 ## 2026-12-11 — P3 native timing and completed case classification
 
